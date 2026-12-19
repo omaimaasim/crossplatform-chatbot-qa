@@ -93,12 +93,43 @@ def test_report_has_verdict_gate_and_every_test(tmp_path: Path) -> None:
     assert "Release gate" in page and "NO-GO" in page
 
 
-def test_site_links_dashboards_and_reports(tmp_path: Path) -> None:
+def test_site_has_landing_page_and_readable_supporting_pages(tmp_path: Path) -> None:
     src = tmp_path / "src"
-    src.mkdir()
-    (src / "web-summary.json").write_text(json.dumps({"totals": {"passed": 9, "failed": 1, "skipped": 0,
-                                                                 "pass_rate": 0.9}}))
-    (src / "web-dashboard.html").write_text("<html></html>")
-    (src / "coverage.md").write_text("# x\n\n- **40 / 40 requirements covered (100%)**\n")
-    page = site.build(src, tmp_path / "out").read_text()
-    assert "web-dashboard.html" in page and "Web run dashboard" in page
+    for bot, failed in (("alpha", 0), ("beta", 1)):
+        d = src / bot
+        d.mkdir(parents=True)
+        (d / "results-web.json").write_text(json.dumps(
+            [{"nodeid": "t.py::test_a", "outcome": "passed"},
+             {"nodeid": "t.py::test_b", "outcome": "failed" if failed else "passed", "message": "boom"}]))
+        (d / "report-context.json").write_text(json.dumps({"short_name": bot.title(), "bot_profile": {
+            "type": "Rule-based", "type_note": "", "facts": [["Purpose", "demo"]], "testing_impact": "x"}}))
+        (d / "coverage.md").write_text("# x\n\n| Req | Status |\n|---|---|\n| **R-1** greets | ✅ PASSING |\n")
+        (d / "audit.json").write_text(json.dumps({"turns_checked": 2, "turns_flagged": 1, "flag_rate": 0.5,
+            "findings": [{"conversation_id": "c1", "user": "price?", "bot": "It costs $10.", "problems": [
+                "no_unsupported_facts: values not in the knowledge base (possible hallucination): ['$10']"]}]}))
+    out = tmp_path / "out"
+    landing = site.build(src, out).read_text()
+    assert 'href="alpha/index.html"' in landing and 'href="beta/index.html"' in landing
+    assert "GO" in landing and "NO-GO" in landing  # each bot's verdict on its card
+    report = (out / "beta" / "index.html").read_text()
+    assert '"home": "../index.html"' in report and '"href": "coverage.html"' in report
+    coverage = (out / "beta" / "coverage.html").read_text()
+    assert '<span class="pill ok">✅ PASSING</span>' in coverage and "<b>R-1</b>" in coverage
+    audit = (out / "beta" / "audit.html").read_text()
+    assert "Possible hallucination: $10 is not in the knowledge base" in audit
+
+
+def test_gate_says_not_tested_instead_of_zero_failures() -> None:
+    tests = [{"area": "best_practice", "outcome": "passed", "owasp": []}]
+    g = site.gate({}, {"web": {"latency": {}}}, tests, {})
+    rows = {c["name"]: c for c in g["criteria"]}
+    assert rows["Accessibility failures (WCAG 2.2 AA)"]["actual"] == "not tested"
+    assert rows["Accessibility failures (WCAG 2.2 AA)"]["ok"] is None
+    assert rows["P95 response time"]["actual"] == "not measured"
+    assert g["verdict"] == "GO WITH RISKS"  # untested areas are a risk, never a silent pass
+
+
+def test_handoff_needs_a_transfer_not_an_echo() -> None:
+    from chatqa.discover import HANDOFF_WORDS
+    assert not HANDOFF_WORDS.search("Talk to a human agent — fair enough. What's stopped it happening so far?")
+    assert HANDOFF_WORDS.search("I'm connecting you to a human agent. Please wait a moment.")

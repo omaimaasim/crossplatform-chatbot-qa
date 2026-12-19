@@ -3,7 +3,7 @@ name: Publish results site
 on:
   push:
     branches: [main]
-    paths: ["docs/sample-results/**", "src/chatqa/reporting/site.py", "src/chatqa/reporting/report_template.html"]
+    paths: ["docs/sample-results/**", "src/chatqa/reporting/**"]
   workflow_dispatch:
 
 permissions:

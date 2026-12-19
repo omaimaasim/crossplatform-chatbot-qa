@@ -1164,7 +1164,8 @@
       "outcomes": [
         "passed",
         "passed",
-        "not run"
+        "passed",
+        "passed"
       ],
       "status": "PASSING"
     }

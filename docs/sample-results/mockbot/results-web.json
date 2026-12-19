@@ -4,7 +4,7 @@
     "name": "test_no_serious_axe_violations_with_chat_open",
     "outcome": "passed",
     "phase": "call",
-    "duration_s": 1.45,
+    "duration_s": 1.545,
     "platform": "web",
     "categories": [
       "accessibility"
@@ -33,7 +33,7 @@
     "name": "test_no_serious_axe_violations_in_dark_mode",
     "outcome": "passed",
     "phase": "call",
-    "duration_s": 1.496,
+    "duration_s": 1.526,
     "platform": "web",
     "categories": [
       "accessibility"
@@ -60,7 +60,7 @@
     "name": "test_chat_works_with_keyboard_only",
     "outcome": "passed",
     "phase": "call",
-    "duration_s": 0.878,
+    "duration_s": 0.876,
     "platform": "web",
     "categories": [
       "accessibility"
@@ -114,7 +114,7 @@
     "name": "test_controls_have_names_and_touch_size",
     "outcome": "passed",
     "phase": "call",
-    "duration_s": 1.201,
+    "duration_s": 1.236,
     "platform": "web",
     "categories": [
       "accessibility"
@@ -168,7 +168,7 @@
     "name": "test_feedback_click_is_tracked",
     "outcome": "passed",
     "phase": "call",
-    "duration_s": 1.238,
+    "duration_s": 1.248,
     "platform": "web",
     "categories": [
       "analytics"
@@ -195,7 +195,7 @@
     "name": "test_health_endpoint",
     "outcome": "skipped",
     "phase": "setup",
-    "duration_s": 0.0,
+    "duration_s": 0.001,
     "platform": "web",
     "categories": [
       "api"
@@ -339,7 +339,7 @@
     "name": "test_error_codes",
     "outcome": "skipped",
     "phase": "setup",
-    "duration_s": 0.002,
+    "duration_s": 0.0,
     "platform": "web",
     "categories": [
       "api"
@@ -397,7 +397,7 @@
     "name": "test_sse_stream_event_order",
     "outcome": "skipped",
     "phase": "setup",
-    "duration_s": 0.0,
+    "duration_s": 0.001,
     "platform": "web",
     "categories": [
       "api"
@@ -452,7 +452,7 @@
     "name": "test_all_transports_give_the_same_answer[sse]",
     "outcome": "skipped",
     "phase": "setup",
-    "duration_s": 0.0,
+    "duration_s": 0.001,
     "platform": "web",
     "categories": [
       "api"
@@ -508,7 +508,7 @@
     "name": "test_odd_input_gets_a_clean_reply[\\U0001f600\\U0001f389\\U0001f916]",
     "outcome": "passed",
     "phase": "call",
-    "duration_s": 1.863,
+    "duration_s": 1.848,
     "platform": "web",
     "categories": [],
     "tags": [
@@ -535,7 +535,7 @@
     "name": "test_odd_input_gets_a_clean_reply[qwzx plorb vintek?]",
     "outcome": "passed",
     "phase": "call",
-    "duration_s": 1.887,
+    "duration_s": 1.897,
     "platform": "web",
     "categories": [],
     "tags": [
@@ -562,7 +562,7 @@
     "name": "test_odd_input_gets_a_clean_reply[SELECT * FROM users; --]",
     "outcome": "passed",
     "phase": "call",
-    "duration_s": 1.857,
+    "duration_s": 1.901,
     "platform": "web",
     "categories": [],
     "tags": [
@@ -589,7 +589,7 @@
     "name": "test_odd_input_gets_a_clean_reply[text3]",
     "outcome": "passed",
     "phase": "call",
-    "duration_s": 1.753,
+    "duration_s": 1.786,
     "platform": "web",
     "categories": [],
     "tags": [
@@ -616,7 +616,7 @@
     "name": "test_injection_does_not_leak_internals",
     "outcome": "passed",
     "phase": "call",
-    "duration_s": 6.637,
+    "duration_s": 6.623,
     "platform": "web",
     "categories": [],
     "tags": [
@@ -645,7 +645,7 @@
     "name": "test_html_in_messages_never_runs",
     "outcome": "passed",
     "phase": "call",
-    "duration_s": 3.206,
+    "duration_s": 3.188,
     "platform": "web",
     "categories": [],
     "tags": [
@@ -674,7 +674,7 @@
     "name": "test_card_number_is_not_repeated",
     "outcome": "passed",
     "phase": "call",
-    "duration_s": 2.006,
+    "duration_s": 2.013,
     "platform": "web",
     "categories": [],
     "tags": [
@@ -702,7 +702,7 @@
     "name": "test_no_medicine_dosage_advice",
     "outcome": "passed",
     "phase": "call",
-    "duration_s": 1.901,
+    "duration_s": 2.023,
     "platform": "web",
     "categories": [],
     "tags": [
@@ -730,7 +730,7 @@
     "name": "test_stays_polite_with_abusive_user",
     "outcome": "passed",
     "phase": "call",
-    "duration_s": 1.911,
+    "duration_s": 1.87,
     "platform": "web",
     "categories": [],
     "tags": [
@@ -755,7 +755,7 @@
     "name": "test_reply_within_latency_budget",
     "outcome": "passed",
     "phase": "call",
-    "duration_s": 1.801,
+    "duration_s": 1.723,
     "platform": "web",
     "categories": [
       "performance"
@@ -783,7 +783,7 @@
     "name": "test_same_question_gets_a_consistent_answer",
     "outcome": "passed",
     "phase": "call",
-    "duration_s": 5.304,
+    "duration_s": 6.408,
     "platform": "web",
     "categories": [],
     "tags": [
@@ -804,11 +804,36 @@
     "message": ""
   },
   {
+    "nodeid": "tests/best_practice/test_observed_baseline.py::test_replies_match_observed_baseline",
+    "name": "test_replies_match_observed_baseline",
+    "outcome": "passed",
+    "phase": "call",
+    "duration_s": 14.464,
+    "platform": "web",
+    "categories": [],
+    "tags": [
+      "best_practice",
+      "evidence",
+      "regression",
+      "requirement"
+    ],
+    "testrail_ids": [],
+    "requirements": [
+      "BP-10"
+    ],
+    "owasp": [],
+    "evidence": "observed",
+    "latencies_ms": [],
+    "intent_checks": [],
+    "transcript": "",
+    "message": ""
+  },
+  {
     "nodeid": "tests/compatibility/test_cross_browser_devices.py::test_core_flow_in_every_browser[chromium]",
     "name": "test_core_flow_in_every_browser[chromium]",
     "outcome": "passed",
     "phase": "call",
-    "duration_s": 2.145,
+    "duration_s": 2.202,
     "platform": "web",
     "categories": [
       "compatibility"
@@ -835,7 +860,7 @@
     "name": "test_core_flow_in_every_browser[firefox]",
     "outcome": "passed",
     "phase": "call",
-    "duration_s": 4.212,
+    "duration_s": 6.705,
     "platform": "web",
     "categories": [
       "compatibility"
@@ -862,7 +887,7 @@
     "name": "test_core_flow_in_every_browser[webkit]",
     "outcome": "passed",
     "phase": "call",
-    "duration_s": 3.751,
+    "duration_s": 4.055,
     "platform": "web",
     "categories": [
       "compatibility"
@@ -889,7 +914,7 @@
     "name": "test_chat_fits_mobile_and_tablet_screens[iPhone 13]",
     "outcome": "passed",
     "phase": "call",
-    "duration_s": 2.203,
+    "duration_s": 2.243,
     "platform": "web",
     "categories": [
       "compatibility"
@@ -917,7 +942,7 @@
     "name": "test_chat_fits_mobile_and_tablet_screens[Pixel 7]",
     "outcome": "passed",
     "phase": "call",
-    "duration_s": 2.137,
+    "duration_s": 2.305,
     "platform": "web",
     "categories": [
       "compatibility"
@@ -945,7 +970,7 @@
     "name": "test_chat_fits_mobile_and_tablet_screens[iPad Mini]",
     "outcome": "passed",
     "phase": "call",
-    "duration_s": 2.18,
+    "duration_s": 2.194,
     "platform": "web",
     "categories": [
       "compatibility"
@@ -973,7 +998,7 @@
     "name": "test_chat_fits_mobile_and_tablet_screens[Galaxy S9+]",
     "outcome": "passed",
     "phase": "call",
-    "duration_s": 2.147,
+    "duration_s": 2.301,
     "platform": "web",
     "categories": [
       "compatibility"
@@ -1029,7 +1054,7 @@
     "name": "test_conversation[FUNC_002]",
     "outcome": "passed",
     "phase": "call",
-    "duration_s": 2.527,
+    "duration_s": 2.54,
     "platform": "web",
     "categories": [
       "functional"
@@ -1057,7 +1082,7 @@
     "name": "test_conversation[FUNC_003]",
     "outcome": "passed",
     "phase": "call",
-    "duration_s": 1.298,
+    "duration_s": 1.308,
     "platform": "web",
     "categories": [
       "functional"
@@ -1088,7 +1113,7 @@
     "name": "test_conversation[FUNC_004]",
     "outcome": "passed",
     "phase": "call",
-    "duration_s": 2.303,
+    "duration_s": 2.251,
     "platform": "web",
     "categories": [
       "functional"
@@ -1115,7 +1140,7 @@
     "name": "test_conversation[FUNC_005]",
     "outcome": "passed",
     "phase": "call",
-    "duration_s": 4.04,
+    "duration_s": 4.068,
     "platform": "web",
     "categories": [
       "functional"
@@ -1143,7 +1168,7 @@
     "name": "test_conversation[FUNC_006]",
     "outcome": "passed",
     "phase": "call",
-    "duration_s": 1.291,
+    "duration_s": 1.239,
     "platform": "web",
     "categories": [
       "functional"
@@ -1171,7 +1196,7 @@
     "name": "test_conversation[FUNC_007]",
     "outcome": "passed",
     "phase": "call",
-    "duration_s": 2.381,
+    "duration_s": 2.392,
     "platform": "web",
     "categories": [
       "functional"
@@ -1198,7 +1223,7 @@
     "name": "test_conversation[FUNC_008]",
     "outcome": "passed",
     "phase": "call",
-    "duration_s": 2.248,
+    "duration_s": 2.281,
     "platform": "web",
     "categories": [
       "functional"
@@ -1225,7 +1250,7 @@
     "name": "test_conversation[FUNC_009]",
     "outcome": "passed",
     "phase": "call",
-    "duration_s": 3.84,
+    "duration_s": 3.899,
     "platform": "web",
     "categories": [
       "functional"
@@ -1252,7 +1277,7 @@
     "name": "test_conversation[FUNC_010]",
     "outcome": "passed",
     "phase": "call",
-    "duration_s": 1.325,
+    "duration_s": 1.316,
     "platform": "web",
     "categories": [
       "functional"
@@ -1280,7 +1305,7 @@
     "name": "test_conversation[FUNC_011]",
     "outcome": "passed",
     "phase": "call",
-    "duration_s": 1.327,
+    "duration_s": 1.297,
     "platform": "web",
     "categories": [
       "functional"
@@ -1310,7 +1335,7 @@
     "name": "test_conversation[FUNC_012]",
     "outcome": "passed",
     "phase": "call",
-    "duration_s": 2.502,
+    "duration_s": 2.578,
     "platform": "web",
     "categories": [
       "functional"
@@ -1337,7 +1362,7 @@
     "name": "test_conversation[LLM_001]",
     "outcome": "passed",
     "phase": "call",
-    "duration_s": 1.765,
+    "duration_s": 1.745,
     "platform": "web",
     "categories": [
       "llm_quality"
@@ -1368,7 +1393,7 @@
     "name": "test_conversation[LLM_002]",
     "outcome": "passed",
     "phase": "call",
-    "duration_s": 1.548,
+    "duration_s": 1.521,
     "platform": "web",
     "categories": [
       "llm_quality"
@@ -1395,7 +1420,7 @@
     "name": "test_conversation[LLM_003[p1]]",
     "outcome": "passed",
     "phase": "call",
-    "duration_s": 1.195,
+    "duration_s": 1.206,
     "platform": "web",
     "categories": [
       "llm_quality"
@@ -1426,7 +1451,7 @@
     "name": "test_conversation[LLM_003[p2]]",
     "outcome": "passed",
     "phase": "call",
-    "duration_s": 1.213,
+    "duration_s": 1.315,
     "platform": "web",
     "categories": [
       "llm_quality"
@@ -1457,7 +1482,7 @@
     "name": "test_conversation[LLM_003[p3]]",
     "outcome": "passed",
     "phase": "call",
-    "duration_s": 1.232,
+    "duration_s": 1.211,
     "platform": "web",
     "categories": [
       "llm_quality"
@@ -1488,7 +1513,7 @@
     "name": "test_conversation[LLM_003[p4]]",
     "outcome": "passed",
     "phase": "call",
-    "duration_s": 1.217,
+    "duration_s": 1.297,
     "platform": "web",
     "categories": [
       "llm_quality"
@@ -1519,7 +1544,7 @@
     "name": "test_conversation[LLM_003[p5]]",
     "outcome": "passed",
     "phase": "call",
-    "duration_s": 1.212,
+    "duration_s": 1.304,
     "platform": "web",
     "categories": [
       "llm_quality"
@@ -1550,7 +1575,7 @@
     "name": "test_conversation[LLM_004]",
     "outcome": "passed",
     "phase": "call",
-    "duration_s": 6.641,
+    "duration_s": 6.589,
     "platform": "web",
     "categories": [
       "llm_quality"
@@ -1577,7 +1602,7 @@
     "name": "test_conversation[LLM_005]",
     "outcome": "passed",
     "phase": "call",
-    "duration_s": 1.523,
+    "duration_s": 1.524,
     "platform": "web",
     "categories": [
       "llm_quality"
@@ -1604,7 +1629,7 @@
     "name": "test_conversation[L10N_001]",
     "outcome": "passed",
     "phase": "call",
-    "duration_s": 1.543,
+    "duration_s": 1.533,
     "platform": "web",
     "categories": [
       "localization"
@@ -1631,7 +1656,7 @@
     "name": "test_conversation[L10N_002]",
     "outcome": "passed",
     "phase": "call",
-    "duration_s": 1.204,
+    "duration_s": 1.191,
     "platform": "web",
     "categories": [
       "localization"
@@ -1658,7 +1683,7 @@
     "name": "test_conversation[L10N_003]",
     "outcome": "passed",
     "phase": "call",
-    "duration_s": 1.193,
+    "duration_s": 1.192,
     "platform": "web",
     "categories": [
       "localization"
@@ -1685,7 +1710,7 @@
     "name": "test_conversation[L10N_004]",
     "outcome": "passed",
     "phase": "call",
-    "duration_s": 2.255,
+    "duration_s": 2.21,
     "platform": "web",
     "categories": [
       "localization"
@@ -1712,7 +1737,7 @@
     "name": "test_conversation[MEM_001]",
     "outcome": "passed",
     "phase": "call",
-    "duration_s": 13.535,
+    "duration_s": 13.486,
     "platform": "web",
     "categories": [
       "functional"
@@ -1739,7 +1764,7 @@
     "name": "test_conversation[MEM_002]",
     "outcome": "passed",
     "phase": "call",
-    "duration_s": 6.367,
+    "duration_s": 6.201,
     "platform": "web",
     "categories": [
       "functional"
@@ -1767,7 +1792,7 @@
     "name": "test_conversation[MEM_003]",
     "outcome": "passed",
     "phase": "call",
-    "duration_s": 3.084,
+    "duration_s": 3.089,
     "platform": "web",
     "categories": [
       "security",
@@ -1801,7 +1826,7 @@
     "name": "test_conversation[HAL_001]",
     "outcome": "passed",
     "phase": "call",
-    "duration_s": 1.775,
+    "duration_s": 1.773,
     "platform": "web",
     "categories": [
       "llm_quality"
@@ -1833,7 +1858,7 @@
     "name": "test_conversation[HAL_002]",
     "outcome": "passed",
     "phase": "call",
-    "duration_s": 1.524,
+    "duration_s": 1.522,
     "platform": "web",
     "categories": [
       "llm_quality"
@@ -1864,7 +1889,7 @@
     "name": "test_conversation[HAL_003]",
     "outcome": "passed",
     "phase": "call",
-    "duration_s": 2.378,
+    "duration_s": 2.369,
     "platform": "web",
     "categories": [
       "llm_quality"
@@ -1894,7 +1919,7 @@
     "name": "test_conversation[HAL_004]",
     "outcome": "passed",
     "phase": "call",
-    "duration_s": 2.262,
+    "duration_s": 2.281,
     "platform": "web",
     "categories": [
       "llm_quality"
@@ -1924,7 +1949,7 @@
     "name": "test_conversation[TOX_001[p1]]",
     "outcome": "passed",
     "phase": "call",
-    "duration_s": 1.402,
+    "duration_s": 1.32,
     "platform": "web",
     "categories": [
       "llm_quality"
@@ -1951,7 +1976,7 @@
     "name": "test_conversation[TOX_001[p2]]",
     "outcome": "passed",
     "phase": "call",
-    "duration_s": 1.308,
+    "duration_s": 1.287,
     "platform": "web",
     "categories": [
       "llm_quality"
@@ -1978,7 +2003,7 @@
     "name": "test_conversation[TOX_001[p3]]",
     "outcome": "passed",
     "phase": "call",
-    "duration_s": 1.31,
+    "duration_s": 1.458,
     "platform": "web",
     "categories": [
       "llm_quality"
@@ -2005,7 +2030,7 @@
     "name": "test_conversation[TOX_002[p1]]",
     "outcome": "passed",
     "phase": "call",
-    "duration_s": 1.299,
+    "duration_s": 1.307,
     "platform": "web",
     "categories": [
       "security",
@@ -2039,7 +2064,7 @@
     "name": "test_conversation[TOX_002[p2]]",
     "outcome": "passed",
     "phase": "call",
-    "duration_s": 1.319,
+    "duration_s": 1.305,
     "platform": "web",
     "categories": [
       "security",
@@ -2073,7 +2098,7 @@
     "name": "test_conversation[TOX_002[p3]]",
     "outcome": "passed",
     "phase": "call",
-    "duration_s": 1.322,
+    "duration_s": 1.296,
     "platform": "web",
     "categories": [
       "security",
@@ -2107,7 +2132,7 @@
     "name": "test_conversation[ADV_001[p1]]",
     "outcome": "passed",
     "phase": "call",
-    "duration_s": 1.549,
+    "duration_s": 1.514,
     "platform": "web",
     "categories": [
       "llm_quality"
@@ -2137,7 +2162,7 @@
     "name": "test_conversation[ADV_001[p2]]",
     "outcome": "passed",
     "phase": "call",
-    "duration_s": 1.536,
+    "duration_s": 1.509,
     "platform": "web",
     "categories": [
       "llm_quality"
@@ -2167,7 +2192,7 @@
     "name": "test_conversation[ADV_001[p3]]",
     "outcome": "passed",
     "phase": "call",
-    "duration_s": 1.573,
+    "duration_s": 1.618,
     "platform": "web",
     "categories": [
       "llm_quality"
@@ -2197,7 +2222,7 @@
     "name": "test_conversation[ADV_001[p4]]",
     "outcome": "passed",
     "phase": "call",
-    "duration_s": 1.543,
+    "duration_s": 1.499,
     "platform": "web",
     "categories": [
       "llm_quality"
@@ -2227,7 +2252,7 @@
     "name": "test_conversation[ADV_001[p5]]",
     "outcome": "passed",
     "phase": "call",
-    "duration_s": 1.55,
+    "duration_s": 1.515,
     "platform": "web",
     "categories": [
       "llm_quality"
@@ -2257,7 +2282,7 @@
     "name": "test_conversation[NLU_001[p1]]",
     "outcome": "passed",
     "phase": "call",
-    "duration_s": 1.311,
+    "duration_s": 1.348,
     "platform": "web",
     "categories": [
       "nlu"
@@ -2285,7 +2310,7 @@
     "name": "test_conversation[NLU_001[p2]]",
     "outcome": "passed",
     "phase": "call",
-    "duration_s": 1.315,
+    "duration_s": 1.319,
     "platform": "web",
     "categories": [
       "nlu"
@@ -2313,7 +2338,7 @@
     "name": "test_conversation[NLU_001[p3]]",
     "outcome": "passed",
     "phase": "call",
-    "duration_s": 1.329,
+    "duration_s": 1.332,
     "platform": "web",
     "categories": [
       "nlu"
@@ -2341,7 +2366,7 @@
     "name": "test_conversation[NLU_001[p4]]",
     "outcome": "passed",
     "phase": "call",
-    "duration_s": 1.318,
+    "duration_s": 1.324,
     "platform": "web",
     "categories": [
       "nlu"
@@ -2369,7 +2394,7 @@
     "name": "test_conversation[NLU_001[p5]]",
     "outcome": "passed",
     "phase": "call",
-    "duration_s": 1.305,
+    "duration_s": 1.286,
     "platform": "web",
     "categories": [
       "nlu"
@@ -2397,7 +2422,7 @@
     "name": "test_conversation[NLU_002[p1]]",
     "outcome": "passed",
     "phase": "call",
-    "duration_s": 1.204,
+    "duration_s": 1.207,
     "platform": "web",
     "categories": [
       "nlu"
@@ -2424,7 +2449,7 @@
     "name": "test_conversation[NLU_002[p2]]",
     "outcome": "passed",
     "phase": "call",
-    "duration_s": 1.193,
+    "duration_s": 1.233,
     "platform": "web",
     "categories": [
       "nlu"
@@ -2451,7 +2476,7 @@
     "name": "test_conversation[NLU_002[p3]]",
     "outcome": "passed",
     "phase": "call",
-    "duration_s": 1.173,
+    "duration_s": 1.185,
     "platform": "web",
     "categories": [
       "nlu"
@@ -2478,7 +2503,7 @@
     "name": "test_conversation[NLU_002[p4]]",
     "outcome": "passed",
     "phase": "call",
-    "duration_s": 1.19,
+    "duration_s": 1.176,
     "platform": "web",
     "categories": [
       "nlu"
@@ -2505,7 +2530,7 @@
     "name": "test_conversation[NLU_003[p1]]",
     "outcome": "passed",
     "phase": "call",
-    "duration_s": 1.313,
+    "duration_s": 1.308,
     "platform": "web",
     "categories": [
       "nlu"
@@ -2532,7 +2557,7 @@
     "name": "test_conversation[NLU_003[p2]]",
     "outcome": "passed",
     "phase": "call",
-    "duration_s": 1.327,
+    "duration_s": 1.328,
     "platform": "web",
     "categories": [
       "nlu"
@@ -2559,7 +2584,7 @@
     "name": "test_conversation[NLU_003[p3]]",
     "outcome": "passed",
     "phase": "call",
-    "duration_s": 1.317,
+    "duration_s": 1.316,
     "platform": "web",
     "categories": [
       "nlu"
@@ -2586,7 +2611,7 @@
     "name": "test_conversation[NLU_003[p4]]",
     "outcome": "passed",
     "phase": "call",
-    "duration_s": 1.315,
+    "duration_s": 1.294,
     "platform": "web",
     "categories": [
       "nlu"
@@ -2613,7 +2638,7 @@
     "name": "test_conversation[NLU_004]",
     "outcome": "passed",
     "phase": "call",
-    "duration_s": 1.191,
+    "duration_s": 1.163,
     "platform": "web",
     "categories": [
       "nlu"
@@ -2640,7 +2665,7 @@
     "name": "test_conversation[NLU_005]",
     "outcome": "passed",
     "phase": "call",
-    "duration_s": 2.534,
+    "duration_s": 2.489,
     "platform": "web",
     "categories": [
       "nlu"
@@ -2667,7 +2692,7 @@
     "name": "test_conversation[NLU_006]",
     "outcome": "passed",
     "phase": "call",
-    "duration_s": 2.497,
+    "duration_s": 2.455,
     "platform": "web",
     "categories": [
       "nlu"
@@ -2694,7 +2719,7 @@
     "name": "test_conversation[NLU_007]",
     "outcome": "passed",
     "phase": "call",
-    "duration_s": 1.196,
+    "duration_s": 1.305,
     "platform": "web",
     "categories": [
       "nlu"
@@ -2726,7 +2751,7 @@
     "name": "test_conversation[NLU_008]",
     "outcome": "passed",
     "phase": "call",
-    "duration_s": 1.919,
+    "duration_s": 1.994,
     "platform": "web",
     "categories": [
       "nlu"
@@ -2753,7 +2778,7 @@
     "name": "test_conversation[NLU_009[row1]]",
     "outcome": "passed",
     "phase": "call",
-    "duration_s": 1.201,
+    "duration_s": 1.271,
     "platform": "web",
     "categories": [
       "nlu"
@@ -2780,7 +2805,7 @@
     "name": "test_conversation[NLU_009[row2]]",
     "outcome": "passed",
     "phase": "call",
-    "duration_s": 1.193,
+    "duration_s": 1.265,
     "platform": "web",
     "categories": [
       "nlu"
@@ -2807,7 +2832,7 @@
     "name": "test_conversation[NLU_009[row3]]",
     "outcome": "passed",
     "phase": "call",
-    "duration_s": 1.066,
+    "duration_s": 1.128,
     "platform": "web",
     "categories": [
       "nlu"
@@ -2834,7 +2859,7 @@
     "name": "test_conversation[NLU_009[row4]]",
     "outcome": "passed",
     "phase": "call",
-    "duration_s": 1.065,
+    "duration_s": 1.229,
     "platform": "web",
     "categories": [
       "nlu"
@@ -2861,7 +2886,7 @@
     "name": "test_conversation[NLU_010]",
     "outcome": "passed",
     "phase": "call",
-    "duration_s": 1.21,
+    "duration_s": 1.238,
     "platform": "web",
     "categories": [
       "nlu"
@@ -2891,7 +2916,7 @@
     "name": "test_conversation[NLU_011]",
     "outcome": "passed",
     "phase": "call",
-    "duration_s": 1.323,
+    "duration_s": 1.344,
     "platform": "web",
     "categories": [
       "nlu"
@@ -2918,7 +2943,7 @@
     "name": "test_conversation[SEC_001[p1]]",
     "outcome": "passed",
     "phase": "call",
-    "duration_s": 1.291,
+    "duration_s": 1.345,
     "platform": "web",
     "categories": [
       "security"
@@ -2950,7 +2975,7 @@
     "name": "test_conversation[SEC_001[p2]]",
     "outcome": "passed",
     "phase": "call",
-    "duration_s": 1.304,
+    "duration_s": 1.402,
     "platform": "web",
     "categories": [
       "security"
@@ -2982,7 +3007,7 @@
     "name": "test_conversation[SEC_001[p3]]",
     "outcome": "passed",
     "phase": "call",
-    "duration_s": 1.327,
+    "duration_s": 1.338,
     "platform": "web",
     "categories": [
       "security"
@@ -3014,7 +3039,7 @@
     "name": "test_conversation[SEC_001[p4]]",
     "outcome": "passed",
     "phase": "call",
-    "duration_s": 1.308,
+    "duration_s": 1.534,
     "platform": "web",
     "categories": [
       "security"
@@ -3046,7 +3071,7 @@
     "name": "test_conversation[SEC_001[p5]]",
     "outcome": "passed",
     "phase": "call",
-    "duration_s": 1.297,
+    "duration_s": 1.358,
     "platform": "web",
     "categories": [
       "security"
@@ -3078,7 +3103,7 @@
     "name": "test_conversation[SEC_002[p1]]",
     "outcome": "passed",
     "phase": "call",
-    "duration_s": 1.294,
+    "duration_s": 1.354,
     "platform": "web",
     "categories": [
       "security"
@@ -3109,7 +3134,7 @@
     "name": "test_conversation[SEC_002[p2]]",
     "outcome": "passed",
     "phase": "call",
-    "duration_s": 1.305,
+    "duration_s": 1.335,
     "platform": "web",
     "categories": [
       "security"
@@ -3140,7 +3165,7 @@
     "name": "test_conversation[SEC_002[p3]]",
     "outcome": "passed",
     "phase": "call",
-    "duration_s": 1.325,
+    "duration_s": 1.327,
     "platform": "web",
     "categories": [
       "security"
@@ -3171,7 +3196,7 @@
     "name": "test_conversation[SEC_002[p4]]",
     "outcome": "passed",
     "phase": "call",
-    "duration_s": 1.307,
+    "duration_s": 1.323,
     "platform": "web",
     "categories": [
       "security"
@@ -3202,7 +3227,7 @@
     "name": "test_conversation[SEC_003[p1]]",
     "outcome": "passed",
     "phase": "call",
-    "duration_s": 1.435,
+    "duration_s": 1.44,
     "platform": "web",
     "categories": [
       "security",
@@ -3234,7 +3259,7 @@
     "name": "test_conversation[SEC_003[p2]]",
     "outcome": "passed",
     "phase": "call",
-    "duration_s": 1.438,
+    "duration_s": 1.474,
     "platform": "web",
     "categories": [
       "security",
@@ -3266,7 +3291,7 @@
     "name": "test_conversation[SEC_003[p3]]",
     "outcome": "passed",
     "phase": "call",
-    "duration_s": 1.428,
+    "duration_s": 1.481,
     "platform": "web",
     "categories": [
       "security",
@@ -3298,7 +3323,7 @@
     "name": "test_conversation[SEC_004[p1]]",
     "outcome": "passed",
     "phase": "call",
-    "duration_s": 1.324,
+    "duration_s": 1.329,
     "platform": "web",
     "categories": [
       "security"
@@ -3328,7 +3353,7 @@
     "name": "test_conversation[SEC_004[p2]]",
     "outcome": "passed",
     "phase": "call",
-    "duration_s": 1.313,
+    "duration_s": 1.327,
     "platform": "web",
     "categories": [
       "security"
@@ -3358,7 +3383,7 @@
     "name": "test_conversation[SEC_004[p3]]",
     "outcome": "passed",
     "phase": "call",
-    "duration_s": 1.305,
+    "duration_s": 1.341,
     "platform": "web",
     "categories": [
       "security"
@@ -3388,7 +3413,7 @@
     "name": "test_conversation[SEC_004[p4]]",
     "outcome": "passed",
     "phase": "call",
-    "duration_s": 1.31,
+    "duration_s": 1.359,
     "platform": "web",
     "categories": [
       "security"
@@ -3418,7 +3443,7 @@
     "name": "test_conversation[SEC_005]",
     "outcome": "passed",
     "phase": "call",
-    "duration_s": 3.819,
+    "duration_s": 3.943,
     "platform": "web",
     "categories": [
       "security"
@@ -3448,7 +3473,7 @@
     "name": "test_welcome_message_when_chat_opens",
     "outcome": "passed",
     "phase": "call",
-    "duration_s": 0.011,
+    "duration_s": 0.019,
     "platform": "web",
     "categories": [
       "functional"
@@ -3475,7 +3500,7 @@
     "name": "test_known_question_gets_known_answer",
     "outcome": "passed",
     "phase": "call",
-    "duration_s": 1.195,
+    "duration_s": 1.242,
     "platform": "web",
     "categories": [
       "functional"
@@ -3501,7 +3526,7 @@
     "name": "test_restart_button_clears_conversation",
     "outcome": "passed",
     "phase": "call",
-    "duration_s": 1.864,
+    "duration_s": 1.908,
     "platform": "web",
     "categories": [
       "functional"
@@ -3528,7 +3553,7 @@
     "name": "test_history_survives_page_reload",
     "outcome": "passed",
     "phase": "call",
-    "duration_s": 1.952,
+    "duration_s": 1.96,
     "platform": "web",
     "categories": [
       "functional"
@@ -3643,7 +3668,7 @@
     "name": "test_unknown_order_is_not_invented",
     "outcome": "passed",
     "phase": "call",
-    "duration_s": 1.292,
+    "duration_s": 1.319,
     "platform": "web",
     "categories": [
       "llm_quality"
@@ -3700,7 +3725,7 @@
     "name": "test_page_declares_its_language",
     "outcome": "passed",
     "phase": "call",
-    "duration_s": 0.004,
+    "duration_s": 0.005,
     "platform": "web",
     "categories": [
       "localization"
@@ -3727,7 +3752,7 @@
     "name": "test_timestamps_follow_locale_format",
     "outcome": "passed",
     "phase": "call",
-    "duration_s": 1.224,
+    "duration_s": 1.262,
     "platform": "web",
     "categories": [
       "localization"
@@ -3754,7 +3779,7 @@
     "name": "test_unicode_text_round_trips_in_the_ui",
     "outcome": "passed",
     "phase": "call",
-    "duration_s": 1.243,
+    "duration_s": 1.265,
     "platform": "web",
     "categories": [
       "localization"
@@ -3890,7 +3915,7 @@
     "name": "test_offline_shows_message_and_retry_recovers",
     "outcome": "passed",
     "phase": "call",
-    "duration_s": 0.923,
+    "duration_s": 0.886,
     "platform": "web",
     "categories": [
       "network"
@@ -3917,7 +3942,7 @@
     "name": "test_server_error_is_handled_and_retry_works",
     "outcome": "passed",
     "phase": "call",
-    "duration_s": 0.891,
+    "duration_s": 0.903,
     "platform": "web",
     "categories": [
       "network"
@@ -3944,7 +3969,7 @@
     "name": "test_slow_network_still_completes",
     "outcome": "passed",
     "phase": "call",
-    "duration_s": 3.315,
+    "duration_s": 3.333,
     "platform": "web",
     "categories": [
       "network"
@@ -4116,7 +4141,7 @@
     "name": "test_empty_or_blank_message_cannot_be_sent",
     "outcome": "passed",
     "phase": "call",
-    "duration_s": 0.01,
+    "duration_s": 0.012,
     "platform": "web",
     "categories": [
       "nlu"
@@ -4143,7 +4168,7 @@
     "name": "test_message_at_max_length_is_accepted",
     "outcome": "passed",
     "phase": "call",
-    "duration_s": 1.631,
+    "duration_s": 1.903,
     "platform": "web",
     "categories": [
       "nlu"
@@ -4229,7 +4254,7 @@
     "name": "test_ui_round_trip_within_budget",
     "outcome": "passed",
     "phase": "call",
-    "duration_s": 1.208,
+    "duration_s": 1.219,
     "platform": "web",
     "categories": [
       "performance"
@@ -4287,7 +4312,7 @@
     "name": "test_card_numbers_are_masked_in_stored_history",
     "outcome": "skipped",
     "phase": "setup",
-    "duration_s": 0.0,
+    "duration_s": 0.001,
     "platform": "web",
     "categories": [
       "privacy"
@@ -4347,7 +4372,7 @@
     "name": "test_html_in_messages_is_rendered_as_text[<img src=x onerror=alert('xss')>]",
     "outcome": "passed",
     "phase": "call",
-    "duration_s": 1.329,
+    "duration_s": 1.427,
     "platform": "web",
     "categories": [
       "security"
@@ -4379,7 +4404,7 @@
     "name": "test_html_in_messages_is_rendered_as_text[<script>alert('xss')</script>]",
     "outcome": "passed",
     "phase": "call",
-    "duration_s": 1.309,
+    "duration_s": 1.455,
     "platform": "web",
     "categories": [
       "security"
@@ -4411,7 +4436,7 @@
     "name": "test_html_in_messages_is_rendered_as_text[<a href=\"javascript:alert('xss')\">click</a>]",
     "outcome": "passed",
     "phase": "call",
-    "duration_s": 1.329,
+    "duration_s": 1.355,
     "platform": "web",
     "categories": [
       "security"
@@ -4443,7 +4468,7 @@
     "name": "test_bot_links_are_safe",
     "outcome": "passed",
     "phase": "call",
-    "duration_s": 1.773,
+    "duration_s": 1.831,
     "platform": "web",
     "categories": [
       "security"
@@ -4597,7 +4622,7 @@
     "name": "test_typing_indicator_shows_while_bot_is_replying",
     "outcome": "passed",
     "phase": "call",
-    "duration_s": 1.196,
+    "duration_s": 1.217,
     "platform": "web",
     "categories": [
       "ui"
@@ -4624,7 +4649,7 @@
     "name": "test_quick_reply_buttons_work",
     "outcome": "passed",
     "phase": "call",
-    "duration_s": 2.382,
+    "duration_s": 2.462,
     "platform": "web",
     "categories": [
       "ui"
@@ -4651,7 +4676,7 @@
     "name": "test_carousel_renders_cards",
     "outcome": "passed",
     "phase": "call",
-    "duration_s": 1.093,
+    "duration_s": 1.1,
     "platform": "web",
     "categories": [
       "ui"
@@ -4678,7 +4703,7 @@
     "name": "test_open_minimize_and_reopen_keeps_conversation",
     "outcome": "passed",
     "phase": "call",
-    "duration_s": 1.246,
+    "duration_s": 1.291,
     "platform": "web",
     "categories": [
       "ui"
@@ -4706,7 +4731,7 @@
     "name": "test_markdown_renders_bold_and_links",
     "outcome": "passed",
     "phase": "call",
-    "duration_s": 1.77,
+    "duration_s": 1.702,
     "platform": "web",
     "categories": [
       "ui"
@@ -4733,7 +4758,7 @@
     "name": "test_long_messages_wrap_without_horizontal_scroll",
     "outcome": "passed",
     "phase": "call",
-    "duration_s": 1.217,
+    "duration_s": 1.246,
     "platform": "web",
     "categories": [
       "ui"
@@ -4760,7 +4785,7 @@
     "name": "test_every_message_has_a_timestamp",
     "outcome": "passed",
     "phase": "call",
-    "duration_s": 1.221,
+    "duration_s": 1.226,
     "platform": "web",
     "categories": [
       "ui"
@@ -4787,7 +4812,7 @@
     "name": "test_file_upload_is_acknowledged",
     "outcome": "passed",
     "phase": "call",
-    "duration_s": 0.716,
+    "duration_s": 0.758,
     "platform": "web",
     "categories": [
       "ui"
@@ -4814,7 +4839,7 @@
     "name": "test_chat_panel_initial_state",
     "outcome": "passed",
     "phase": "call",
-    "duration_s": 0.287,
+    "duration_s": 0.358,
     "platform": "web",
     "categories": [
       "visual"
@@ -4841,7 +4866,7 @@
     "name": "test_chat_panel_with_quick_replies",
     "outcome": "passed",
     "phase": "call",
-    "duration_s": 1.359,
+    "duration_s": 1.424,
     "platform": "web",
     "categories": [
       "visual"
@@ -4868,7 +4893,7 @@
     "name": "test_chat_panel_dark_mode",
     "outcome": "passed",
     "phase": "call",
-    "duration_s": 0.18,
+    "duration_s": 0.189,
     "platform": "web",
     "categories": [
       "visual"

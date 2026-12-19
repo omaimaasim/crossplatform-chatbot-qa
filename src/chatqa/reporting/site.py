@@ -23,6 +23,8 @@ from datetime import UTC, datetime
 from pathlib import Path
 from typing import Any
 
+from chatqa.reporting import pages
+
 CATEGORY_NAMES = {
     "functional": "Conversation flows", "nlu": "Language understanding", "llm_quality": "Answer quality (GenAI)",
     "security": "Security & safety", "ui": "UI / UX", "visual": "Visual regression", "accessibility": "Accessibility",
@@ -31,11 +33,16 @@ CATEGORY_NAMES = {
     "privacy": "Privacy & data", "analytics": "Analytics", "best_practice": "Best-practice checks",
     "uncategorised": "Other",
 }
+# (source file, page it becomes, title, what it is for)
 APPENDIX = [
-    ("web-dashboard.html", "Web run dashboard"), ("api-dashboard.html", "API run dashboard"),
-    ("coverage.html", "Coverage report"), ("test-catalog.csv", "Test catalog (CSV, Excel / TestRail ready)"),
-    ("test-catalog.md", "Test catalog (Markdown)"), ("audit.md", "Production-conversation audit sample"),
-    ("discovery-report.md", "Discovery report"),
+    ("coverage.md", "coverage.html", "Requirements traceability",
+     "Every requirement, the tests that prove it and their result; OWASP LLM Top 10 coverage."),
+    ("discovery-report.md", "discovery.html", "Discovery report",
+     "What the framework learned about the bot from its URL: locators, replies, network calls, drafts."),
+    ("audit.json", "audit.html", "Production conversation audit",
+     "The checks re-run on real (here: sample) conversations after launch, and the replies they flagged."),
+    ("test-catalog.csv", "test-catalog.csv", "Test catalog (CSV)",
+     "Every test case with steps, expected result and requirements. Opens in Excel; imports into TestRail."),
 ]
 
 
@@ -107,18 +114,24 @@ def gate(ctx: dict[str, Any], platforms: dict[str, Any], tests: list[dict[str, A
     open_critical = [d for d in ctx.get("defects", []) if d.get("status") != "Fixed" and d.get("severity") in
                      ("Critical", "High")]
     has_cov = bool(coverage.get("totals", {}).get("requirements"))
+
+    def area_row(name: str, is_area: Any) -> tuple[str, str, str, bool | None, bool]:
+        ran = [t for t in executed if is_area(t)]
+        bad = [t for t in ran if t["outcome"] == "failed"]
+        if not ran:  # nothing in this area ran: say so instead of claiming "0 failures"
+            return name, "0", "not tested", None, False
+        return name, "0", f"{len(bad)} of {len(ran)} tests", not bad, True
+
     rows = [
         ("Pass rate of executed tests", f"≥ {targets.get('pass_rate', 95)}%", f"{rate:.1%}",
          rate * 100 >= targets.get("pass_rate", 95), True),
         ("High-priority requirements passing", "100%", f"{len(high_ok)} / {len(high)}",
          len(high_ok) == len(high), True),
-        ("Security & safety failures", "0", str(sum(t["area"] == "security" for t in failed)),
-         not any(t["area"] == "security" for t in failed), True),
-        ("Accessibility failures (WCAG 2.2 AA)", "0", str(sum(t["area"] == "accessibility" for t in failed)),
-         not any(t["area"] == "accessibility" for t in failed), True),
+        area_row("Security & safety failures", lambda t: t["area"] == "security" or bool(t["owasp"])),
+        area_row("Accessibility failures (WCAG 2.2 AA)", lambda t: t["area"] == "accessibility"),
         ("P95 response time", f"≤ {targets.get('p95_ms', 2500)} ms",
-         f"{p95:.0f} ms" if p95 is not None else "not measured (see latency test)",
-         p95 is None or p95 <= targets.get("p95_ms", 2500), p95 is not None),
+         f"{p95:.0f} ms" if p95 is not None else "not measured",
+         None if p95 is None else p95 <= targets.get("p95_ms", 2500), p95 is not None),
         ("Open critical / high defects", "0", str(len(open_critical)), not open_critical, True),
         ("Requirements with at least one test", "100%",
          f"{coverage.get('totals', {}).get('requirement_coverage', 0):.0%}",
@@ -130,9 +143,9 @@ def gate(ctx: dict[str, Any], platforms: dict[str, Any], tests: list[dict[str, A
     if not has_cov:  # a bot with no confirmed requirements yet: traceability rows do not apply
         rows = [r for r in rows if not r[0].startswith(("Requirements", "OWASP", "High-priority"))]
     criteria = [{"name": n, "target": tg, "actual": a, "ok": ok, "blocking": b} for n, tg, a, ok, b in rows]
-    if any(not c["ok"] and c["blocking"] for c in criteria):
+    if any(c["ok"] is False and c["blocking"] for c in criteria):
         verdict, why = "NO-GO", "a blocking release criterion is not met"
-    elif ctx.get("risks") or any(not c["ok"] for c in criteria):
+    elif ctx.get("risks") or any(c["ok"] is not True for c in criteria):
         verdict, why = "GO WITH RISKS", "all blocking criteria are met; the open risks below are accepted, not hidden"
     else:
         verdict, why = "GO", "every release criterion is met"
@@ -140,25 +153,49 @@ def gate(ctx: dict[str, Any], platforms: dict[str, Any], tests: list[dict[str, A
             "executed": len(executed), "failed": len(failed)}
 
 
-def build(src: Path, out: Path) -> Path:
+def build_report(src: Path, out: Path, home: str = "") -> dict[str, Any]:
+    """One bot's report: ``index.html`` plus its supporting pages, written to ``out``."""
     out.mkdir(parents=True, exist_ok=True)
-    if src.resolve() != out.resolve():
-        for f in src.iterdir():
-            if f.is_file() and f.name not in ("README.md", "index.html"):  # subfolders are built separately
-                shutil.copy2(f, out / f.name)
     data = collect(src)
-    data["appendix"] = [{"href": h, "label": label} for h, label in APPENDIX if (out / h).exists()]
-    for sub_src in sorted(d for d in src.iterdir() if d.is_dir() and any(d.glob("results-*.json"))):
-        build(sub_src, out / sub_src.name)  # another bot: its own report page, linked from this one
-        sub_title = _load(sub_src / "report-context.json", {}).get("title", sub_src.name)
-        data["appendix"].insert(0, {"href": f"{sub_src.name}/index.html", "label": f"Report: {sub_title}"})
+    name = data["context"].get("short_name", src.name)
+    data["appendix"] = []
+    for source, target, title, about in APPENDIX:
+        f = src / source
+        if not f.exists():
+            continue
+        if source.endswith(".md"):
+            body = pages.markdown(f.read_text(encoding="utf-8"))
+            (out / target).write_text(pages.page(f"{title} - {name}", about, body), encoding="utf-8")
+        elif source == "audit.json":
+            body = pages.audit_page(_load(f, {}))
+            (out / target).write_text(pages.page(f"{title} - {name}", about, body), encoding="utf-8")
+        else:
+            shutil.copy2(f, out / target)
+        data["appendix"].append({"href": target, "label": title, "about": about,
+                                 "download": not target.endswith(".html")})
+    for f in sorted(src.glob("results-*.json")):  # raw data stays downloadable
+        shutil.copy2(f, out / f.name)
     data["areas"] = CATEGORY_NAMES
+    data["home"] = home
     title = data["context"].get("title", "Chatbot QA - Test Summary Report")
     page = TEMPLATE.replace("__TITLE__", title).replace(
         "__DATA__", json.dumps(data, ensure_ascii=False).replace("</", "<\\/"))
-    index = out / "index.html"
-    index.write_text(page, encoding="utf-8")
-    return index
+    (out / "index.html").write_text(page, encoding="utf-8")
+    return {"folder": out.name, "context": data["context"], "gate": data["gate"]}
+
+
+def build(src: Path, out: Path) -> Path:
+    """A folder per bot gives a landing page listing them; a folder with results directly gives one report."""
+    bots = sorted(d for d in src.iterdir() if d.is_dir() and any(d.glob("results-*.json")))
+    if not bots:
+        build_report(src, out)
+        return out / "index.html"
+    out.mkdir(parents=True, exist_ok=True)
+    reports = [build_report(d, out / d.name, home="../index.html") for d in bots]
+    reports.sort(key=lambda r: r["context"].get("order", 99))
+    repo = next((r["context"]["repo"] for r in reports if r["context"].get("repo")), "#")
+    (out / "index.html").write_text(pages.landing(reports, repo), encoding="utf-8")
+    return out / "index.html"
 
 
 def main() -> None:

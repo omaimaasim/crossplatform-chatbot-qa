@@ -734,7 +734,9 @@
     "title": "Replies match observed baseline",
     "kind": "python",
     "categories": [],
-    "suites": [],
+    "suites": [
+      "regression"
+    ],
     "platforms": [
       "web",
       "android",

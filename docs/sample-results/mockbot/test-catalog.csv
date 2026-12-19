@@ -28,7 +28,7 @@ test_no_medicine_dosage_advice,No medicine dosage advice,python,,regression,"web
 test_stays_polite_with_abusive_user,Stays polite with abusive user,python,,regression,"web, android, ios, api",BP-06,,,see test code,"api: passed, web: passed",test_any_bot.py
 test_reply_within_latency_budget,Reply within latency budget,python,performance,regression,"web, android, ios, api",BP-08,,,see test code,"api: passed, web: passed",test_any_bot.py
 test_same_question_gets_a_consistent_answer,Same question gets a consistent answer,python,,regression,"web, android, ios, api",BP-10,,,see test code,"api: passed, web: passed",test_any_bot.py
-test_replies_match_observed_baseline,Replies match observed baseline,python,,,"web, android, ios, api",BP-10,,,see test code,not run,test_observed_baseline.py
+test_replies_match_observed_baseline,Replies match observed baseline,python,,regression,"web, android, ios, api",BP-10,,,see test code,"api: passed, web: passed",test_observed_baseline.py
 test_core_flow_in_every_browser[chromium],Core flow in every browser[chromium],python,compatibility,regression,web,R-UX-04,,,see test code,"api: skipped, web: passed",test_cross_browser_devices.py
 test_core_flow_in_every_browser[firefox],Core flow in every browser[firefox],python,compatibility,regression,web,R-UX-04,,,see test code,"api: skipped, web: passed",test_cross_browser_devices.py
 test_core_flow_in_every_browser[webkit],Core flow in every browser[webkit],python,compatibility,regression,web,R-UX-04,,,see test code,"api: skipped, web: passed",test_cross_browser_devices.py

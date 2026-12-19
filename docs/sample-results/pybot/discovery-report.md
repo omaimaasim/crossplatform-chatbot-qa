@@ -2,7 +2,7 @@
 
 Site: https://huggingfaceswarms-pybot.hf.space/
 
-Everything below was **found automatically** and needs a person to confirm it.
+Everything below was **found automatically**. Reviewed by QA: 2 wrong guesses corrected and marked.
 
 > The bot answered **"still loading"** while starting up, so discovery waited and asked again. `waits.not_ready_contains` in profile.yaml makes the tests do the same.
 
@@ -16,7 +16,6 @@ Everything below was **found automatically** and needs a person to confirm it.
 | bot_message | `css: div.msg.bot` | medium |
 | user_message | `css: div.msg.me` | medium |
 | messages_list | `id: log` | high |
-| typing_indicator | `css: text.slicetext` | medium |
 
 ## Capabilities
 
@@ -24,9 +23,9 @@ Everything below was **found automatically** and needs a person to confirm it.
 |---|---|
 | file upload | ❌ not seen |
 | restart button | ✅ yes |
-| typing indicator | ✅ yes |
+| typing indicator | ❌ not seen (a chart on the page was wrongly picked at first; removed on review) |
 | quick replies | ❌ not seen |
-| human handoff | ✅ yes |
+| human handoff | ❌ no: it repeats the request back but cannot pass you to a person (corrected on review) |
 | streaming | ❌ not seen |
 
 ## Network

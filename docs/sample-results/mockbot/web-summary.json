@@ -5,10 +5,11 @@
     "generated_at": "2026-12-19T16:52:15+00:00"
   },
   "totals": {
-    "passed": 137,
+    "passed": 138,
     "failed": 0,
     "skipped": 34,
-    "pass_rate": 1.0
+    "pass_rate": 1.0,
+    "total": 172
   },
   "by_category": {
     "accessibility": {

@@ -49,7 +49,11 @@ def clean_reply(text: str) -> str:
 BUSY = re.compile(r"^\s*(…+|\.{2,}|typing\W*|thinking\W*)\s*$", re.I)
 NOT_READY = re.compile(r"\b(still loading|loading|starting up|warming up|please wait)\b", re.I)
 
-HANDOFF_WORDS = re.compile(r"\b(agent|human|representative|transfer|connect you|live chat|someone)\b", re.I)
+# A handoff is an action ("connecting you to an agent"), not the bot repeating the words "human agent" back.
+HANDOFF_WORDS = re.compile(
+    r"\b(connect(ing)? you|transferr?(ing)? you|put(ting)? you through|hand(ing)? you (over|off)|pass(ing)? you"
+    r"|(an?|the|our) (agent|representative|team member|person|colleague) will|live chat|support ticket"
+    r"|someone (from|on) (our|the) team)\b", re.I)
 
 # JS helpers run inside the page. Selectors prefer stable attributes (data-testid, id, aria-label, name)
 # over classes, and skip class names that look generated (contain digits or are very long).

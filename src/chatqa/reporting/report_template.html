@@ -27,18 +27,18 @@
 body { margin: 0; font: 15px/1.5 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; background: var(--bg); color: var(--text); }
 a { color: var(--s1); }
 .wrap { max-width: 1180px; margin: 0 auto; padding: 0 20px 60px; }
-header.hero { background: linear-gradient(120deg, var(--hero-from), var(--hero-to)); color: #fff; padding: 28px 0 70px; }
+header.hero { background: linear-gradient(120deg, var(--hero-from), var(--hero-to)); color: #fff; padding: 26px 0 30px; }
 .hero .top { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; }
 .hero .eyebrow { text-transform: uppercase; letter-spacing: .12em; font-size: 12px; opacity: .85; }
 .hero h1 { margin: 4px 0 6px; font-size: 30px; line-height: 1.2; }
-.hero .meta { display: flex; gap: 18px; flex-wrap: wrap; font-size: 14px; opacity: .92; }
+.hero .meta { display: flex; gap: 6px 22px; flex-wrap: wrap; font-size: 14px; opacity: .92; }
 .hero .meta b { font-weight: 600; }
 .theme { background: rgba(255,255,255,.15); color: #fff; border: 1px solid rgba(255,255,255,.35); border-radius: 8px; padding: 6px 12px; cursor: pointer; font: inherit; font-size: 13px; }
 nav.toc { position: sticky; top: 0; z-index: 5; background: var(--surface); border-bottom: 1px solid var(--border); }
 nav.toc .wrap { display: flex; gap: 4px; overflow-x: auto; padding-bottom: 0; }
 nav.toc a { color: var(--text-2); text-decoration: none; padding: 12px 10px; font-size: 14px; white-space: nowrap; border-bottom: 2px solid transparent; }
 nav.toc a:hover { color: var(--text); border-bottom-color: var(--s1); }
-.verdict { margin-top: -48px; background: var(--surface); border: 1px solid var(--border); border-radius: 16px; padding: 22px 24px; display: grid; grid-template-columns: auto 1fr; gap: 22px; align-items: center; box-shadow: 0 8px 24px rgba(16,24,40,.08); }
+.verdict { margin-top: 22px; background: var(--surface); border: 1px solid var(--border); border-radius: 16px; padding: 22px 24px; display: grid; grid-template-columns: auto 1fr; gap: 22px; align-items: center; box-shadow: 0 8px 24px rgba(16,24,40,.08); }
 .badge-big { border-radius: 14px; padding: 16px 22px; text-align: center; min-width: 210px; }
 .badge-big .label { font-size: 12px; letter-spacing: .1em; text-transform: uppercase; font-weight: 600; }
 .badge-big .value { font-size: 28px; font-weight: 800; line-height: 1.1; margin-top: 2px; }
@@ -121,25 +121,49 @@ tr.detail pre { white-space: pre-wrap; margin: 4px 0; font: 12.5px/1.45 ui-monos
 .defect .t { font-weight: 600; }
 .defect .m { color: var(--text-2); font-size: 13px; }
 .list { margin: 0; padding-left: 18px; } .list li { margin: 4px 0; }
+.home { color: #fff; opacity: .9; text-decoration: none; font-size: 14px; }
+.home:hover { opacity: 1; text-decoration: underline; }
+.verdict .rec { font-size: 16px; margin: 0 0 10px; }
+.verdict h4 { margin: 12px 0 4px; font-size: 13px; text-transform: uppercase; letter-spacing: .06em; color: var(--text-2); }
+.verdict .why { color: var(--text-2); font-size: 13.5px; margin: 0; }
+.bot { display: grid; grid-template-columns: 260px 1fr; gap: 16px; }
+.bot .type { border-radius: 14px; padding: 18px; background: var(--surface-2); border: 1px solid var(--border); }
+.bot .type .k { font-size: 12px; text-transform: uppercase; letter-spacing: .08em; color: var(--text-2); font-weight: 600; }
+.bot .type .v { font-size: 24px; font-weight: 800; margin: 2px 0 8px; color: var(--s1); }
+.bot .type p { margin: 0; font-size: 13.5px; color: var(--text-2); }
+.bot .scale { display: flex; gap: 4px; margin: 12px 0 4px; } .bot .scale span { flex: 1; font-size: 11.5px; text-align: center;
+  padding: 4px 0; border-radius: 6px; border: 1px solid var(--border); color: var(--text-3); }
+.bot .scale span.on { background: var(--s1); border-color: var(--s1); color: #fff; font-weight: 700; }
+.bot table td:first-child { width: 170px; color: var(--text-2); font-weight: 500; }
+.callout { margin-top: 12px; padding: 12px 16px; border-left: 4px solid var(--s1); background: var(--surface-2); border-radius: 0 10px 10px 0; font-size: 14px; }
+.apx { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px; }
+.apx a { display: block; text-decoration: none; color: inherit; background: var(--surface); border: 1px solid var(--border);
+  border-radius: 12px; padding: 14px 16px; transition: border-color .15s; }
+.apx a:hover { border-color: var(--s1); }
+.apx .t { font-weight: 600; color: var(--s1); } .apx .a { color: var(--text-2); font-size: 13.5px; margin: 4px 0 8px; }
+.apx .k { font-size: 12px; color: var(--text-3); text-transform: uppercase; letter-spacing: .06em; }
 footer { color: var(--text-3); font-size: 13px; margin-top: 40px; border-top: 1px solid var(--border); padding-top: 16px; }
 details summary { cursor: pointer; color: var(--text-2); font-size: 13px; margin-top: 10px; }
-@media (max-width: 820px) { .grid2, .verdict { grid-template-columns: 1fr; } .bar-row { grid-template-columns: 120px 1fr 60px; } }
+@media (max-width: 820px) { .grid2, .verdict, .bot { grid-template-columns: 1fr; } .bar-row { grid-template-columns: 120px 1fr 60px; } }
 @media print { nav.toc, .theme, .filters { display: none; } header.hero { -webkit-print-color-adjust: exact; print-color-adjust: exact; } .scroll { max-height: none; } }
 </style>
 </head>
 <body>
 <header class="hero"><div class="wrap">
-  <div class="top"><div class="eyebrow">Test Summary Report</div><button class="theme" id="theme" type="button">Dark mode</button></div>
+  <div class="top"><div class="eyebrow"><a class="home" id="home" href="#" hidden>← All reports</a> <span id="eyebrow">Test Summary Report</span></div><button class="theme" id="theme" type="button">Dark mode</button></div>
   <h1 id="title"></h1>
   <div class="meta" id="meta"></div>
 </div></header>
 <nav class="toc" aria-label="Sections"><div class="wrap">
-  <a href="#summary">Summary</a><a href="#gate">Release gate</a><a href="#results">Results</a><a href="#traceability">Requirements</a>
+  <a href="#summary">Summary</a><a href="#bot">Bot under test</a><a href="#gate">Release gate</a><a href="#results">Results</a><a href="#traceability">Requirements</a>
   <a href="#owasp">OWASP LLM Top 10</a><a href="#performance">Performance</a><a href="#defects">Defects</a><a href="#scope">Scope &amp; risks</a><a href="#log">Test log</a><a href="#appendix">Appendix</a>
 </div></nav>
 <main class="wrap">
   <div class="verdict" id="summary"></div>
   <div class="kpis" id="kpis"></div>
+
+  <section id="bot"><h2>Bot under test</h2><p class="sub">What kind of bot this is decides which risks matter most and how the tests were chosen.</p>
+    <div class="bot"><div class="type" id="botType"></div><div class="card"><table id="botFacts"></table><div class="callout" id="botImpact"></div></div></div></section>
 
   <section id="gate"><h2>Release gate</h2><p class="sub">Every criterion the release is judged on, with its target and the measured result. Blocking criteria decide GO / NO-GO.</p>
     <div class="card"><table class="gate" id="gateTable"></table></div></section>
@@ -183,7 +207,7 @@ details summary { cursor: pointer; color: var(--text-2); font-size: 13px; margin
     <div class="filters" id="logFilters"></div>
     <div class="scroll"><table id="logTable"></table></div></section>
 
-  <section id="appendix"><h2>Appendix</h2><p class="sub">Raw reports behind this page.</p><ul class="list" id="appendixList"></ul></section>
+  <section id="appendix"><h2>Appendix: supporting reports</h2><p class="sub">The detail behind this page. Each opens as its own page; CSV and JSON files download.</p><div class="apx" id="appendixList"></div></section>
   <footer id="foot"></footer>
 </main>
 <div id="tip" role="tooltip"></div>
@@ -221,7 +245,8 @@ const T = D.tests, G = D.gate;
 const platforms = Object.keys(D.platforms);
 $("title").textContent = C.title || "Chatbot QA - Test Summary Report";
 document.title = $("title").textContent;
-const meta = [["Bot", C.bot], ["Release", C.release], ["Environment", C.environment], ["Platforms", platforms.map(p => p.toUpperCase()).join(" · ")],
+if (D.home) { $("home").hidden = false; $("home").href = D.home; $("eyebrow").textContent = "· Test Summary Report"; }
+const meta = [["Bot", C.bot], ["Scope", C.release], ["Environment", C.environment], ["Platforms", platforms.map(p => p.toUpperCase()).join(" · ")],
               ["Prepared by", C.prepared_by], ["Generated", D.generated_at]];
 $("meta").innerHTML = meta.filter(m => m[1]).map(([k, v]) => `<span>${k}: <b>${esc(v)}</b></span>`).join("");
 
@@ -236,8 +261,21 @@ const summaryPoints = [
   `<b>${cov.owasp_covered ?? 0} / 10</b> OWASP LLM risks are tested; the rest cannot be tested through the chat window.`] : []),
   `<b>${(C.defects || []).length}</b> finding(s): <b>${(C.defects || []).filter(d => d.status === "Fixed").length}</b> fixed and re-tested, <b>${(C.defects || []).filter(d => d.status !== "Fixed").length}</b> open for review.`,
   ...(C.highlights || [])];
+const md = s => esc(s).replace(/\*\*(.+?)\*\*/g, "<b>$1</b>").replace(/`([^`]+)`/g, "<code>$1</code>");
+const keyFindings = C.key_findings ? C.key_findings.map(md) : summaryPoints;
 $("summary").innerHTML = `<div class="badge-big ${vcls}"><div class="label">Release recommendation</div><div class="value">${G.verdict}</div></div>
-  <div><p><b>Recommendation: ${G.verdict}</b>, because ${esc(G.why)}.</p><ul>${summaryPoints.map(p => `<li>${p}</li>`).join("")}</ul></div>`;
+  <div>${C.recommendation ? `<p class="rec"><b>${md(C.recommendation)}</b></p>` : ""}<p class="why">Gate result: ${G.verdict}, because ${esc(G.why)} (see Release gate).</p>
+  <h4>Key findings</h4><ul>${keyFindings.map(p => `<li>${p}</li>`).join("")}</ul></div>`;
+
+// ---------- bot under test ----------
+const BP = C.bot_profile;
+if (BP) {
+  const kinds = ["Rule-based", "Hybrid", "LLM-based"];
+  $("botType").innerHTML = `<div class="k">Bot type</div><div class="v">${esc(BP.type)}</div>
+    <div class="scale">${kinds.map(k => `<span class="${k === BP.type ? "on" : ""}">${k}</span>`).join("")}</div><p>${esc(BP.type_note)}</p>`;
+  $("botFacts").innerHTML = BP.facts.map(([k, v]) => `<tr><td>${esc(k)}</td><td>${esc(v)}</td></tr>`).join("");
+  $("botImpact").innerHTML = `<b>What this means for testing:</b> ${esc(BP.testing_impact)}${BP.source ? `<br><span style="color:var(--text-3);font-size:12.5px">Source: ${esc(BP.source)}</span>` : ""}`;
+} else { $("bot").remove(); document.querySelector('nav.toc a[href="#bot"]').remove(); }
 
 const latP95 = Math.max(...platforms.map(p => D.platforms[p].latency.p95 || 0));
 const kpis = [
@@ -246,7 +284,7 @@ const kpis = [
   ...(cov.requirements ? [["Requirements covered", `${Math.round((cov.requirement_coverage || 0) * 100)}%`, `${cov.requirements_covered} of ${cov.requirements}`],
   ["OWASP LLM risks", `${cov.owasp_covered} / 10`, "2 not testable from chat"]] : [["Evidence", "Best practice", "no confirmed facts yet"]]),
   ["P95 response", latP95 ? `${Math.round(latP95)} ms` : "n/a", `budget ${(C.gate || {}).p95_ms || 2500} ms`],
-  ["Unique test cases", cov.tests ?? new Set(T.map(t => t.id + t.variant)).size, `${T.length} runs incl. ${T.length - G.executed} not applicable`],
+  ["Unique test cases", cov.tests ?? new Set(T.map(t => t.id + t.variant)).size, T.length > G.executed ? `${T.length} runs, ${T.length - G.executed} not applicable here` : `${T.length} runs, all applicable`],
   ["Findings", (C.defects || []).length, `${(C.defects || []).filter(d => d.status === "Fixed").length} fixed · ${(C.defects || []).filter(d => d.status !== "Fixed").length} open`],
 ];
 $("kpis").innerHTML = kpis.map(([k, v, d]) => `<div class="kpi"><div class="k">${k}</div><div class="v">${v}</div><div class="d">${d}</div></div>`).join("");
@@ -254,7 +292,7 @@ $("kpis").innerHTML = kpis.map(([k, v, d]) => `<div class="kpi"><div class="k">$
 // ---------- gate ----------
 $("gateTable").innerHTML = `<tr><th>Criterion</th><th>Target</th><th>Actual</th><th>Result</th><th>Type</th></tr>` +
   G.criteria.map(c => `<tr><td>${esc(c.name)}</td><td>${esc(c.target)}</td><td>${esc(c.actual)}</td>
-  <td>${c.ok ? '<span class="ok">✓ Met</span>' : '<span class="no">✗ Not met</span>'}</td><td>${c.blocking ? "Blocking" : "Informational"}</td></tr>`).join("");
+  <td>${c.ok === null ? '<span class="pill p-skip">– Not tested</span>' : c.ok ? '<span class="ok">✓ Met</span>' : '<span class="no">✗ Not met</span>'}</td><td>${c.blocking ? "Blocking" : "Informational"}</td></tr>`).join("");
 
 // ---------- stacked bars ----------
 const statusLegend = `<span><i style="background:var(--good)"></i>Passed</span><span><i style="background:var(--bad)"></i>Failed</span><span><i style="background:var(--skip)"></i>Skipped (not applicable)</span>`;
@@ -374,7 +412,8 @@ document.querySelectorAll("#logFilters .chip").forEach(b => b.onclick = () => {
 drawLog();
 
 // ---------- appendix ----------
-$("appendixList").innerHTML = (D.appendix || []).map(a => `<li><a href="${a.href}">${esc(a.label)}</a></li>`).join("");
+$("appendixList").innerHTML = (D.appendix || []).map(a => `<a href="${a.href}"${a.download ? " download" : ""}><div class="t">${esc(a.label)}</div>
+  <div class="a">${esc(a.about || "")}</div><div class="k">${a.download ? "⬇ Download" : "Open page →"}</div></a>`).join("");
 $("foot").innerHTML = `${esc(C.footer || "")} Generated ${esc(D.generated_at)} by <a href="${esc(C.repo || "#")}">crossplatform-chatbot-qa</a>.`;
 </script>
 </body>
