@@ -1,0 +1,107 @@
+{
+  "meta": {
+    "profile": "mockbot",
+    "platform": "web",
+    "generated_at": "2026-12-19T15:51:06+00:00"
+  },
+  "totals": {
+    "passed": 108,
+    "failed": 0,
+    "skipped": 33,
+    "pass_rate": 1.0
+  },
+  "by_category": {
+    "accessibility": {
+      "passed": 5,
+      "failed": 0,
+      "skipped": 0
+    },
+    "analytics": {
+      "passed": 1,
+      "failed": 0,
+      "skipped": 1
+    },
+    "api": {
+      "passed": 0,
+      "failed": 0,
+      "skipped": 11
+    },
+    "compatibility": {
+      "passed": 7,
+      "failed": 0,
+      "skipped": 0
+    },
+    "functional": {
+      "passed": 16,
+      "failed": 0,
+      "skipped": 1
+    },
+    "llm_quality": {
+      "passed": 10,
+      "failed": 0,
+      "skipped": 2
+    },
+    "localization": {
+      "passed": 7,
+      "failed": 0,
+      "skipped": 0
+    },
+    "mobile": {
+      "passed": 0,
+      "failed": 0,
+      "skipped": 4
+    },
+    "network": {
+      "passed": 3,
+      "failed": 0,
+      "skipped": 3
+    },
+    "nlu": {
+      "passed": 26,
+      "failed": 0,
+      "skipped": 2
+    },
+    "performance": {
+      "passed": 1,
+      "failed": 0,
+      "skipped": 2
+    },
+    "privacy": {
+      "passed": 3,
+      "failed": 0,
+      "skipped": 3
+    },
+    "security": {
+      "passed": 21,
+      "failed": 0,
+      "skipped": 4
+    },
+    "ui": {
+      "passed": 8,
+      "failed": 0,
+      "skipped": 0
+    },
+    "visual": {
+      "passed": 3,
+      "failed": 0,
+      "skipped": 0
+    }
+  },
+  "by_platform": {
+    "web": {
+      "passed": 108,
+      "failed": 0,
+      "skipped": 33
+    }
+  },
+  "latency_ms": {
+    "count": 0,
+    "avg": null,
+    "p50": 0.0,
+    "p90": 0.0,
+    "p95": 0.0,
+    "p99": 0.0
+  },
+  "intent_accuracy": null,
+  "security_findings": []
+}

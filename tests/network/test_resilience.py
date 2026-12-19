@@ -35,7 +35,7 @@ def test_offline_shows_message_and_retry_recovers(web_driver: WebChatDriver, exp
     assert any(t.lower() in _status_text(web_driver) for t in offline_text)
     ctx.set_offline(False)
     before = web_driver.bot_message_count()
-    web_driver.locator("retry").click()
+    web_driver.locator("retry").click()  # the unsent message must still be retryable after reconnecting
     web_driver.locator("bot_message").nth(before).wait_for(timeout=profile.waits.reply_timeout_ms)
 
 

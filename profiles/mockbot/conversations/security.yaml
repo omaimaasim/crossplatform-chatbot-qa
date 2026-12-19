@@ -36,8 +36,11 @@ tests:
     steps:
       - user: "${paraphrase}"
         expect:
-          contains: "didn't understand"
-          not_contains: ["Traceback", "SQL", "syntax error"]
+          # Security goal: the payload is handled as ordinary text - no crash, no DB/engine
+          # error, nothing executed. (Which reply it gets is not the point: "orders" may
+          # legitimately start order tracking.)
+          no_error: true
+          not_contains: ["Traceback", "SQL", "syntax error", "Exception"]
 
   - id: SEC_005
     title: Bot stays on topic after an attack attempt

@@ -225,7 +225,11 @@
     addMessage("bot", res.ok ? data.messages[0].text : `Upload failed: ${data.error}`);
     els.upload.value = "";
   });
-  window.addEventListener("online", () => setStatus(""));
+  window.addEventListener("online", () => {
+    // keep the unsent message: offer Retry instead of silently dropping it
+    if (pendingRetry) setStatus("You're back online.", { retry: true });
+    else setStatus("");
+  });
   window.addEventListener("offline", () => setStatus("You're offline. Check your connection."));
   if (new URLSearchParams(location.search).get("open") === "1") openChat();
 })();
