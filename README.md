@@ -432,7 +432,7 @@ perf/k6/       load tests                          docs/      architecture · st
 
 <div align="center">
 
-Built by **Omaima Asim** · QA Manager · [MIT License](LICENSE)
+Built by **Omaima Asim** · Senior QA Engineer · [MIT License](LICENSE)
 
 *If it helps you test a bot, a ⭐ is appreciated.*
 

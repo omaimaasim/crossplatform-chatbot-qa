@@ -70,6 +70,13 @@ class UIChatDriver(ChatbotDriver):
         if self._has("launcher") and not self._visible("input"):
             self._click(self._first("launcher"))
         poll_until(lambda: self._visible("input"), self._timeout(None), message="chat input to appear")
+        # Let the welcome message / restored history finish rendering, so it is never counted as part of
+        # the first reply (seen on slow CI machines).
+        waits = self.profile.waits
+        if self.profile.expectations.welcome_contains:  # the bot is known to greet: wait for the greeting
+            poll_until(lambda: self.bot_message_count() > 0, self._timeout(None), waits.poll_ms,
+                       message="the welcome message")
+        wait_until_stable(self.bot_message_count, waits.stable_ms, self._timeout(None), waits.poll_ms)
 
     def close_chat(self) -> None:
         if self._has("close") and self._visible("close"):
