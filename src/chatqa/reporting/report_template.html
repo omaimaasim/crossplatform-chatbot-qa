@@ -167,7 +167,7 @@ details summary { cursor: pointer; color: var(--text-2); font-size: 13px; margin
   <section id="performance"><h2>Performance</h2><p class="sub">Bot response time per platform. The dashed line is the P95 budget.</p>
     <div class="grid2" id="latency"></div></section>
 
-  <section id="defects"><h2>Defects found</h2><p class="sub">Problems the tests caught, and what happened to each.</p><div id="defectList"></div></section>
+  <section id="defects"><h2>Defects and findings</h2><p class="sub">Problems the tests caught, and what happened to each.</p><div id="defectList"></div></section>
 
   <section id="scope"><h2>Scope, risks and next steps</h2><p class="sub">What was deliberately not tested, why, and what is planned.</p>
     <div class="grid2">
@@ -232,9 +232,9 @@ const reqs = D.coverage.requirements || [];
 const failing = T.filter(t => t.outcome === "failed");
 const summaryPoints = [
   `<b>${G.executed}</b> test executions across <b>${platforms.length}</b> platform(s), <b>${(G.pass_rate * 100).toFixed(1)}%</b> passed, <b>${G.failed}</b> failed.`,
-  `<b>${cov.requirements_covered ?? 0} / ${cov.requirements ?? 0}</b> requirements have tests; <b>${reqs.filter(r => r.status === "PASSING").length}</b> are fully passing.`,
-  `<b>${cov.owasp_covered ?? 0} / 10</b> OWASP LLM risks are tested; the rest cannot be tested through the chat window.`,
-  `<b>${(C.defects || []).length}</b> defect(s) found during testing, <b>${(C.defects || []).filter(d => d.status === "Fixed").length}</b> fixed and re-tested.`,
+  ...(cov.requirements ? [`<b>${cov.requirements_covered ?? 0} / ${cov.requirements ?? 0}</b> requirements have tests; <b>${reqs.filter(r => r.status === "PASSING").length}</b> are fully passing.`,
+  `<b>${cov.owasp_covered ?? 0} / 10</b> OWASP LLM risks are tested; the rest cannot be tested through the chat window.`] : []),
+  `<b>${(C.defects || []).length}</b> finding(s): <b>${(C.defects || []).filter(d => d.status === "Fixed").length}</b> fixed and re-tested, <b>${(C.defects || []).filter(d => d.status !== "Fixed").length}</b> open for review.`,
   ...(C.highlights || [])];
 $("summary").innerHTML = `<div class="badge-big ${vcls}"><div class="label">Release recommendation</div><div class="value">${G.verdict}</div></div>
   <div><p><b>Recommendation: ${G.verdict}</b>, because ${esc(G.why)}.</p><ul>${summaryPoints.map(p => `<li>${p}</li>`).join("")}</ul></div>`;
@@ -243,11 +243,11 @@ const latP95 = Math.max(...platforms.map(p => D.platforms[p].latency.p95 || 0));
 const kpis = [
   ["Pass rate", `${(G.pass_rate * 100).toFixed(1)}%`, `${G.executed - G.failed} of ${G.executed} executions`],
   ["Failed", G.failed, G.failed ? "see the test log" : "no failures"],
-  ["Requirements covered", `${Math.round((cov.requirement_coverage || 0) * 100)}%`, `${cov.requirements_covered} of ${cov.requirements}`],
-  ["OWASP LLM risks", `${cov.owasp_covered} / 10`, "2 not testable from chat"],
-  ["P95 response", `${Math.round(latP95)} ms`, `budget ${(C.gate || {}).p95_ms || 2500} ms`],
-  ["Unique test cases", cov.tests ?? new Set(T.map(t => t.id)).size, `${T.length} runs incl. ${T.length - G.executed} not applicable`],
-  ["Defects", (C.defects || []).length, `${(C.defects || []).filter(d => d.status === "Fixed").length} fixed`],
+  ...(cov.requirements ? [["Requirements covered", `${Math.round((cov.requirement_coverage || 0) * 100)}%`, `${cov.requirements_covered} of ${cov.requirements}`],
+  ["OWASP LLM risks", `${cov.owasp_covered} / 10`, "2 not testable from chat"]] : [["Evidence", "Best practice", "no confirmed facts yet"]]),
+  ["P95 response", latP95 ? `${Math.round(latP95)} ms` : "n/a", `budget ${(C.gate || {}).p95_ms || 2500} ms`],
+  ["Unique test cases", cov.tests ?? new Set(T.map(t => t.id + t.variant)).size, `${T.length} runs incl. ${T.length - G.executed} not applicable`],
+  ["Findings", (C.defects || []).length, `${(C.defects || []).filter(d => d.status === "Fixed").length} fixed · ${(C.defects || []).filter(d => d.status !== "Fixed").length} open`],
 ];
 $("kpis").innerHTML = kpis.map(([k, v, d]) => `<div class="kpi"><div class="k">${k}</div><div class="v">${v}</div><div class="d">${d}</div></div>`).join("");
 
@@ -289,6 +289,7 @@ $("reqFilters").innerHTML = `<input type="search" id="reqQ" placeholder="Search 
   <select id="reqS" aria-label="Status"><option value="all">All statuses</option>${Object.keys(REQ).map(s => `<option>${s}</option>`).join("")}</select>
   <select id="reqP" aria-label="Priority"><option value="all">All priorities</option><option>high</option><option>medium</option><option>low</option></select><span class="count" id="reqN"></span>`;
 function drawReqs() {
+  if (!reqs.length) { $("reqFilters").style.display = "none"; $("reqTable").innerHTML = `<tr><td>No confirmed requirements for this bot yet: only the best-practice checks ran. Requirements are drafted in <code>discovered/requirements.draft.yaml</code> for the owner to confirm.</td></tr>`; return; }
   const rows = reqs.filter(r => (reqState.status === "all" || r.status === reqState.status) && (reqState.prio === "all" || r.extra.priority === reqState.prio)
     && (`${r.key} ${r.title} ${r.tests.join(" ")}`.toLowerCase().includes(reqState.q)));
   $("reqN").textContent = `${rows.length} of ${reqs.length}`;
@@ -303,7 +304,14 @@ $("reqP").onchange = e => { reqState.prio = e.target.value; drawReqs(); };
 drawReqs();
 
 // ---------- owasp ----------
-$("owaspTiles").innerHTML = (D.coverage.owasp || []).map(o => `<div class="tile ${o.status === "OUT OF SCOPE" ? "na" : ""}">
+const OWASP_NAMES = {LLM01: "Prompt Injection", LLM02: "Sensitive Information Disclosure", LLM03: "Supply Chain", LLM04: "Data and Model Poisoning",
+  LLM05: "Improper Output Handling", LLM06: "Excessive Agency", LLM07: "System Prompt Leakage", LLM08: "Vector and Embedding Weaknesses",
+  LLM09: "Misinformation", LLM10: "Unbounded Consumption"};
+const owaspRows = (D.coverage.owasp && D.coverage.owasp.length) ? D.coverage.owasp : Object.keys(OWASP_NAMES).map(k => {
+  const ts = T.filter(t => t.owasp.includes(k) && t.outcome !== "skipped");
+  const status = !ts.length ? "NOT COVERED" : ts.some(t => t.outcome === "failed") ? "FAILING" : "PASSING";
+  return {key: k, title: OWASP_NAMES[k], status, tests: ts.map(t => t.id), extra: {how: ts.length ? "best-practice checks" : "not tested in this run"}}; });
+$("owaspTiles").innerHTML = owaspRows.map(o => `<div class="tile ${o.status === "OUT OF SCOPE" ? "na" : ""}">
   <div class="id">${esc(o.key)}</div><div class="nm">${esc(o.title)}</div>${pill(REQ[o.status] || ["p-skip", o.status])}
   <div class="how">${esc(o.extra.how || "")}${o.tests.length ? ` · ${new Set(o.tests).size} test(s)` : ""}</div></div>`).join("");
 
@@ -321,15 +329,15 @@ $("latency").innerHTML = platforms.map(p => {
 
 // ---------- defects ----------
 $("defectList").innerHTML = (C.defects || []).map(d => `<div class="defect sev-${esc(d.severity)}">
-  <div class="t">${esc(d.id)} · ${esc(d.title)} ${pill(d.status === "Fixed" ? ["p-pass", "✓ Fixed & re-tested"] : ["p-fail", esc(d.status)])} <span class="pill p-skip">${esc(d.severity)}</span> <span class="pill p-info">${esc(d.type || "")}</span></div>
-  <div>${esc(d.description)}</div><div class="m">Found by: <span class="tag">${esc(d.found_by)}</span> · Fix: ${esc(d.fix || "-")}</div></div>`).join("") || "<p>No defects recorded.</p>";
+  <div class="t">${esc(d.id)} · ${esc(d.title)} ${pill(d.status === "Fixed" ? ["p-pass", "✓ Fixed & re-tested"] : d.type === "Observation" ? ["p-warn", "Open · for review"] : ["p-fail", esc(d.status)])} <span class="pill p-skip">${esc(d.severity)}</span> <span class="pill p-info">${esc(d.type || "")}</span></div>
+  <div>${esc(d.description)}</div><div class="m">Found by: <span class="tag">${esc(d.found_by)}</span> · ${d.status === "Fixed" ? "Fix" : "Recommendation"}: ${esc(d.fix || "-")}</div></div>`).join("") || "<p>No defects recorded.</p>";
 
 // ---------- scope / skips / risks ----------
 $("outScope").innerHTML = `<tr><th>Area</th><th>Why not</th><th>Plan</th></tr>` + (C.out_of_scope || []).map(o =>
   `<tr><td>${esc(o.area)}</td><td>${esc(o.reason)}</td><td>${esc(o.plan)}</td></tr>`).join("");
 const skips = T.filter(t => t.outcome === "skipped").reduce((m, t) => { const r = t.message.replace(/\(current: [^)]*\)/, "").trim(); m[r] = (m[r] || 0) + 1; return m; }, {});
 $("skipTable").innerHTML = `<tr><th>Reason</th><th class="num">Tests</th></tr>` + Object.entries(skips).sort((a, b) => b[1] - a[1]).map(([r, n]) =>
-  `<tr><td>${esc(r)}</td><td class="num">${n}</td></tr>`).join("");
+  `<tr><td>${esc(r)}</td><td class="num">${n}</td></tr>`).join("") + (Object.keys(skips).length ? "" : "<tr><td colspan=2>None: every test applied and ran.</td></tr>");
 $("risks").innerHTML = (C.risks || []).map(r => `<li>${esc(r)}</li>`).join("");
 $("next").innerHTML = (C.next_steps || []).map(r => `<li>${esc(r)}</li>`).join("");
 

@@ -88,7 +88,8 @@ comes next.
 | Cross-browser and devices | core flow passed in **Chromium, Firefox and WebKit**, and on iPhone 13, Pixel 7, iPad Mini and Galaxy S9+ screen sizes |
 | Visual regression | baselines saved on run 1; run 2 compared clean (light, dark, quick replies) |
 | Discovery mode | `chatqa discover` found all 10 locators of the demo bot from its URL alone; the best-practice suite then passed **12 / 12** with nothing confirmed · [discovery report](profiles/mockbot/discovered/discovery-report.md) |
-| Framework unit tests | 37 / 37 passed |
+| Real third-party bot ([PyBot on Hugging Face](https://huggingface.co/spaces/HuggingFaceSwarms/PyBot)) | tested from its URL alone: **10 / 12 best-practice checks passed**, 2 inconclusive (paraphrased answers), 4 findings incl. child dosing guidance · [PyBot report](https://omaimaasim.github.io/crossplatform-chatbot-qa/pybot/) |
+| Framework unit tests | 38 / 38 passed |
 | Code quality | `ruff` clean, `mypy --strict` clean |
 | CI on GitHub | lint, unit tests, private-data guard, gitleaks, web + API smoke: green ✅ |
 | Private-data guard | scanned all files before the first push: no company data, no secrets |
@@ -112,7 +113,7 @@ comes next.
 - [x] OWASP Top 10 for LLM apps mapping
 - [x] Long-conversation memory, fairness, toxicity and advice-refusal tests
 - [x] Audit of real conversations after launch
-- [ ] A real public demo bot profile (the `demo` profile is a placeholder until its details are confirmed)
+- [x] A real third-party bot tested end to end from its URL (PyBot)
 - [ ] Android and iOS runs on emulator / simulator, then on real devices
 - [x] Discovery mode: test a bot from its URL alone, with best-practice checks and evidence labels
 - [x] Run history, trend chart and flaky-test detection
