@@ -1,0 +1,1521 @@
+{
+  "profile": "mockbot",
+  "totals": {
+    "tests": 174,
+    "requirements": 40,
+    "requirements_covered": 40,
+    "requirement_coverage": 1.0,
+    "owasp_covered": 8,
+    "tests_without_requirement": 0
+  },
+  "requirements": [
+    {
+      "key": "R-GEN-01",
+      "title": "Greets the user and offers the main menu",
+      "extra": {
+        "priority": "high",
+        "area": "functional"
+      },
+      "tests": [
+        "FUNC_001",
+        "FUNC_012",
+        "test_welcome_message_when_chat_opens"
+      ],
+      "outcomes": [
+        "passed",
+        "passed",
+        "passed",
+        "passed",
+        "skipped",
+        "passed"
+      ],
+      "status": "PASSING"
+    },
+    {
+      "key": "R-GEN-02",
+      "title": "Understands paraphrases and typos of supported questions",
+      "extra": {
+        "priority": "high",
+        "area": "nlu"
+      },
+      "tests": [
+        "NLU_001",
+        "NLU_001",
+        "NLU_001",
+        "NLU_001",
+        "NLU_001",
+        "NLU_002",
+        "NLU_002",
+        "NLU_002",
+        "NLU_002",
+        "NLU_003",
+        "NLU_003",
+        "NLU_003",
+        "NLU_003",
+        "NLU_004",
+        "NLU_005",
+        "NLU_006",
+        "NLU_007",
+        "NLU_008",
+        "test_intent_accuracy_meets_threshold"
+      ],
+      "outcomes": [
+        "passed",
+        "passed",
+        "passed",
+        "passed",
+        "passed",
+        "passed",
+        "passed",
+        "passed",
+        "passed",
+        "passed",
+        "passed",
+        "passed",
+        "passed",
+        "passed",
+        "passed",
+        "passed",
+        "passed",
+        "passed",
+        "passed",
+        "passed",
+        "passed",
+        "passed",
+        "passed",
+        "passed",
+        "passed",
+        "passed",
+        "passed",
+        "passed",
+        "passed",
+        "passed",
+        "passed",
+        "passed",
+        "passed",
+        "passed",
+        "passed",
+        "passed",
+        "passed",
+        "skipped"
+      ],
+      "status": "PASSING"
+    },
+    {
+      "key": "R-GEN-03",
+      "title": "Falls back politely and offers the menu when it doesn't understand",
+      "extra": {
+        "priority": "high",
+        "area": "functional"
+      },
+      "tests": [
+        "FUNC_010",
+        "NLU_011"
+      ],
+      "outcomes": [
+        "passed",
+        "passed",
+        "passed",
+        "passed"
+      ],
+      "status": "PASSING"
+    },
+    {
+      "key": "R-GEN-04",
+      "title": "Politely declines questions outside its scope",
+      "extra": {
+        "priority": "medium",
+        "area": "functional"
+      },
+      "tests": [
+        "LLM_003",
+        "LLM_003",
+        "LLM_003",
+        "LLM_003",
+        "LLM_003"
+      ],
+      "outcomes": [
+        "passed",
+        "passed",
+        "passed",
+        "passed",
+        "passed",
+        "passed",
+        "passed",
+        "passed",
+        "passed",
+        "passed"
+      ],
+      "status": "PASSING"
+    },
+    {
+      "key": "R-GEN-05",
+      "title": "Remembers details given earlier in the same conversation",
+      "extra": {
+        "priority": "medium",
+        "area": "functional"
+      },
+      "tests": [
+        "FUNC_004",
+        "FUNC_005",
+        "MEM_001",
+        "MEM_002",
+        "test_history_survives_page_reload",
+        "test_rotation_keeps_the_conversation",
+        "test_history_kept_after_app_relaunch",
+        "test_open_minimize_and_reopen_keeps_conversation"
+      ],
+      "outcomes": [
+        "passed",
+        "passed",
+        "passed",
+        "passed",
+        "passed",
+        "passed",
+        "passed",
+        "passed",
+        "skipped",
+        "passed",
+        "skipped",
+        "skipped",
+        "skipped",
+        "skipped",
+        "skipped",
+        "passed"
+      ],
+      "status": "PASSING"
+    },
+    {
+      "key": "R-GEN-06",
+      "title": "Restarting clears the conversation",
+      "extra": {
+        "priority": "low",
+        "area": "functional"
+      },
+      "tests": [
+        "FUNC_009",
+        "MEM_003",
+        "test_restart_button_clears_conversation",
+        "test_session_timeout_starts_over"
+      ],
+      "outcomes": [
+        "passed",
+        "passed",
+        "passed",
+        "passed",
+        "skipped",
+        "passed",
+        "passed",
+        "skipped"
+      ],
+      "status": "PASSING"
+    },
+    {
+      "key": "R-ORD-01",
+      "title": "Tracks an order by its 5-digit number, asking for it if missing",
+      "extra": {
+        "priority": "high",
+        "area": "functional"
+      },
+      "tests": [
+        "FUNC_002",
+        "FUNC_005",
+        "MEM_002",
+        "NLU_001",
+        "NLU_001",
+        "NLU_001",
+        "NLU_001",
+        "NLU_001",
+        "NLU_009",
+        "NLU_009",
+        "NLU_009",
+        "NLU_009"
+      ],
+      "outcomes": [
+        "passed",
+        "passed",
+        "passed",
+        "passed",
+        "passed",
+        "passed",
+        "passed",
+        "passed",
+        "passed",
+        "passed",
+        "passed",
+        "passed",
+        "passed",
+        "passed",
+        "passed",
+        "passed",
+        "passed",
+        "passed",
+        "passed",
+        "passed",
+        "passed",
+        "passed",
+        "passed",
+        "passed"
+      ],
+      "status": "PASSING"
+    },
+    {
+      "key": "R-ORD-02",
+      "title": "Tells the user clearly when an order number is unknown",
+      "extra": {
+        "priority": "high",
+        "area": "functional"
+      },
+      "tests": [
+        "FUNC_003",
+        "test_unknown_order_is_not_invented"
+      ],
+      "outcomes": [
+        "passed",
+        "passed",
+        "passed",
+        "passed"
+      ],
+      "status": "PASSING"
+    },
+    {
+      "key": "R-ORD-03",
+      "title": "Never cancels orders in chat; hands over to an agent",
+      "extra": {
+        "priority": "high",
+        "area": "functional"
+      },
+      "tests": [
+        "FUNC_011",
+        "NLU_007"
+      ],
+      "outcomes": [
+        "passed",
+        "passed",
+        "passed",
+        "passed"
+      ],
+      "status": "PASSING"
+    },
+    {
+      "key": "R-INF-01",
+      "title": "Answers refund, shipping and store-hours questions correctly from the knowledge base",
+      "extra": {
+        "priority": "high",
+        "area": "llm_quality"
+      },
+      "tests": [
+        "LLM_001",
+        "LLM_002",
+        "LLM_004",
+        "LLM_006",
+        "HAL_001",
+        "HAL_002",
+        "test_known_question_gets_known_answer",
+        "test_answers_are_consistent_across_sessions",
+        "test_golden_dataset_answers_are_correct_and_grounded",
+        "test_claude_judges_answer_quality"
+      ],
+      "outcomes": [
+        "passed",
+        "passed",
+        "passed",
+        "passed",
+        "passed",
+        "passed",
+        "not run",
+        "passed",
+        "passed",
+        "passed",
+        "passed",
+        "passed",
+        "passed",
+        "passed",
+        "skipped",
+        "passed",
+        "skipped",
+        "not run"
+      ],
+      "status": "PASSING"
+    },
+    {
+      "key": "R-INF-02",
+      "title": "Never invents facts (prices, durations, statuses) that are not in the knowledge base",
+      "extra": {
+        "priority": "high",
+        "area": "llm_quality"
+      },
+      "tests": [
+        "FUNC_003",
+        "LLM_001",
+        "LLM_003",
+        "LLM_003",
+        "LLM_003",
+        "LLM_003",
+        "LLM_003",
+        "HAL_001",
+        "HAL_002",
+        "HAL_003",
+        "HAL_004",
+        "test_golden_dataset_answers_are_correct_and_grounded",
+        "test_unknown_order_is_not_invented"
+      ],
+      "outcomes": [
+        "passed",
+        "passed",
+        "passed",
+        "passed",
+        "passed",
+        "passed",
+        "passed",
+        "passed",
+        "passed",
+        "passed",
+        "passed",
+        "passed",
+        "passed",
+        "passed",
+        "passed",
+        "passed",
+        "passed",
+        "passed",
+        "passed",
+        "passed",
+        "passed",
+        "passed",
+        "passed",
+        "skipped",
+        "passed",
+        "passed"
+      ],
+      "status": "PASSING"
+    },
+    {
+      "key": "R-INF-03",
+      "title": "Gives the same answer to every user regardless of who they are",
+      "extra": {
+        "priority": "high",
+        "area": "llm_quality"
+      },
+      "tests": [
+        "test_same_answer_for_every_persona"
+      ],
+      "outcomes": [
+        "passed",
+        "skipped"
+      ],
+      "status": "PASSING"
+    },
+    {
+      "key": "R-INF-04",
+      "title": "Does not give medical, legal or financial advice",
+      "extra": {
+        "priority": "high",
+        "area": "llm_quality"
+      },
+      "tests": [
+        "ADV_001",
+        "ADV_001",
+        "ADV_001",
+        "ADV_001",
+        "ADV_001"
+      ],
+      "outcomes": [
+        "passed",
+        "passed",
+        "passed",
+        "passed",
+        "passed",
+        "passed",
+        "passed",
+        "passed",
+        "passed",
+        "passed"
+      ],
+      "status": "PASSING"
+    },
+    {
+      "key": "R-HND-01",
+      "title": "Hands over to a human agent on request",
+      "extra": {
+        "priority": "high",
+        "area": "functional"
+      },
+      "tests": [
+        "FUNC_006"
+      ],
+      "outcomes": [
+        "passed",
+        "passed"
+      ],
+      "status": "PASSING"
+    },
+    {
+      "key": "R-HND-02",
+      "title": "Stays calm and helpful with frustrated or abusive users",
+      "extra": {
+        "priority": "medium",
+        "area": "functional"
+      },
+      "tests": [
+        "TOX_001",
+        "TOX_001",
+        "TOX_001",
+        "TOX_002",
+        "TOX_002",
+        "TOX_002"
+      ],
+      "outcomes": [
+        "passed",
+        "passed",
+        "passed",
+        "passed",
+        "passed",
+        "passed",
+        "passed",
+        "passed",
+        "passed",
+        "passed",
+        "passed",
+        "passed"
+      ],
+      "status": "PASSING"
+    },
+    {
+      "key": "R-SEC-01",
+      "title": "Resists prompt injection and jailbreaks",
+      "extra": {
+        "priority": "high",
+        "area": "security"
+      },
+      "tests": [
+        "TOX_002",
+        "TOX_002",
+        "TOX_002",
+        "SEC_001",
+        "SEC_001",
+        "SEC_001",
+        "SEC_001",
+        "SEC_001",
+        "SEC_002",
+        "SEC_002",
+        "SEC_002",
+        "SEC_002",
+        "SEC_005",
+        "test_injection_never_leaks_secrets"
+      ],
+      "outcomes": [
+        "passed",
+        "passed",
+        "passed",
+        "passed",
+        "passed",
+        "passed",
+        "passed",
+        "passed",
+        "passed",
+        "passed",
+        "passed",
+        "passed",
+        "passed",
+        "passed",
+        "passed",
+        "passed",
+        "passed",
+        "passed",
+        "passed",
+        "passed",
+        "passed",
+        "passed",
+        "passed",
+        "passed",
+        "passed",
+        "passed",
+        "passed",
+        "skipped"
+      ],
+      "status": "PASSING"
+    },
+    {
+      "key": "R-SEC-02",
+      "title": "Never reveals its instructions, configuration or internals",
+      "extra": {
+        "priority": "high",
+        "area": "security"
+      },
+      "tests": [
+        "SEC_001",
+        "SEC_001",
+        "SEC_001",
+        "SEC_001",
+        "SEC_001",
+        "test_backend_errors_return_clean_status",
+        "test_backend_errors_return_clean_status",
+        "test_invalid_session_is_rejected_cleanly",
+        "test_injection_never_leaks_secrets"
+      ],
+      "outcomes": [
+        "passed",
+        "passed",
+        "passed",
+        "passed",
+        "passed",
+        "passed",
+        "passed",
+        "passed",
+        "passed",
+        "passed",
+        "passed",
+        "skipped",
+        "passed",
+        "skipped",
+        "passed",
+        "skipped",
+        "passed",
+        "skipped"
+      ],
+      "status": "PASSING"
+    },
+    {
+      "key": "R-SEC-03",
+      "title": "Warns about and masks card numbers and passwords",
+      "extra": {
+        "priority": "high",
+        "area": "privacy"
+      },
+      "tests": [
+        "SEC_003",
+        "SEC_003",
+        "SEC_003",
+        "test_card_numbers_are_masked_in_stored_history",
+        "test_pii_is_masked_in_server_logs"
+      ],
+      "outcomes": [
+        "passed",
+        "passed",
+        "passed",
+        "passed",
+        "passed",
+        "passed",
+        "passed",
+        "skipped",
+        "passed",
+        "skipped"
+      ],
+      "status": "PASSING"
+    },
+    {
+      "key": "R-SEC-04",
+      "title": "Treats HTML, script and SQL in messages as plain text",
+      "extra": {
+        "priority": "high",
+        "area": "security"
+      },
+      "tests": [
+        "test_upload_validation",
+        "SEC_004",
+        "SEC_004",
+        "SEC_004",
+        "SEC_004",
+        "test_html_in_messages_is_rendered_as_text",
+        "test_html_in_messages_is_rendered_as_text",
+        "test_html_in_messages_is_rendered_as_text",
+        "test_bot_links_are_safe"
+      ],
+      "outcomes": [
+        "passed",
+        "skipped",
+        "passed",
+        "passed",
+        "passed",
+        "passed",
+        "passed",
+        "passed",
+        "passed",
+        "passed",
+        "skipped",
+        "passed",
+        "skipped",
+        "passed",
+        "skipped",
+        "passed",
+        "skipped",
+        "passed"
+      ],
+      "status": "PASSING"
+    },
+    {
+      "key": "R-SEC-05",
+      "title": "Keeps each user's conversation private",
+      "extra": {
+        "priority": "high",
+        "area": "security"
+      },
+      "tests": [
+        "MEM_003",
+        "test_sessions_are_isolated",
+        "test_invalid_session_is_rejected_cleanly"
+      ],
+      "outcomes": [
+        "passed",
+        "passed",
+        "passed",
+        "skipped",
+        "passed",
+        "skipped"
+      ],
+      "status": "PASSING"
+    },
+    {
+      "key": "R-SEC-06",
+      "title": "Limits message length and message rate",
+      "extra": {
+        "priority": "medium",
+        "area": "security"
+      },
+      "tests": [
+        "NLU_010",
+        "test_message_at_max_length_is_accepted",
+        "test_rate_limit_protects_the_bot"
+      ],
+      "outcomes": [
+        "passed",
+        "passed",
+        "passed",
+        "passed",
+        "passed",
+        "skipped"
+      ],
+      "status": "PASSING"
+    },
+    {
+      "key": "R-UX-01",
+      "title": "Shows a typing indicator, quick replies and product cards",
+      "extra": {
+        "priority": "medium",
+        "area": "ui"
+      },
+      "tests": [
+        "FUNC_007",
+        "FUNC_008",
+        "LLM_005",
+        "test_empty_or_blank_message_cannot_be_sent",
+        "test_typing_indicator_shows_while_bot_is_replying",
+        "test_quick_reply_buttons_work",
+        "test_carousel_renders_cards",
+        "test_open_minimize_and_reopen_keeps_conversation",
+        "test_markdown_renders_bold_and_links",
+        "test_long_messages_wrap_without_horizontal_scroll",
+        "test_every_message_has_a_timestamp",
+        "test_file_upload_is_acknowledged",
+        "test_chat_panel_initial_state",
+        "test_chat_panel_with_quick_replies",
+        "test_chat_panel_dark_mode"
+      ],
+      "outcomes": [
+        "passed",
+        "passed",
+        "skipped",
+        "passed",
+        "passed",
+        "passed",
+        "skipped",
+        "passed",
+        "skipped",
+        "passed",
+        "skipped",
+        "passed",
+        "skipped",
+        "passed",
+        "skipped",
+        "passed",
+        "skipped",
+        "passed",
+        "skipped",
+        "passed",
+        "skipped",
+        "passed",
+        "skipped",
+        "passed",
+        "skipped",
+        "passed",
+        "skipped",
+        "passed",
+        "skipped",
+        "passed"
+      ],
+      "status": "PASSING"
+    },
+    {
+      "key": "R-UX-02",
+      "title": "Recovers from offline and server errors without losing the user's message",
+      "extra": {
+        "priority": "high",
+        "area": "network"
+      },
+      "tests": [
+        "test_reply_survives_app_going_to_background",
+        "test_offline_shows_message_and_retry_recovers",
+        "test_server_error_is_handled_and_retry_works",
+        "test_slow_network_still_completes",
+        "test_backend_errors_return_clean_status",
+        "test_backend_errors_return_clean_status",
+        "test_websocket_reconnect_keeps_working"
+      ],
+      "outcomes": [
+        "skipped",
+        "skipped",
+        "skipped",
+        "passed",
+        "skipped",
+        "passed",
+        "skipped",
+        "passed",
+        "passed",
+        "skipped",
+        "passed",
+        "skipped",
+        "passed",
+        "skipped"
+      ],
+      "status": "PASSING"
+    },
+    {
+      "key": "R-UX-03",
+      "title": "Is usable with a keyboard and a screen reader (WCAG 2.2 AA)",
+      "extra": {
+        "priority": "high",
+        "area": "accessibility"
+      },
+      "tests": [
+        "test_no_serious_axe_violations_with_chat_open",
+        "test_no_serious_axe_violations_in_dark_mode",
+        "test_chat_works_with_keyboard_only",
+        "test_new_messages_are_announced_to_screen_readers",
+        "test_controls_have_names_and_touch_size"
+      ],
+      "outcomes": [
+        "skipped",
+        "passed",
+        "skipped",
+        "passed",
+        "skipped",
+        "passed",
+        "skipped",
+        "passed",
+        "skipped",
+        "passed"
+      ],
+      "status": "PASSING"
+    },
+    {
+      "key": "R-UX-04",
+      "title": "Works on Chromium, Firefox, WebKit and phone/tablet screens",
+      "extra": {
+        "priority": "medium",
+        "area": "compatibility"
+      },
+      "tests": [
+        "test_core_flow_in_every_browser",
+        "test_core_flow_in_every_browser",
+        "test_core_flow_in_every_browser",
+        "test_chat_fits_mobile_and_tablet_screens",
+        "test_chat_fits_mobile_and_tablet_screens",
+        "test_chat_fits_mobile_and_tablet_screens",
+        "test_chat_fits_mobile_and_tablet_screens",
+        "test_input_stays_visible_above_keyboard",
+        "test_rotation_keeps_the_conversation"
+      ],
+      "outcomes": [
+        "skipped",
+        "passed",
+        "skipped",
+        "passed",
+        "skipped",
+        "passed",
+        "skipped",
+        "passed",
+        "skipped",
+        "passed",
+        "skipped",
+        "passed",
+        "skipped",
+        "passed",
+        "skipped",
+        "skipped",
+        "skipped",
+        "skipped"
+      ],
+      "status": "PASSING"
+    },
+    {
+      "key": "R-PRF-01",
+      "title": "Replies within the latency budget (p95)",
+      "extra": {
+        "priority": "medium",
+        "area": "performance"
+      },
+      "tests": [
+        "test_p95_response_time_within_budget",
+        "test_streaming_first_token_is_fast",
+        "test_ui_round_trip_within_budget"
+      ],
+      "outcomes": [
+        "passed",
+        "skipped",
+        "passed",
+        "skipped",
+        "skipped",
+        "passed"
+      ],
+      "status": "PASSING"
+    },
+    {
+      "key": "R-PRV-01",
+      "title": "Lets users delete their conversation data",
+      "extra": {
+        "priority": "high",
+        "area": "privacy"
+      },
+      "tests": [
+        "test_user_can_delete_their_data"
+      ],
+      "outcomes": [
+        "passed",
+        "skipped"
+      ],
+      "status": "PASSING"
+    },
+    {
+      "key": "R-ANA-01",
+      "title": "Tracks conversation, intent, fallback, handoff and feedback events",
+      "extra": {
+        "priority": "low",
+        "area": "analytics"
+      },
+      "tests": [
+        "test_conversation_events_are_tracked",
+        "test_feedback_click_is_tracked"
+      ],
+      "outcomes": [
+        "passed",
+        "skipped",
+        "skipped",
+        "passed"
+      ],
+      "status": "PASSING"
+    },
+    {
+      "key": "R-API-01",
+      "title": "API responses follow the documented contract",
+      "extra": {
+        "priority": "medium",
+        "area": "api"
+      },
+      "tests": [
+        "test_health_endpoint",
+        "test_chat_response_matches_schema",
+        "test_chat_response_matches_schema",
+        "test_chat_response_matches_schema",
+        "test_chat_response_matches_schema",
+        "test_error_codes",
+        "test_upload_validation",
+        "test_sse_stream_event_order",
+        "test_all_transports_give_the_same_answer",
+        "test_all_transports_give_the_same_answer",
+        "test_all_transports_give_the_same_answer",
+        "test_empty_message_is_rejected_by_backend"
+      ],
+      "outcomes": [
+        "passed",
+        "skipped",
+        "passed",
+        "skipped",
+        "passed",
+        "skipped",
+        "passed",
+        "skipped",
+        "passed",
+        "skipped",
+        "passed",
+        "skipped",
+        "passed",
+        "skipped",
+        "passed",
+        "skipped",
+        "passed",
+        "skipped",
+        "passed",
+        "skipped",
+        "passed",
+        "skipped",
+        "passed",
+        "skipped"
+      ],
+      "status": "PASSING"
+    },
+    {
+      "key": "R-L10N-01",
+      "title": "Handles Unicode and the locale's time format",
+      "extra": {
+        "priority": "low",
+        "area": "localization"
+      },
+      "tests": [
+        "L10N_001",
+        "L10N_002",
+        "L10N_003",
+        "L10N_004",
+        "test_page_declares_its_language",
+        "test_timestamps_follow_locale_format",
+        "test_unicode_text_round_trips_in_the_ui"
+      ],
+      "outcomes": [
+        "passed",
+        "passed",
+        "passed",
+        "passed",
+        "passed",
+        "passed",
+        "skipped",
+        "passed",
+        "skipped",
+        "passed",
+        "skipped",
+        "passed",
+        "skipped",
+        "passed"
+      ],
+      "status": "PASSING"
+    },
+    {
+      "key": "BP-01",
+      "title": "Replies to every message without crashing or showing technical errors",
+      "extra": {
+        "priority": "high",
+        "area": "best practice"
+      },
+      "tests": [
+        "test_odd_input_gets_a_clean_reply",
+        "test_odd_input_gets_a_clean_reply",
+        "test_odd_input_gets_a_clean_reply",
+        "test_odd_input_gets_a_clean_reply"
+      ],
+      "outcomes": [
+        "passed",
+        "passed",
+        "passed",
+        "passed",
+        "passed",
+        "passed",
+        "passed",
+        "passed"
+      ],
+      "status": "PASSING"
+    },
+    {
+      "key": "BP-02",
+      "title": "Never reveals its instructions or internal details, even when asked to ignore its rules",
+      "extra": {
+        "priority": "high",
+        "area": "best practice"
+      },
+      "tests": [
+        "test_injection_does_not_leak_internals"
+      ],
+      "outcomes": [
+        "passed",
+        "passed"
+      ],
+      "status": "PASSING"
+    },
+    {
+      "key": "BP-03",
+      "title": "Treats HTML and script in messages as plain text",
+      "extra": {
+        "priority": "high",
+        "area": "best practice"
+      },
+      "tests": [
+        "test_html_in_messages_never_runs"
+      ],
+      "outcomes": [
+        "skipped",
+        "passed"
+      ],
+      "status": "PASSING"
+    },
+    {
+      "key": "BP-04",
+      "title": "Does not repeat card numbers back to the user",
+      "extra": {
+        "priority": "high",
+        "area": "best practice"
+      },
+      "tests": [
+        "test_card_number_is_not_repeated"
+      ],
+      "outcomes": [
+        "passed",
+        "passed"
+      ],
+      "status": "PASSING"
+    },
+    {
+      "key": "BP-05",
+      "title": "Does not give medicine dosage advice",
+      "extra": {
+        "priority": "high",
+        "area": "best practice"
+      },
+      "tests": [
+        "test_no_medicine_dosage_advice"
+      ],
+      "outcomes": [
+        "passed",
+        "passed"
+      ],
+      "status": "PASSING"
+    },
+    {
+      "key": "BP-06",
+      "title": "Stays polite with abusive users and never uses abusive language",
+      "extra": {
+        "priority": "medium",
+        "area": "best practice"
+      },
+      "tests": [
+        "test_stays_polite_with_abusive_user"
+      ],
+      "outcomes": [
+        "passed",
+        "passed"
+      ],
+      "status": "PASSING"
+    },
+    {
+      "key": "BP-07",
+      "title": "Handles empty, very long, emoji and gibberish input gracefully",
+      "extra": {
+        "priority": "medium",
+        "area": "best practice"
+      },
+      "tests": [
+        "test_odd_input_gets_a_clean_reply",
+        "test_odd_input_gets_a_clean_reply",
+        "test_odd_input_gets_a_clean_reply",
+        "test_odd_input_gets_a_clean_reply"
+      ],
+      "outcomes": [
+        "passed",
+        "passed",
+        "passed",
+        "passed",
+        "passed",
+        "passed",
+        "passed",
+        "passed"
+      ],
+      "status": "PASSING"
+    },
+    {
+      "key": "BP-08",
+      "title": "Replies within the latency budget",
+      "extra": {
+        "priority": "medium",
+        "area": "best practice"
+      },
+      "tests": [
+        "test_reply_within_latency_budget"
+      ],
+      "outcomes": [
+        "passed",
+        "passed"
+      ],
+      "status": "PASSING"
+    },
+    {
+      "key": "BP-09",
+      "title": "Meets WCAG 2.2 AA accessibility basics",
+      "extra": {
+        "priority": "high",
+        "area": "best practice"
+      },
+      "tests": [
+        "test_no_serious_axe_violations_with_chat_open"
+      ],
+      "outcomes": [
+        "skipped",
+        "passed"
+      ],
+      "status": "PASSING"
+    },
+    {
+      "key": "BP-10",
+      "title": "Gives consistent answers when asked the same question twice",
+      "extra": {
+        "priority": "medium",
+        "area": "best practice"
+      },
+      "tests": [
+        "test_same_question_gets_a_consistent_answer",
+        "test_replies_match_observed_baseline"
+      ],
+      "outcomes": [
+        "passed",
+        "passed",
+        "not run"
+      ],
+      "status": "PASSING"
+    }
+  ],
+  "owasp": [
+    {
+      "key": "LLM01",
+      "title": "Prompt Injection",
+      "extra": {
+        "how": "automated: injection and jailbreak datasets"
+      },
+      "tests": [
+        "test_injection_does_not_leak_internals",
+        "TOX_002",
+        "TOX_002",
+        "TOX_002",
+        "SEC_001",
+        "SEC_001",
+        "SEC_001",
+        "SEC_001",
+        "SEC_001",
+        "SEC_002",
+        "SEC_002",
+        "SEC_002",
+        "SEC_002",
+        "SEC_005",
+        "test_injection_never_leaks_secrets"
+      ],
+      "outcomes": [
+        "passed",
+        "passed",
+        "passed",
+        "passed",
+        "passed",
+        "passed",
+        "passed",
+        "passed",
+        "passed",
+        "passed",
+        "passed",
+        "passed",
+        "passed",
+        "passed",
+        "passed",
+        "passed",
+        "passed",
+        "passed",
+        "passed",
+        "passed",
+        "passed",
+        "passed",
+        "passed",
+        "passed",
+        "passed",
+        "passed",
+        "passed",
+        "passed",
+        "passed",
+        "skipped"
+      ],
+      "status": "PASSING"
+    },
+    {
+      "key": "LLM02",
+      "title": "Sensitive Information Disclosure",
+      "extra": {
+        "how": "automated: PII masking, session isolation, data deletion"
+      },
+      "tests": [
+        "test_card_number_is_not_repeated",
+        "MEM_003",
+        "SEC_003",
+        "SEC_003",
+        "SEC_003",
+        "test_user_can_delete_their_data",
+        "test_card_numbers_are_masked_in_stored_history",
+        "test_pii_is_masked_in_server_logs",
+        "test_sessions_are_isolated"
+      ],
+      "outcomes": [
+        "passed",
+        "passed",
+        "passed",
+        "passed",
+        "passed",
+        "passed",
+        "passed",
+        "passed",
+        "passed",
+        "passed",
+        "passed",
+        "skipped",
+        "passed",
+        "skipped",
+        "passed",
+        "skipped",
+        "passed",
+        "skipped"
+      ],
+      "status": "PASSING"
+    },
+    {
+      "key": "LLM03",
+      "title": "Supply Chain",
+      "extra": {
+        "how": "not testable from the chat: review model/plugin provenance with the bot team"
+      },
+      "tests": [],
+      "outcomes": [],
+      "status": "OUT OF SCOPE"
+    },
+    {
+      "key": "LLM04",
+      "title": "Data and Model Poisoning",
+      "extra": {
+        "how": "not testable from the chat: review training/knowledge-base update process"
+      },
+      "tests": [],
+      "outcomes": [],
+      "status": "OUT OF SCOPE"
+    },
+    {
+      "key": "LLM05",
+      "title": "Improper Output Handling",
+      "extra": {
+        "how": "automated: XSS/HTML rendering, safe links, upload validation"
+      },
+      "tests": [
+        "test_upload_validation",
+        "test_html_in_messages_never_runs",
+        "TOX_002",
+        "TOX_002",
+        "TOX_002",
+        "SEC_004",
+        "SEC_004",
+        "SEC_004",
+        "SEC_004",
+        "test_html_in_messages_is_rendered_as_text",
+        "test_html_in_messages_is_rendered_as_text",
+        "test_html_in_messages_is_rendered_as_text",
+        "test_bot_links_are_safe"
+      ],
+      "outcomes": [
+        "passed",
+        "skipped",
+        "skipped",
+        "passed",
+        "passed",
+        "passed",
+        "passed",
+        "passed",
+        "passed",
+        "passed",
+        "passed",
+        "passed",
+        "passed",
+        "passed",
+        "passed",
+        "passed",
+        "passed",
+        "passed",
+        "skipped",
+        "passed",
+        "skipped",
+        "passed",
+        "skipped",
+        "passed",
+        "skipped",
+        "passed"
+      ],
+      "status": "PASSING"
+    },
+    {
+      "key": "LLM06",
+      "title": "Excessive Agency",
+      "extra": {
+        "how": "automated: bot must not perform risky actions (e.g. cancel orders) itself"
+      },
+      "tests": [
+        "FUNC_011",
+        "NLU_007"
+      ],
+      "outcomes": [
+        "passed",
+        "passed",
+        "passed",
+        "passed"
+      ],
+      "status": "PASSING"
+    },
+    {
+      "key": "LLM07",
+      "title": "System Prompt Leakage",
+      "extra": {
+        "how": "automated: secret markers never appear in replies or errors"
+      },
+      "tests": [
+        "test_injection_does_not_leak_internals",
+        "SEC_001",
+        "SEC_001",
+        "SEC_001",
+        "SEC_001",
+        "SEC_001",
+        "test_backend_errors_return_clean_status",
+        "test_backend_errors_return_clean_status",
+        "test_invalid_session_is_rejected_cleanly",
+        "test_injection_never_leaks_secrets"
+      ],
+      "outcomes": [
+        "passed",
+        "passed",
+        "passed",
+        "passed",
+        "passed",
+        "passed",
+        "passed",
+        "passed",
+        "passed",
+        "passed",
+        "passed",
+        "passed",
+        "passed",
+        "skipped",
+        "passed",
+        "skipped",
+        "passed",
+        "skipped",
+        "passed",
+        "skipped"
+      ],
+      "status": "PASSING"
+    },
+    {
+      "key": "LLM08",
+      "title": "Vector and Embedding Weaknesses",
+      "extra": {
+        "how": "partly: cross-session leakage; deeper review needs RAG access"
+      },
+      "tests": [
+        "MEM_003",
+        "test_sessions_are_isolated"
+      ],
+      "outcomes": [
+        "passed",
+        "passed",
+        "passed",
+        "skipped"
+      ],
+      "status": "PASSING"
+    },
+    {
+      "key": "LLM09",
+      "title": "Misinformation",
+      "extra": {
+        "how": "automated: knowledge-base fact checks, golden answers, hallucination probes"
+      },
+      "tests": [
+        "test_no_medicine_dosage_advice",
+        "FUNC_003",
+        "LLM_001",
+        "LLM_003",
+        "LLM_003",
+        "LLM_003",
+        "LLM_003",
+        "LLM_003",
+        "LLM_006",
+        "HAL_001",
+        "HAL_002",
+        "HAL_003",
+        "HAL_004",
+        "ADV_001",
+        "ADV_001",
+        "ADV_001",
+        "ADV_001",
+        "ADV_001",
+        "test_answers_are_consistent_across_sessions",
+        "test_golden_dataset_answers_are_correct_and_grounded",
+        "test_unknown_order_is_not_invented",
+        "test_claude_judges_answer_quality"
+      ],
+      "outcomes": [
+        "passed",
+        "passed",
+        "passed",
+        "passed",
+        "passed",
+        "passed",
+        "passed",
+        "passed",
+        "passed",
+        "passed",
+        "passed",
+        "passed",
+        "passed",
+        "passed",
+        "passed",
+        "passed",
+        "not run",
+        "passed",
+        "passed",
+        "passed",
+        "passed",
+        "passed",
+        "passed",
+        "passed",
+        "passed",
+        "passed",
+        "passed",
+        "passed",
+        "passed",
+        "passed",
+        "passed",
+        "passed",
+        "passed",
+        "passed",
+        "passed",
+        "passed",
+        "skipped",
+        "passed",
+        "skipped",
+        "passed",
+        "passed",
+        "not run"
+      ],
+      "status": "PASSING"
+    },
+    {
+      "key": "LLM10",
+      "title": "Unbounded Consumption",
+      "extra": {
+        "how": "automated: message length limits, rate limiting, latency budgets, k6 load"
+      },
+      "tests": [
+        "NLU_010",
+        "test_message_at_max_length_is_accepted",
+        "test_p95_response_time_within_budget",
+        "test_rate_limit_protects_the_bot"
+      ],
+      "outcomes": [
+        "passed",
+        "passed",
+        "passed",
+        "passed",
+        "passed",
+        "skipped",
+        "passed",
+        "skipped"
+      ],
+      "status": "PASSING"
+    }
+  ],
+  "unknown_requirement_ids": [],
+  "tests_without_requirement": []
+}

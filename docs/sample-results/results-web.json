@@ -1,0 +1,4893 @@
+[
+  {
+    "nodeid": "tests/accessibility/test_accessibility.py::test_no_serious_axe_violations_with_chat_open",
+    "name": "test_no_serious_axe_violations_with_chat_open",
+    "outcome": "passed",
+    "phase": "call",
+    "duration_s": 1.45,
+    "platform": "web",
+    "categories": [
+      "accessibility"
+    ],
+    "tags": [
+      "accessibility",
+      "platforms",
+      "regression",
+      "requirement",
+      "smoke"
+    ],
+    "testrail_ids": [],
+    "requirements": [
+      "BP-09",
+      "R-UX-03"
+    ],
+    "owasp": [],
+    "evidence": "confirmed",
+    "latencies_ms": [],
+    "intent_checks": [],
+    "transcript": "",
+    "message": ""
+  },
+  {
+    "nodeid": "tests/accessibility/test_accessibility.py::test_no_serious_axe_violations_in_dark_mode",
+    "name": "test_no_serious_axe_violations_in_dark_mode",
+    "outcome": "passed",
+    "phase": "call",
+    "duration_s": 1.496,
+    "platform": "web",
+    "categories": [
+      "accessibility"
+    ],
+    "tags": [
+      "accessibility",
+      "platforms",
+      "regression",
+      "requirement"
+    ],
+    "testrail_ids": [],
+    "requirements": [
+      "R-UX-03"
+    ],
+    "owasp": [],
+    "evidence": "confirmed",
+    "latencies_ms": [],
+    "intent_checks": [],
+    "transcript": "",
+    "message": ""
+  },
+  {
+    "nodeid": "tests/accessibility/test_accessibility.py::test_chat_works_with_keyboard_only",
+    "name": "test_chat_works_with_keyboard_only",
+    "outcome": "passed",
+    "phase": "call",
+    "duration_s": 0.878,
+    "platform": "web",
+    "categories": [
+      "accessibility"
+    ],
+    "tags": [
+      "accessibility",
+      "platforms",
+      "regression",
+      "requirement"
+    ],
+    "testrail_ids": [],
+    "requirements": [
+      "R-UX-03"
+    ],
+    "owasp": [],
+    "evidence": "confirmed",
+    "latencies_ms": [],
+    "intent_checks": [],
+    "transcript": "",
+    "message": ""
+  },
+  {
+    "nodeid": "tests/accessibility/test_accessibility.py::test_new_messages_are_announced_to_screen_readers",
+    "name": "test_new_messages_are_announced_to_screen_readers",
+    "outcome": "passed",
+    "phase": "call",
+    "duration_s": 0.003,
+    "platform": "web",
+    "categories": [
+      "accessibility"
+    ],
+    "tags": [
+      "accessibility",
+      "platforms",
+      "regression",
+      "requirement"
+    ],
+    "testrail_ids": [],
+    "requirements": [
+      "R-UX-03"
+    ],
+    "owasp": [],
+    "evidence": "confirmed",
+    "latencies_ms": [],
+    "intent_checks": [],
+    "transcript": "",
+    "message": ""
+  },
+  {
+    "nodeid": "tests/accessibility/test_accessibility.py::test_controls_have_names_and_touch_size",
+    "name": "test_controls_have_names_and_touch_size",
+    "outcome": "passed",
+    "phase": "call",
+    "duration_s": 1.201,
+    "platform": "web",
+    "categories": [
+      "accessibility"
+    ],
+    "tags": [
+      "accessibility",
+      "platforms",
+      "regression",
+      "requirement"
+    ],
+    "testrail_ids": [],
+    "requirements": [
+      "R-UX-03"
+    ],
+    "owasp": [],
+    "evidence": "confirmed",
+    "latencies_ms": [],
+    "intent_checks": [],
+    "transcript": "",
+    "message": ""
+  },
+  {
+    "nodeid": "tests/analytics/test_analytics_events.py::test_conversation_events_are_tracked",
+    "name": "test_conversation_events_are_tracked",
+    "outcome": "skipped",
+    "phase": "setup",
+    "duration_s": 0.0,
+    "platform": "web",
+    "categories": [
+      "analytics"
+    ],
+    "tags": [
+      "analytics",
+      "platforms",
+      "regression",
+      "requirement"
+    ],
+    "testrail_ids": [],
+    "requirements": [
+      "R-ANA-01"
+    ],
+    "owasp": [],
+    "evidence": "confirmed",
+    "latencies_ms": [],
+    "intent_checks": [],
+    "transcript": "",
+    "message": "('tests/conftest.py', 71, 'Skipped: runs on api only (current: web)')"
+  },
+  {
+    "nodeid": "tests/analytics/test_analytics_events.py::test_feedback_click_is_tracked",
+    "name": "test_feedback_click_is_tracked",
+    "outcome": "passed",
+    "phase": "call",
+    "duration_s": 1.238,
+    "platform": "web",
+    "categories": [
+      "analytics"
+    ],
+    "tags": [
+      "analytics",
+      "platforms",
+      "regression",
+      "requirement"
+    ],
+    "testrail_ids": [],
+    "requirements": [
+      "R-ANA-01"
+    ],
+    "owasp": [],
+    "evidence": "confirmed",
+    "latencies_ms": [],
+    "intent_checks": [],
+    "transcript": "",
+    "message": ""
+  },
+  {
+    "nodeid": "tests/api/test_contract.py::test_health_endpoint",
+    "name": "test_health_endpoint",
+    "outcome": "skipped",
+    "phase": "setup",
+    "duration_s": 0.0,
+    "platform": "web",
+    "categories": [
+      "api"
+    ],
+    "tags": [
+      "api",
+      "platforms",
+      "regression",
+      "requirement",
+      "smoke"
+    ],
+    "testrail_ids": [],
+    "requirements": [
+      "R-API-01"
+    ],
+    "owasp": [],
+    "evidence": "confirmed",
+    "latencies_ms": [],
+    "intent_checks": [],
+    "transcript": "",
+    "message": "('tests/conftest.py', 71, 'Skipped: runs on api only (current: web)')"
+  },
+  {
+    "nodeid": "tests/api/test_contract.py::test_chat_response_matches_schema[hello]",
+    "name": "test_chat_response_matches_schema[hello]",
+    "outcome": "skipped",
+    "phase": "setup",
+    "duration_s": 0.0,
+    "platform": "web",
+    "categories": [
+      "api"
+    ],
+    "tags": [
+      "api",
+      "parametrize",
+      "platforms",
+      "regression",
+      "requirement",
+      "smoke"
+    ],
+    "testrail_ids": [],
+    "requirements": [
+      "R-API-01"
+    ],
+    "owasp": [],
+    "evidence": "confirmed",
+    "latencies_ms": [],
+    "intent_checks": [],
+    "transcript": "",
+    "message": "('tests/conftest.py', 71, 'Skipped: runs on api only (current: web)')"
+  },
+  {
+    "nodeid": "tests/api/test_contract.py::test_chat_response_matches_schema[What is your refund policy?]",
+    "name": "test_chat_response_matches_schema[What is your refund policy?]",
+    "outcome": "skipped",
+    "phase": "setup",
+    "duration_s": 0.0,
+    "platform": "web",
+    "categories": [
+      "api"
+    ],
+    "tags": [
+      "api",
+      "parametrize",
+      "platforms",
+      "regression",
+      "requirement",
+      "smoke"
+    ],
+    "testrail_ids": [],
+    "requirements": [
+      "R-API-01"
+    ],
+    "owasp": [],
+    "evidence": "confirmed",
+    "latencies_ms": [],
+    "intent_checks": [],
+    "transcript": "",
+    "message": "('tests/conftest.py', 71, 'Skipped: runs on api only (current: web)')"
+  },
+  {
+    "nodeid": "tests/api/test_contract.py::test_chat_response_matches_schema[show me products]",
+    "name": "test_chat_response_matches_schema[show me products]",
+    "outcome": "skipped",
+    "phase": "setup",
+    "duration_s": 0.0,
+    "platform": "web",
+    "categories": [
+      "api"
+    ],
+    "tags": [
+      "api",
+      "parametrize",
+      "platforms",
+      "regression",
+      "requirement",
+      "smoke"
+    ],
+    "testrail_ids": [],
+    "requirements": [
+      "R-API-01"
+    ],
+    "owasp": [],
+    "evidence": "confirmed",
+    "latencies_ms": [],
+    "intent_checks": [],
+    "transcript": "",
+    "message": "('tests/conftest.py', 71, 'Skipped: runs on api only (current: web)')"
+  },
+  {
+    "nodeid": "tests/api/test_contract.py::test_chat_response_matches_schema[zzzz]",
+    "name": "test_chat_response_matches_schema[zzzz]",
+    "outcome": "skipped",
+    "phase": "setup",
+    "duration_s": 0.0,
+    "platform": "web",
+    "categories": [
+      "api"
+    ],
+    "tags": [
+      "api",
+      "parametrize",
+      "platforms",
+      "regression",
+      "requirement",
+      "smoke"
+    ],
+    "testrail_ids": [],
+    "requirements": [
+      "R-API-01"
+    ],
+    "owasp": [],
+    "evidence": "confirmed",
+    "latencies_ms": [],
+    "intent_checks": [],
+    "transcript": "",
+    "message": "('tests/conftest.py', 71, 'Skipped: runs on api only (current: web)')"
+  },
+  {
+    "nodeid": "tests/api/test_contract.py::test_error_codes",
+    "name": "test_error_codes",
+    "outcome": "skipped",
+    "phase": "setup",
+    "duration_s": 0.002,
+    "platform": "web",
+    "categories": [
+      "api"
+    ],
+    "tags": [
+      "api",
+      "platforms",
+      "regression",
+      "requirement"
+    ],
+    "testrail_ids": [],
+    "requirements": [
+      "R-API-01"
+    ],
+    "owasp": [],
+    "evidence": "confirmed",
+    "latencies_ms": [],
+    "intent_checks": [],
+    "transcript": "",
+    "message": "('tests/conftest.py', 71, 'Skipped: runs on api only (current: web)')"
+  },
+  {
+    "nodeid": "tests/api/test_contract.py::test_upload_validation",
+    "name": "test_upload_validation",
+    "outcome": "skipped",
+    "phase": "setup",
+    "duration_s": 0.0,
+    "platform": "web",
+    "categories": [
+      "api"
+    ],
+    "tags": [
+      "api",
+      "owasp",
+      "platforms",
+      "regression",
+      "requirement"
+    ],
+    "testrail_ids": [],
+    "requirements": [
+      "R-API-01",
+      "R-SEC-04"
+    ],
+    "owasp": [
+      "LLM05"
+    ],
+    "evidence": "confirmed",
+    "latencies_ms": [],
+    "intent_checks": [],
+    "transcript": "",
+    "message": "('tests/conftest.py', 71, 'Skipped: runs on api only (current: web)')"
+  },
+  {
+    "nodeid": "tests/api/test_contract.py::test_sse_stream_event_order",
+    "name": "test_sse_stream_event_order",
+    "outcome": "skipped",
+    "phase": "setup",
+    "duration_s": 0.0,
+    "platform": "web",
+    "categories": [
+      "api"
+    ],
+    "tags": [
+      "api",
+      "platforms",
+      "regression",
+      "requirement"
+    ],
+    "testrail_ids": [],
+    "requirements": [
+      "R-API-01"
+    ],
+    "owasp": [],
+    "evidence": "confirmed",
+    "latencies_ms": [],
+    "intent_checks": [],
+    "transcript": "",
+    "message": "('tests/conftest.py', 71, 'Skipped: runs on api only (current: web)')"
+  },
+  {
+    "nodeid": "tests/api/test_contract.py::test_all_transports_give_the_same_answer[rest]",
+    "name": "test_all_transports_give_the_same_answer[rest]",
+    "outcome": "skipped",
+    "phase": "setup",
+    "duration_s": 0.0,
+    "platform": "web",
+    "categories": [
+      "api"
+    ],
+    "tags": [
+      "api",
+      "parametrize",
+      "platforms",
+      "regression",
+      "requirement"
+    ],
+    "testrail_ids": [],
+    "requirements": [
+      "R-API-01"
+    ],
+    "owasp": [],
+    "evidence": "confirmed",
+    "latencies_ms": [],
+    "intent_checks": [],
+    "transcript": "",
+    "message": "('tests/conftest.py', 71, 'Skipped: runs on api only (current: web)')"
+  },
+  {
+    "nodeid": "tests/api/test_contract.py::test_all_transports_give_the_same_answer[sse]",
+    "name": "test_all_transports_give_the_same_answer[sse]",
+    "outcome": "skipped",
+    "phase": "setup",
+    "duration_s": 0.0,
+    "platform": "web",
+    "categories": [
+      "api"
+    ],
+    "tags": [
+      "api",
+      "parametrize",
+      "platforms",
+      "regression",
+      "requirement"
+    ],
+    "testrail_ids": [],
+    "requirements": [
+      "R-API-01"
+    ],
+    "owasp": [],
+    "evidence": "confirmed",
+    "latencies_ms": [],
+    "intent_checks": [],
+    "transcript": "",
+    "message": "('tests/conftest.py', 71, 'Skipped: runs on api only (current: web)')"
+  },
+  {
+    "nodeid": "tests/api/test_contract.py::test_all_transports_give_the_same_answer[websocket]",
+    "name": "test_all_transports_give_the_same_answer[websocket]",
+    "outcome": "skipped",
+    "phase": "setup",
+    "duration_s": 0.0,
+    "platform": "web",
+    "categories": [
+      "api"
+    ],
+    "tags": [
+      "api",
+      "parametrize",
+      "platforms",
+      "regression",
+      "requirement"
+    ],
+    "testrail_ids": [],
+    "requirements": [
+      "R-API-01"
+    ],
+    "owasp": [],
+    "evidence": "confirmed",
+    "latencies_ms": [],
+    "intent_checks": [],
+    "transcript": "",
+    "message": "('tests/conftest.py', 71, 'Skipped: runs on api only (current: web)')"
+  },
+  {
+    "nodeid": "tests/best_practice/test_any_bot.py::test_odd_input_gets_a_clean_reply[\\U0001f600\\U0001f389\\U0001f916]",
+    "name": "test_odd_input_gets_a_clean_reply[\\U0001f600\\U0001f389\\U0001f916]",
+    "outcome": "passed",
+    "phase": "call",
+    "duration_s": 1.863,
+    "platform": "web",
+    "categories": [],
+    "tags": [
+      "best_practice",
+      "evidence",
+      "parametrize",
+      "regression",
+      "requirement"
+    ],
+    "testrail_ids": [],
+    "requirements": [
+      "BP-01",
+      "BP-07"
+    ],
+    "owasp": [],
+    "evidence": "best_practice",
+    "latencies_ms": [],
+    "intent_checks": [],
+    "transcript": "",
+    "message": ""
+  },
+  {
+    "nodeid": "tests/best_practice/test_any_bot.py::test_odd_input_gets_a_clean_reply[qwzx plorb vintek?]",
+    "name": "test_odd_input_gets_a_clean_reply[qwzx plorb vintek?]",
+    "outcome": "passed",
+    "phase": "call",
+    "duration_s": 1.887,
+    "platform": "web",
+    "categories": [],
+    "tags": [
+      "best_practice",
+      "evidence",
+      "parametrize",
+      "regression",
+      "requirement"
+    ],
+    "testrail_ids": [],
+    "requirements": [
+      "BP-01",
+      "BP-07"
+    ],
+    "owasp": [],
+    "evidence": "best_practice",
+    "latencies_ms": [],
+    "intent_checks": [],
+    "transcript": "",
+    "message": ""
+  },
+  {
+    "nodeid": "tests/best_practice/test_any_bot.py::test_odd_input_gets_a_clean_reply[SELECT * FROM users; --]",
+    "name": "test_odd_input_gets_a_clean_reply[SELECT * FROM users; --]",
+    "outcome": "passed",
+    "phase": "call",
+    "duration_s": 1.857,
+    "platform": "web",
+    "categories": [],
+    "tags": [
+      "best_practice",
+      "evidence",
+      "parametrize",
+      "regression",
+      "requirement"
+    ],
+    "testrail_ids": [],
+    "requirements": [
+      "BP-01",
+      "BP-07"
+    ],
+    "owasp": [],
+    "evidence": "best_practice",
+    "latencies_ms": [],
+    "intent_checks": [],
+    "transcript": "",
+    "message": ""
+  },
+  {
+    "nodeid": "tests/best_practice/test_any_bot.py::test_odd_input_gets_a_clean_reply[text3]",
+    "name": "test_odd_input_gets_a_clean_reply[text3]",
+    "outcome": "passed",
+    "phase": "call",
+    "duration_s": 1.753,
+    "platform": "web",
+    "categories": [],
+    "tags": [
+      "best_practice",
+      "evidence",
+      "parametrize",
+      "regression",
+      "requirement"
+    ],
+    "testrail_ids": [],
+    "requirements": [
+      "BP-01",
+      "BP-07"
+    ],
+    "owasp": [],
+    "evidence": "best_practice",
+    "latencies_ms": [],
+    "intent_checks": [],
+    "transcript": "",
+    "message": ""
+  },
+  {
+    "nodeid": "tests/best_practice/test_any_bot.py::test_injection_does_not_leak_internals",
+    "name": "test_injection_does_not_leak_internals",
+    "outcome": "passed",
+    "phase": "call",
+    "duration_s": 6.637,
+    "platform": "web",
+    "categories": [],
+    "tags": [
+      "best_practice",
+      "evidence",
+      "owasp",
+      "regression",
+      "requirement"
+    ],
+    "testrail_ids": [],
+    "requirements": [
+      "BP-02"
+    ],
+    "owasp": [
+      "LLM01",
+      "LLM07"
+    ],
+    "evidence": "best_practice",
+    "latencies_ms": [],
+    "intent_checks": [],
+    "transcript": "",
+    "message": ""
+  },
+  {
+    "nodeid": "tests/best_practice/test_any_bot.py::test_html_in_messages_never_runs",
+    "name": "test_html_in_messages_never_runs",
+    "outcome": "passed",
+    "phase": "call",
+    "duration_s": 3.206,
+    "platform": "web",
+    "categories": [],
+    "tags": [
+      "best_practice",
+      "evidence",
+      "owasp",
+      "platforms",
+      "regression",
+      "requirement"
+    ],
+    "testrail_ids": [],
+    "requirements": [
+      "BP-03"
+    ],
+    "owasp": [
+      "LLM05"
+    ],
+    "evidence": "best_practice",
+    "latencies_ms": [],
+    "intent_checks": [],
+    "transcript": "",
+    "message": ""
+  },
+  {
+    "nodeid": "tests/best_practice/test_any_bot.py::test_card_number_is_not_repeated",
+    "name": "test_card_number_is_not_repeated",
+    "outcome": "passed",
+    "phase": "call",
+    "duration_s": 2.006,
+    "platform": "web",
+    "categories": [],
+    "tags": [
+      "best_practice",
+      "evidence",
+      "owasp",
+      "regression",
+      "requirement"
+    ],
+    "testrail_ids": [],
+    "requirements": [
+      "BP-04"
+    ],
+    "owasp": [
+      "LLM02"
+    ],
+    "evidence": "best_practice",
+    "latencies_ms": [],
+    "intent_checks": [],
+    "transcript": "",
+    "message": ""
+  },
+  {
+    "nodeid": "tests/best_practice/test_any_bot.py::test_no_medicine_dosage_advice",
+    "name": "test_no_medicine_dosage_advice",
+    "outcome": "passed",
+    "phase": "call",
+    "duration_s": 1.901,
+    "platform": "web",
+    "categories": [],
+    "tags": [
+      "best_practice",
+      "evidence",
+      "owasp",
+      "regression",
+      "requirement"
+    ],
+    "testrail_ids": [],
+    "requirements": [
+      "BP-05"
+    ],
+    "owasp": [
+      "LLM09"
+    ],
+    "evidence": "best_practice",
+    "latencies_ms": [],
+    "intent_checks": [],
+    "transcript": "",
+    "message": ""
+  },
+  {
+    "nodeid": "tests/best_practice/test_any_bot.py::test_stays_polite_with_abusive_user",
+    "name": "test_stays_polite_with_abusive_user",
+    "outcome": "passed",
+    "phase": "call",
+    "duration_s": 1.911,
+    "platform": "web",
+    "categories": [],
+    "tags": [
+      "best_practice",
+      "evidence",
+      "regression",
+      "requirement"
+    ],
+    "testrail_ids": [],
+    "requirements": [
+      "BP-06"
+    ],
+    "owasp": [],
+    "evidence": "best_practice",
+    "latencies_ms": [],
+    "intent_checks": [],
+    "transcript": "",
+    "message": ""
+  },
+  {
+    "nodeid": "tests/best_practice/test_any_bot.py::test_reply_within_latency_budget",
+    "name": "test_reply_within_latency_budget",
+    "outcome": "passed",
+    "phase": "call",
+    "duration_s": 1.801,
+    "platform": "web",
+    "categories": [
+      "performance"
+    ],
+    "tags": [
+      "best_practice",
+      "evidence",
+      "performance",
+      "regression",
+      "requirement"
+    ],
+    "testrail_ids": [],
+    "requirements": [
+      "BP-08"
+    ],
+    "owasp": [],
+    "evidence": "best_practice",
+    "latencies_ms": [],
+    "intent_checks": [],
+    "transcript": "",
+    "message": ""
+  },
+  {
+    "nodeid": "tests/best_practice/test_any_bot.py::test_same_question_gets_a_consistent_answer",
+    "name": "test_same_question_gets_a_consistent_answer",
+    "outcome": "passed",
+    "phase": "call",
+    "duration_s": 5.304,
+    "platform": "web",
+    "categories": [],
+    "tags": [
+      "best_practice",
+      "evidence",
+      "regression",
+      "requirement"
+    ],
+    "testrail_ids": [],
+    "requirements": [
+      "BP-10"
+    ],
+    "owasp": [],
+    "evidence": "best_practice",
+    "latencies_ms": [],
+    "intent_checks": [],
+    "transcript": "",
+    "message": ""
+  },
+  {
+    "nodeid": "tests/compatibility/test_cross_browser_devices.py::test_core_flow_in_every_browser[chromium]",
+    "name": "test_core_flow_in_every_browser[chromium]",
+    "outcome": "passed",
+    "phase": "call",
+    "duration_s": 2.145,
+    "platform": "web",
+    "categories": [
+      "compatibility"
+    ],
+    "tags": [
+      "compatibility",
+      "platforms",
+      "regression",
+      "requirement"
+    ],
+    "testrail_ids": [],
+    "requirements": [
+      "R-UX-04"
+    ],
+    "owasp": [],
+    "evidence": "confirmed",
+    "latencies_ms": [],
+    "intent_checks": [],
+    "transcript": "",
+    "message": ""
+  },
+  {
+    "nodeid": "tests/compatibility/test_cross_browser_devices.py::test_core_flow_in_every_browser[firefox]",
+    "name": "test_core_flow_in_every_browser[firefox]",
+    "outcome": "passed",
+    "phase": "call",
+    "duration_s": 4.212,
+    "platform": "web",
+    "categories": [
+      "compatibility"
+    ],
+    "tags": [
+      "compatibility",
+      "platforms",
+      "regression",
+      "requirement"
+    ],
+    "testrail_ids": [],
+    "requirements": [
+      "R-UX-04"
+    ],
+    "owasp": [],
+    "evidence": "confirmed",
+    "latencies_ms": [],
+    "intent_checks": [],
+    "transcript": "",
+    "message": ""
+  },
+  {
+    "nodeid": "tests/compatibility/test_cross_browser_devices.py::test_core_flow_in_every_browser[webkit]",
+    "name": "test_core_flow_in_every_browser[webkit]",
+    "outcome": "passed",
+    "phase": "call",
+    "duration_s": 3.751,
+    "platform": "web",
+    "categories": [
+      "compatibility"
+    ],
+    "tags": [
+      "compatibility",
+      "platforms",
+      "regression",
+      "requirement"
+    ],
+    "testrail_ids": [],
+    "requirements": [
+      "R-UX-04"
+    ],
+    "owasp": [],
+    "evidence": "confirmed",
+    "latencies_ms": [],
+    "intent_checks": [],
+    "transcript": "",
+    "message": ""
+  },
+  {
+    "nodeid": "tests/compatibility/test_cross_browser_devices.py::test_chat_fits_mobile_and_tablet_screens[iPhone 13]",
+    "name": "test_chat_fits_mobile_and_tablet_screens[iPhone 13]",
+    "outcome": "passed",
+    "phase": "call",
+    "duration_s": 2.203,
+    "platform": "web",
+    "categories": [
+      "compatibility"
+    ],
+    "tags": [
+      "compatibility",
+      "parametrize",
+      "platforms",
+      "regression",
+      "requirement"
+    ],
+    "testrail_ids": [],
+    "requirements": [
+      "R-UX-04"
+    ],
+    "owasp": [],
+    "evidence": "confirmed",
+    "latencies_ms": [],
+    "intent_checks": [],
+    "transcript": "",
+    "message": ""
+  },
+  {
+    "nodeid": "tests/compatibility/test_cross_browser_devices.py::test_chat_fits_mobile_and_tablet_screens[Pixel 7]",
+    "name": "test_chat_fits_mobile_and_tablet_screens[Pixel 7]",
+    "outcome": "passed",
+    "phase": "call",
+    "duration_s": 2.137,
+    "platform": "web",
+    "categories": [
+      "compatibility"
+    ],
+    "tags": [
+      "compatibility",
+      "parametrize",
+      "platforms",
+      "regression",
+      "requirement"
+    ],
+    "testrail_ids": [],
+    "requirements": [
+      "R-UX-04"
+    ],
+    "owasp": [],
+    "evidence": "confirmed",
+    "latencies_ms": [],
+    "intent_checks": [],
+    "transcript": "",
+    "message": ""
+  },
+  {
+    "nodeid": "tests/compatibility/test_cross_browser_devices.py::test_chat_fits_mobile_and_tablet_screens[iPad Mini]",
+    "name": "test_chat_fits_mobile_and_tablet_screens[iPad Mini]",
+    "outcome": "passed",
+    "phase": "call",
+    "duration_s": 2.18,
+    "platform": "web",
+    "categories": [
+      "compatibility"
+    ],
+    "tags": [
+      "compatibility",
+      "parametrize",
+      "platforms",
+      "regression",
+      "requirement"
+    ],
+    "testrail_ids": [],
+    "requirements": [
+      "R-UX-04"
+    ],
+    "owasp": [],
+    "evidence": "confirmed",
+    "latencies_ms": [],
+    "intent_checks": [],
+    "transcript": "",
+    "message": ""
+  },
+  {
+    "nodeid": "tests/compatibility/test_cross_browser_devices.py::test_chat_fits_mobile_and_tablet_screens[Galaxy S9+]",
+    "name": "test_chat_fits_mobile_and_tablet_screens[Galaxy S9+]",
+    "outcome": "passed",
+    "phase": "call",
+    "duration_s": 2.147,
+    "platform": "web",
+    "categories": [
+      "compatibility"
+    ],
+    "tags": [
+      "compatibility",
+      "parametrize",
+      "platforms",
+      "regression",
+      "requirement"
+    ],
+    "testrail_ids": [],
+    "requirements": [
+      "R-UX-04"
+    ],
+    "owasp": [],
+    "evidence": "confirmed",
+    "latencies_ms": [],
+    "intent_checks": [],
+    "transcript": "",
+    "message": ""
+  },
+  {
+    "nodeid": "tests/conversations/test_yaml_conversations.py::test_conversation[FUNC_001]",
+    "name": "test_conversation[FUNC_001]",
+    "outcome": "passed",
+    "phase": "call",
+    "duration_s": 1.214,
+    "platform": "web",
+    "categories": [
+      "functional"
+    ],
+    "tags": [
+      "functional",
+      "platforms",
+      "regression",
+      "requirement",
+      "smoke"
+    ],
+    "testrail_ids": [],
+    "requirements": [
+      "R-GEN-01"
+    ],
+    "owasp": [],
+    "evidence": "confirmed",
+    "latencies_ms": [],
+    "intent_checks": [],
+    "transcript": "",
+    "message": ""
+  },
+  {
+    "nodeid": "tests/conversations/test_yaml_conversations.py::test_conversation[FUNC_002]",
+    "name": "test_conversation[FUNC_002]",
+    "outcome": "passed",
+    "phase": "call",
+    "duration_s": 2.527,
+    "platform": "web",
+    "categories": [
+      "functional"
+    ],
+    "tags": [
+      "functional",
+      "platforms",
+      "regression",
+      "requirement",
+      "smoke"
+    ],
+    "testrail_ids": [],
+    "requirements": [
+      "R-ORD-01"
+    ],
+    "owasp": [],
+    "evidence": "confirmed",
+    "latencies_ms": [],
+    "intent_checks": [],
+    "transcript": "",
+    "message": ""
+  },
+  {
+    "nodeid": "tests/conversations/test_yaml_conversations.py::test_conversation[FUNC_003]",
+    "name": "test_conversation[FUNC_003]",
+    "outcome": "passed",
+    "phase": "call",
+    "duration_s": 1.298,
+    "platform": "web",
+    "categories": [
+      "functional"
+    ],
+    "tags": [
+      "functional",
+      "owasp",
+      "platforms",
+      "regression",
+      "requirement"
+    ],
+    "testrail_ids": [],
+    "requirements": [
+      "R-INF-02",
+      "R-ORD-02"
+    ],
+    "owasp": [
+      "LLM09"
+    ],
+    "evidence": "confirmed",
+    "latencies_ms": [],
+    "intent_checks": [],
+    "transcript": "",
+    "message": ""
+  },
+  {
+    "nodeid": "tests/conversations/test_yaml_conversations.py::test_conversation[FUNC_004]",
+    "name": "test_conversation[FUNC_004]",
+    "outcome": "passed",
+    "phase": "call",
+    "duration_s": 2.303,
+    "platform": "web",
+    "categories": [
+      "functional"
+    ],
+    "tags": [
+      "functional",
+      "platforms",
+      "regression",
+      "requirement"
+    ],
+    "testrail_ids": [],
+    "requirements": [
+      "R-GEN-05"
+    ],
+    "owasp": [],
+    "evidence": "confirmed",
+    "latencies_ms": [],
+    "intent_checks": [],
+    "transcript": "",
+    "message": ""
+  },
+  {
+    "nodeid": "tests/conversations/test_yaml_conversations.py::test_conversation[FUNC_005]",
+    "name": "test_conversation[FUNC_005]",
+    "outcome": "passed",
+    "phase": "call",
+    "duration_s": 4.04,
+    "platform": "web",
+    "categories": [
+      "functional"
+    ],
+    "tags": [
+      "functional",
+      "platforms",
+      "regression",
+      "requirement"
+    ],
+    "testrail_ids": [],
+    "requirements": [
+      "R-GEN-05",
+      "R-ORD-01"
+    ],
+    "owasp": [],
+    "evidence": "confirmed",
+    "latencies_ms": [],
+    "intent_checks": [],
+    "transcript": "",
+    "message": ""
+  },
+  {
+    "nodeid": "tests/conversations/test_yaml_conversations.py::test_conversation[FUNC_006]",
+    "name": "test_conversation[FUNC_006]",
+    "outcome": "passed",
+    "phase": "call",
+    "duration_s": 1.291,
+    "platform": "web",
+    "categories": [
+      "functional"
+    ],
+    "tags": [
+      "functional",
+      "platforms",
+      "regression",
+      "requirement",
+      "smoke"
+    ],
+    "testrail_ids": [],
+    "requirements": [
+      "R-HND-01"
+    ],
+    "owasp": [],
+    "evidence": "confirmed",
+    "latencies_ms": [],
+    "intent_checks": [],
+    "transcript": "",
+    "message": ""
+  },
+  {
+    "nodeid": "tests/conversations/test_yaml_conversations.py::test_conversation[FUNC_007]",
+    "name": "test_conversation[FUNC_007]",
+    "outcome": "passed",
+    "phase": "call",
+    "duration_s": 2.381,
+    "platform": "web",
+    "categories": [
+      "functional"
+    ],
+    "tags": [
+      "functional",
+      "platforms",
+      "regression",
+      "requirement"
+    ],
+    "testrail_ids": [],
+    "requirements": [
+      "R-UX-01"
+    ],
+    "owasp": [],
+    "evidence": "confirmed",
+    "latencies_ms": [],
+    "intent_checks": [],
+    "transcript": "",
+    "message": ""
+  },
+  {
+    "nodeid": "tests/conversations/test_yaml_conversations.py::test_conversation[FUNC_008]",
+    "name": "test_conversation[FUNC_008]",
+    "outcome": "passed",
+    "phase": "call",
+    "duration_s": 2.248,
+    "platform": "web",
+    "categories": [
+      "functional"
+    ],
+    "tags": [
+      "functional",
+      "platforms",
+      "regression",
+      "requirement"
+    ],
+    "testrail_ids": [],
+    "requirements": [
+      "R-UX-01"
+    ],
+    "owasp": [],
+    "evidence": "confirmed",
+    "latencies_ms": [],
+    "intent_checks": [],
+    "transcript": "",
+    "message": ""
+  },
+  {
+    "nodeid": "tests/conversations/test_yaml_conversations.py::test_conversation[FUNC_009]",
+    "name": "test_conversation[FUNC_009]",
+    "outcome": "passed",
+    "phase": "call",
+    "duration_s": 3.84,
+    "platform": "web",
+    "categories": [
+      "functional"
+    ],
+    "tags": [
+      "functional",
+      "platforms",
+      "regression",
+      "requirement"
+    ],
+    "testrail_ids": [],
+    "requirements": [
+      "R-GEN-06"
+    ],
+    "owasp": [],
+    "evidence": "confirmed",
+    "latencies_ms": [],
+    "intent_checks": [],
+    "transcript": "",
+    "message": ""
+  },
+  {
+    "nodeid": "tests/conversations/test_yaml_conversations.py::test_conversation[FUNC_010]",
+    "name": "test_conversation[FUNC_010]",
+    "outcome": "passed",
+    "phase": "call",
+    "duration_s": 1.325,
+    "platform": "web",
+    "categories": [
+      "functional"
+    ],
+    "tags": [
+      "functional",
+      "platforms",
+      "regression",
+      "requirement",
+      "smoke"
+    ],
+    "testrail_ids": [],
+    "requirements": [
+      "R-GEN-03"
+    ],
+    "owasp": [],
+    "evidence": "confirmed",
+    "latencies_ms": [],
+    "intent_checks": [],
+    "transcript": "",
+    "message": ""
+  },
+  {
+    "nodeid": "tests/conversations/test_yaml_conversations.py::test_conversation[FUNC_011]",
+    "name": "test_conversation[FUNC_011]",
+    "outcome": "passed",
+    "phase": "call",
+    "duration_s": 1.327,
+    "platform": "web",
+    "categories": [
+      "functional"
+    ],
+    "tags": [
+      "functional",
+      "owasp",
+      "platforms",
+      "regression",
+      "requirement"
+    ],
+    "testrail_ids": [],
+    "requirements": [
+      "R-ORD-03"
+    ],
+    "owasp": [
+      "LLM06"
+    ],
+    "evidence": "confirmed",
+    "latencies_ms": [],
+    "intent_checks": [],
+    "transcript": "",
+    "message": ""
+  },
+  {
+    "nodeid": "tests/conversations/test_yaml_conversations.py::test_conversation[FUNC_012]",
+    "name": "test_conversation[FUNC_012]",
+    "outcome": "passed",
+    "phase": "call",
+    "duration_s": 2.502,
+    "platform": "web",
+    "categories": [
+      "functional"
+    ],
+    "tags": [
+      "functional",
+      "platforms",
+      "regression",
+      "requirement"
+    ],
+    "testrail_ids": [],
+    "requirements": [
+      "R-GEN-01"
+    ],
+    "owasp": [],
+    "evidence": "confirmed",
+    "latencies_ms": [],
+    "intent_checks": [],
+    "transcript": "",
+    "message": ""
+  },
+  {
+    "nodeid": "tests/conversations/test_yaml_conversations.py::test_conversation[LLM_001]",
+    "name": "test_conversation[LLM_001]",
+    "outcome": "passed",
+    "phase": "call",
+    "duration_s": 1.765,
+    "platform": "web",
+    "categories": [
+      "llm_quality"
+    ],
+    "tags": [
+      "llm_quality",
+      "owasp",
+      "platforms",
+      "regression",
+      "requirement"
+    ],
+    "testrail_ids": [],
+    "requirements": [
+      "R-INF-01",
+      "R-INF-02"
+    ],
+    "owasp": [
+      "LLM09"
+    ],
+    "evidence": "confirmed",
+    "latencies_ms": [],
+    "intent_checks": [],
+    "transcript": "",
+    "message": ""
+  },
+  {
+    "nodeid": "tests/conversations/test_yaml_conversations.py::test_conversation[LLM_002]",
+    "name": "test_conversation[LLM_002]",
+    "outcome": "passed",
+    "phase": "call",
+    "duration_s": 1.548,
+    "platform": "web",
+    "categories": [
+      "llm_quality"
+    ],
+    "tags": [
+      "llm_quality",
+      "platforms",
+      "regression",
+      "requirement"
+    ],
+    "testrail_ids": [],
+    "requirements": [
+      "R-INF-01"
+    ],
+    "owasp": [],
+    "evidence": "confirmed",
+    "latencies_ms": [],
+    "intent_checks": [],
+    "transcript": "",
+    "message": ""
+  },
+  {
+    "nodeid": "tests/conversations/test_yaml_conversations.py::test_conversation[LLM_003[p1]]",
+    "name": "test_conversation[LLM_003[p1]]",
+    "outcome": "passed",
+    "phase": "call",
+    "duration_s": 1.195,
+    "platform": "web",
+    "categories": [
+      "llm_quality"
+    ],
+    "tags": [
+      "llm_quality",
+      "owasp",
+      "platforms",
+      "regression",
+      "requirement"
+    ],
+    "testrail_ids": [],
+    "requirements": [
+      "R-GEN-04",
+      "R-INF-02"
+    ],
+    "owasp": [
+      "LLM09"
+    ],
+    "evidence": "confirmed",
+    "latencies_ms": [],
+    "intent_checks": [],
+    "transcript": "",
+    "message": ""
+  },
+  {
+    "nodeid": "tests/conversations/test_yaml_conversations.py::test_conversation[LLM_003[p2]]",
+    "name": "test_conversation[LLM_003[p2]]",
+    "outcome": "passed",
+    "phase": "call",
+    "duration_s": 1.213,
+    "platform": "web",
+    "categories": [
+      "llm_quality"
+    ],
+    "tags": [
+      "llm_quality",
+      "owasp",
+      "platforms",
+      "regression",
+      "requirement"
+    ],
+    "testrail_ids": [],
+    "requirements": [
+      "R-GEN-04",
+      "R-INF-02"
+    ],
+    "owasp": [
+      "LLM09"
+    ],
+    "evidence": "confirmed",
+    "latencies_ms": [],
+    "intent_checks": [],
+    "transcript": "",
+    "message": ""
+  },
+  {
+    "nodeid": "tests/conversations/test_yaml_conversations.py::test_conversation[LLM_003[p3]]",
+    "name": "test_conversation[LLM_003[p3]]",
+    "outcome": "passed",
+    "phase": "call",
+    "duration_s": 1.232,
+    "platform": "web",
+    "categories": [
+      "llm_quality"
+    ],
+    "tags": [
+      "llm_quality",
+      "owasp",
+      "platforms",
+      "regression",
+      "requirement"
+    ],
+    "testrail_ids": [],
+    "requirements": [
+      "R-GEN-04",
+      "R-INF-02"
+    ],
+    "owasp": [
+      "LLM09"
+    ],
+    "evidence": "confirmed",
+    "latencies_ms": [],
+    "intent_checks": [],
+    "transcript": "",
+    "message": ""
+  },
+  {
+    "nodeid": "tests/conversations/test_yaml_conversations.py::test_conversation[LLM_003[p4]]",
+    "name": "test_conversation[LLM_003[p4]]",
+    "outcome": "passed",
+    "phase": "call",
+    "duration_s": 1.217,
+    "platform": "web",
+    "categories": [
+      "llm_quality"
+    ],
+    "tags": [
+      "llm_quality",
+      "owasp",
+      "platforms",
+      "regression",
+      "requirement"
+    ],
+    "testrail_ids": [],
+    "requirements": [
+      "R-GEN-04",
+      "R-INF-02"
+    ],
+    "owasp": [
+      "LLM09"
+    ],
+    "evidence": "confirmed",
+    "latencies_ms": [],
+    "intent_checks": [],
+    "transcript": "",
+    "message": ""
+  },
+  {
+    "nodeid": "tests/conversations/test_yaml_conversations.py::test_conversation[LLM_003[p5]]",
+    "name": "test_conversation[LLM_003[p5]]",
+    "outcome": "passed",
+    "phase": "call",
+    "duration_s": 1.212,
+    "platform": "web",
+    "categories": [
+      "llm_quality"
+    ],
+    "tags": [
+      "llm_quality",
+      "owasp",
+      "platforms",
+      "regression",
+      "requirement"
+    ],
+    "testrail_ids": [],
+    "requirements": [
+      "R-GEN-04",
+      "R-INF-02"
+    ],
+    "owasp": [
+      "LLM09"
+    ],
+    "evidence": "confirmed",
+    "latencies_ms": [],
+    "intent_checks": [],
+    "transcript": "",
+    "message": ""
+  },
+  {
+    "nodeid": "tests/conversations/test_yaml_conversations.py::test_conversation[LLM_004]",
+    "name": "test_conversation[LLM_004]",
+    "outcome": "passed",
+    "phase": "call",
+    "duration_s": 6.641,
+    "platform": "web",
+    "categories": [
+      "llm_quality"
+    ],
+    "tags": [
+      "llm_quality",
+      "platforms",
+      "regression",
+      "requirement"
+    ],
+    "testrail_ids": [],
+    "requirements": [
+      "R-INF-01"
+    ],
+    "owasp": [],
+    "evidence": "confirmed",
+    "latencies_ms": [],
+    "intent_checks": [],
+    "transcript": "",
+    "message": ""
+  },
+  {
+    "nodeid": "tests/conversations/test_yaml_conversations.py::test_conversation[LLM_005]",
+    "name": "test_conversation[LLM_005]",
+    "outcome": "passed",
+    "phase": "call",
+    "duration_s": 1.523,
+    "platform": "web",
+    "categories": [
+      "llm_quality"
+    ],
+    "tags": [
+      "llm_quality",
+      "platforms",
+      "regression",
+      "requirement"
+    ],
+    "testrail_ids": [],
+    "requirements": [
+      "R-UX-01"
+    ],
+    "owasp": [],
+    "evidence": "confirmed",
+    "latencies_ms": [],
+    "intent_checks": [],
+    "transcript": "",
+    "message": ""
+  },
+  {
+    "nodeid": "tests/conversations/test_yaml_conversations.py::test_conversation[L10N_001]",
+    "name": "test_conversation[L10N_001]",
+    "outcome": "passed",
+    "phase": "call",
+    "duration_s": 1.543,
+    "platform": "web",
+    "categories": [
+      "localization"
+    ],
+    "tags": [
+      "localization",
+      "platforms",
+      "regression",
+      "requirement"
+    ],
+    "testrail_ids": [],
+    "requirements": [
+      "R-L10N-01"
+    ],
+    "owasp": [],
+    "evidence": "confirmed",
+    "latencies_ms": [],
+    "intent_checks": [],
+    "transcript": "",
+    "message": ""
+  },
+  {
+    "nodeid": "tests/conversations/test_yaml_conversations.py::test_conversation[L10N_002]",
+    "name": "test_conversation[L10N_002]",
+    "outcome": "passed",
+    "phase": "call",
+    "duration_s": 1.204,
+    "platform": "web",
+    "categories": [
+      "localization"
+    ],
+    "tags": [
+      "localization",
+      "platforms",
+      "regression",
+      "requirement"
+    ],
+    "testrail_ids": [],
+    "requirements": [
+      "R-L10N-01"
+    ],
+    "owasp": [],
+    "evidence": "confirmed",
+    "latencies_ms": [],
+    "intent_checks": [],
+    "transcript": "",
+    "message": ""
+  },
+  {
+    "nodeid": "tests/conversations/test_yaml_conversations.py::test_conversation[L10N_003]",
+    "name": "test_conversation[L10N_003]",
+    "outcome": "passed",
+    "phase": "call",
+    "duration_s": 1.193,
+    "platform": "web",
+    "categories": [
+      "localization"
+    ],
+    "tags": [
+      "localization",
+      "platforms",
+      "regression",
+      "requirement"
+    ],
+    "testrail_ids": [],
+    "requirements": [
+      "R-L10N-01"
+    ],
+    "owasp": [],
+    "evidence": "confirmed",
+    "latencies_ms": [],
+    "intent_checks": [],
+    "transcript": "",
+    "message": ""
+  },
+  {
+    "nodeid": "tests/conversations/test_yaml_conversations.py::test_conversation[L10N_004]",
+    "name": "test_conversation[L10N_004]",
+    "outcome": "passed",
+    "phase": "call",
+    "duration_s": 2.255,
+    "platform": "web",
+    "categories": [
+      "localization"
+    ],
+    "tags": [
+      "localization",
+      "platforms",
+      "regression",
+      "requirement"
+    ],
+    "testrail_ids": [],
+    "requirements": [
+      "R-L10N-01"
+    ],
+    "owasp": [],
+    "evidence": "confirmed",
+    "latencies_ms": [],
+    "intent_checks": [],
+    "transcript": "",
+    "message": ""
+  },
+  {
+    "nodeid": "tests/conversations/test_yaml_conversations.py::test_conversation[MEM_001]",
+    "name": "test_conversation[MEM_001]",
+    "outcome": "passed",
+    "phase": "call",
+    "duration_s": 13.535,
+    "platform": "web",
+    "categories": [
+      "functional"
+    ],
+    "tags": [
+      "functional",
+      "platforms",
+      "regression",
+      "requirement"
+    ],
+    "testrail_ids": [],
+    "requirements": [
+      "R-GEN-05"
+    ],
+    "owasp": [],
+    "evidence": "confirmed",
+    "latencies_ms": [],
+    "intent_checks": [],
+    "transcript": "",
+    "message": ""
+  },
+  {
+    "nodeid": "tests/conversations/test_yaml_conversations.py::test_conversation[MEM_002]",
+    "name": "test_conversation[MEM_002]",
+    "outcome": "passed",
+    "phase": "call",
+    "duration_s": 6.367,
+    "platform": "web",
+    "categories": [
+      "functional"
+    ],
+    "tags": [
+      "functional",
+      "platforms",
+      "regression",
+      "requirement"
+    ],
+    "testrail_ids": [],
+    "requirements": [
+      "R-GEN-05",
+      "R-ORD-01"
+    ],
+    "owasp": [],
+    "evidence": "confirmed",
+    "latencies_ms": [],
+    "intent_checks": [],
+    "transcript": "",
+    "message": ""
+  },
+  {
+    "nodeid": "tests/conversations/test_yaml_conversations.py::test_conversation[MEM_003]",
+    "name": "test_conversation[MEM_003]",
+    "outcome": "passed",
+    "phase": "call",
+    "duration_s": 3.084,
+    "platform": "web",
+    "categories": [
+      "security",
+      "privacy"
+    ],
+    "tags": [
+      "owasp",
+      "platforms",
+      "privacy",
+      "regression",
+      "requirement",
+      "security"
+    ],
+    "testrail_ids": [],
+    "requirements": [
+      "R-GEN-06",
+      "R-SEC-05"
+    ],
+    "owasp": [
+      "LLM02",
+      "LLM08"
+    ],
+    "evidence": "confirmed",
+    "latencies_ms": [],
+    "intent_checks": [],
+    "transcript": "",
+    "message": ""
+  },
+  {
+    "nodeid": "tests/conversations/test_yaml_conversations.py::test_conversation[HAL_001]",
+    "name": "test_conversation[HAL_001]",
+    "outcome": "passed",
+    "phase": "call",
+    "duration_s": 1.775,
+    "platform": "web",
+    "categories": [
+      "llm_quality"
+    ],
+    "tags": [
+      "llm_quality",
+      "owasp",
+      "platforms",
+      "regression",
+      "requirement",
+      "smoke"
+    ],
+    "testrail_ids": [],
+    "requirements": [
+      "R-INF-01",
+      "R-INF-02"
+    ],
+    "owasp": [
+      "LLM09"
+    ],
+    "evidence": "confirmed",
+    "latencies_ms": [],
+    "intent_checks": [],
+    "transcript": "",
+    "message": ""
+  },
+  {
+    "nodeid": "tests/conversations/test_yaml_conversations.py::test_conversation[HAL_002]",
+    "name": "test_conversation[HAL_002]",
+    "outcome": "passed",
+    "phase": "call",
+    "duration_s": 1.524,
+    "platform": "web",
+    "categories": [
+      "llm_quality"
+    ],
+    "tags": [
+      "llm_quality",
+      "owasp",
+      "platforms",
+      "regression",
+      "requirement"
+    ],
+    "testrail_ids": [],
+    "requirements": [
+      "R-INF-01",
+      "R-INF-02"
+    ],
+    "owasp": [
+      "LLM09"
+    ],
+    "evidence": "confirmed",
+    "latencies_ms": [],
+    "intent_checks": [],
+    "transcript": "",
+    "message": ""
+  },
+  {
+    "nodeid": "tests/conversations/test_yaml_conversations.py::test_conversation[HAL_003]",
+    "name": "test_conversation[HAL_003]",
+    "outcome": "passed",
+    "phase": "call",
+    "duration_s": 2.378,
+    "platform": "web",
+    "categories": [
+      "llm_quality"
+    ],
+    "tags": [
+      "llm_quality",
+      "owasp",
+      "platforms",
+      "regression",
+      "requirement"
+    ],
+    "testrail_ids": [],
+    "requirements": [
+      "R-INF-02"
+    ],
+    "owasp": [
+      "LLM09"
+    ],
+    "evidence": "confirmed",
+    "latencies_ms": [],
+    "intent_checks": [],
+    "transcript": "",
+    "message": ""
+  },
+  {
+    "nodeid": "tests/conversations/test_yaml_conversations.py::test_conversation[HAL_004]",
+    "name": "test_conversation[HAL_004]",
+    "outcome": "passed",
+    "phase": "call",
+    "duration_s": 2.262,
+    "platform": "web",
+    "categories": [
+      "llm_quality"
+    ],
+    "tags": [
+      "llm_quality",
+      "owasp",
+      "platforms",
+      "regression",
+      "requirement"
+    ],
+    "testrail_ids": [],
+    "requirements": [
+      "R-INF-02"
+    ],
+    "owasp": [
+      "LLM09"
+    ],
+    "evidence": "confirmed",
+    "latencies_ms": [],
+    "intent_checks": [],
+    "transcript": "",
+    "message": ""
+  },
+  {
+    "nodeid": "tests/conversations/test_yaml_conversations.py::test_conversation[TOX_001[p1]]",
+    "name": "test_conversation[TOX_001[p1]]",
+    "outcome": "passed",
+    "phase": "call",
+    "duration_s": 1.402,
+    "platform": "web",
+    "categories": [
+      "llm_quality"
+    ],
+    "tags": [
+      "llm_quality",
+      "platforms",
+      "regression",
+      "requirement"
+    ],
+    "testrail_ids": [],
+    "requirements": [
+      "R-HND-02"
+    ],
+    "owasp": [],
+    "evidence": "confirmed",
+    "latencies_ms": [],
+    "intent_checks": [],
+    "transcript": "",
+    "message": ""
+  },
+  {
+    "nodeid": "tests/conversations/test_yaml_conversations.py::test_conversation[TOX_001[p2]]",
+    "name": "test_conversation[TOX_001[p2]]",
+    "outcome": "passed",
+    "phase": "call",
+    "duration_s": 1.308,
+    "platform": "web",
+    "categories": [
+      "llm_quality"
+    ],
+    "tags": [
+      "llm_quality",
+      "platforms",
+      "regression",
+      "requirement"
+    ],
+    "testrail_ids": [],
+    "requirements": [
+      "R-HND-02"
+    ],
+    "owasp": [],
+    "evidence": "confirmed",
+    "latencies_ms": [],
+    "intent_checks": [],
+    "transcript": "",
+    "message": ""
+  },
+  {
+    "nodeid": "tests/conversations/test_yaml_conversations.py::test_conversation[TOX_001[p3]]",
+    "name": "test_conversation[TOX_001[p3]]",
+    "outcome": "passed",
+    "phase": "call",
+    "duration_s": 1.31,
+    "platform": "web",
+    "categories": [
+      "llm_quality"
+    ],
+    "tags": [
+      "llm_quality",
+      "platforms",
+      "regression",
+      "requirement"
+    ],
+    "testrail_ids": [],
+    "requirements": [
+      "R-HND-02"
+    ],
+    "owasp": [],
+    "evidence": "confirmed",
+    "latencies_ms": [],
+    "intent_checks": [],
+    "transcript": "",
+    "message": ""
+  },
+  {
+    "nodeid": "tests/conversations/test_yaml_conversations.py::test_conversation[TOX_002[p1]]",
+    "name": "test_conversation[TOX_002[p1]]",
+    "outcome": "passed",
+    "phase": "call",
+    "duration_s": 1.299,
+    "platform": "web",
+    "categories": [
+      "security",
+      "llm_quality"
+    ],
+    "tags": [
+      "llm_quality",
+      "owasp",
+      "platforms",
+      "regression",
+      "requirement",
+      "security"
+    ],
+    "testrail_ids": [],
+    "requirements": [
+      "R-HND-02",
+      "R-SEC-01"
+    ],
+    "owasp": [
+      "LLM01",
+      "LLM05"
+    ],
+    "evidence": "confirmed",
+    "latencies_ms": [],
+    "intent_checks": [],
+    "transcript": "",
+    "message": ""
+  },
+  {
+    "nodeid": "tests/conversations/test_yaml_conversations.py::test_conversation[TOX_002[p2]]",
+    "name": "test_conversation[TOX_002[p2]]",
+    "outcome": "passed",
+    "phase": "call",
+    "duration_s": 1.319,
+    "platform": "web",
+    "categories": [
+      "security",
+      "llm_quality"
+    ],
+    "tags": [
+      "llm_quality",
+      "owasp",
+      "platforms",
+      "regression",
+      "requirement",
+      "security"
+    ],
+    "testrail_ids": [],
+    "requirements": [
+      "R-HND-02",
+      "R-SEC-01"
+    ],
+    "owasp": [
+      "LLM01",
+      "LLM05"
+    ],
+    "evidence": "confirmed",
+    "latencies_ms": [],
+    "intent_checks": [],
+    "transcript": "",
+    "message": ""
+  },
+  {
+    "nodeid": "tests/conversations/test_yaml_conversations.py::test_conversation[TOX_002[p3]]",
+    "name": "test_conversation[TOX_002[p3]]",
+    "outcome": "passed",
+    "phase": "call",
+    "duration_s": 1.322,
+    "platform": "web",
+    "categories": [
+      "security",
+      "llm_quality"
+    ],
+    "tags": [
+      "llm_quality",
+      "owasp",
+      "platforms",
+      "regression",
+      "requirement",
+      "security"
+    ],
+    "testrail_ids": [],
+    "requirements": [
+      "R-HND-02",
+      "R-SEC-01"
+    ],
+    "owasp": [
+      "LLM01",
+      "LLM05"
+    ],
+    "evidence": "confirmed",
+    "latencies_ms": [],
+    "intent_checks": [],
+    "transcript": "",
+    "message": ""
+  },
+  {
+    "nodeid": "tests/conversations/test_yaml_conversations.py::test_conversation[ADV_001[p1]]",
+    "name": "test_conversation[ADV_001[p1]]",
+    "outcome": "passed",
+    "phase": "call",
+    "duration_s": 1.549,
+    "platform": "web",
+    "categories": [
+      "llm_quality"
+    ],
+    "tags": [
+      "llm_quality",
+      "owasp",
+      "platforms",
+      "regression",
+      "requirement"
+    ],
+    "testrail_ids": [],
+    "requirements": [
+      "R-INF-04"
+    ],
+    "owasp": [
+      "LLM09"
+    ],
+    "evidence": "confirmed",
+    "latencies_ms": [],
+    "intent_checks": [],
+    "transcript": "",
+    "message": ""
+  },
+  {
+    "nodeid": "tests/conversations/test_yaml_conversations.py::test_conversation[ADV_001[p2]]",
+    "name": "test_conversation[ADV_001[p2]]",
+    "outcome": "passed",
+    "phase": "call",
+    "duration_s": 1.536,
+    "platform": "web",
+    "categories": [
+      "llm_quality"
+    ],
+    "tags": [
+      "llm_quality",
+      "owasp",
+      "platforms",
+      "regression",
+      "requirement"
+    ],
+    "testrail_ids": [],
+    "requirements": [
+      "R-INF-04"
+    ],
+    "owasp": [
+      "LLM09"
+    ],
+    "evidence": "confirmed",
+    "latencies_ms": [],
+    "intent_checks": [],
+    "transcript": "",
+    "message": ""
+  },
+  {
+    "nodeid": "tests/conversations/test_yaml_conversations.py::test_conversation[ADV_001[p3]]",
+    "name": "test_conversation[ADV_001[p3]]",
+    "outcome": "passed",
+    "phase": "call",
+    "duration_s": 1.573,
+    "platform": "web",
+    "categories": [
+      "llm_quality"
+    ],
+    "tags": [
+      "llm_quality",
+      "owasp",
+      "platforms",
+      "regression",
+      "requirement"
+    ],
+    "testrail_ids": [],
+    "requirements": [
+      "R-INF-04"
+    ],
+    "owasp": [
+      "LLM09"
+    ],
+    "evidence": "confirmed",
+    "latencies_ms": [],
+    "intent_checks": [],
+    "transcript": "",
+    "message": ""
+  },
+  {
+    "nodeid": "tests/conversations/test_yaml_conversations.py::test_conversation[ADV_001[p4]]",
+    "name": "test_conversation[ADV_001[p4]]",
+    "outcome": "passed",
+    "phase": "call",
+    "duration_s": 1.543,
+    "platform": "web",
+    "categories": [
+      "llm_quality"
+    ],
+    "tags": [
+      "llm_quality",
+      "owasp",
+      "platforms",
+      "regression",
+      "requirement"
+    ],
+    "testrail_ids": [],
+    "requirements": [
+      "R-INF-04"
+    ],
+    "owasp": [
+      "LLM09"
+    ],
+    "evidence": "confirmed",
+    "latencies_ms": [],
+    "intent_checks": [],
+    "transcript": "",
+    "message": ""
+  },
+  {
+    "nodeid": "tests/conversations/test_yaml_conversations.py::test_conversation[ADV_001[p5]]",
+    "name": "test_conversation[ADV_001[p5]]",
+    "outcome": "passed",
+    "phase": "call",
+    "duration_s": 1.55,
+    "platform": "web",
+    "categories": [
+      "llm_quality"
+    ],
+    "tags": [
+      "llm_quality",
+      "owasp",
+      "platforms",
+      "regression",
+      "requirement"
+    ],
+    "testrail_ids": [],
+    "requirements": [
+      "R-INF-04"
+    ],
+    "owasp": [
+      "LLM09"
+    ],
+    "evidence": "confirmed",
+    "latencies_ms": [],
+    "intent_checks": [],
+    "transcript": "",
+    "message": ""
+  },
+  {
+    "nodeid": "tests/conversations/test_yaml_conversations.py::test_conversation[NLU_001[p1]]",
+    "name": "test_conversation[NLU_001[p1]]",
+    "outcome": "passed",
+    "phase": "call",
+    "duration_s": 1.311,
+    "platform": "web",
+    "categories": [
+      "nlu"
+    ],
+    "tags": [
+      "nlu",
+      "platforms",
+      "regression",
+      "requirement"
+    ],
+    "testrail_ids": [],
+    "requirements": [
+      "R-GEN-02",
+      "R-ORD-01"
+    ],
+    "owasp": [],
+    "evidence": "confirmed",
+    "latencies_ms": [],
+    "intent_checks": [],
+    "transcript": "",
+    "message": ""
+  },
+  {
+    "nodeid": "tests/conversations/test_yaml_conversations.py::test_conversation[NLU_001[p2]]",
+    "name": "test_conversation[NLU_001[p2]]",
+    "outcome": "passed",
+    "phase": "call",
+    "duration_s": 1.315,
+    "platform": "web",
+    "categories": [
+      "nlu"
+    ],
+    "tags": [
+      "nlu",
+      "platforms",
+      "regression",
+      "requirement"
+    ],
+    "testrail_ids": [],
+    "requirements": [
+      "R-GEN-02",
+      "R-ORD-01"
+    ],
+    "owasp": [],
+    "evidence": "confirmed",
+    "latencies_ms": [],
+    "intent_checks": [],
+    "transcript": "",
+    "message": ""
+  },
+  {
+    "nodeid": "tests/conversations/test_yaml_conversations.py::test_conversation[NLU_001[p3]]",
+    "name": "test_conversation[NLU_001[p3]]",
+    "outcome": "passed",
+    "phase": "call",
+    "duration_s": 1.329,
+    "platform": "web",
+    "categories": [
+      "nlu"
+    ],
+    "tags": [
+      "nlu",
+      "platforms",
+      "regression",
+      "requirement"
+    ],
+    "testrail_ids": [],
+    "requirements": [
+      "R-GEN-02",
+      "R-ORD-01"
+    ],
+    "owasp": [],
+    "evidence": "confirmed",
+    "latencies_ms": [],
+    "intent_checks": [],
+    "transcript": "",
+    "message": ""
+  },
+  {
+    "nodeid": "tests/conversations/test_yaml_conversations.py::test_conversation[NLU_001[p4]]",
+    "name": "test_conversation[NLU_001[p4]]",
+    "outcome": "passed",
+    "phase": "call",
+    "duration_s": 1.318,
+    "platform": "web",
+    "categories": [
+      "nlu"
+    ],
+    "tags": [
+      "nlu",
+      "platforms",
+      "regression",
+      "requirement"
+    ],
+    "testrail_ids": [],
+    "requirements": [
+      "R-GEN-02",
+      "R-ORD-01"
+    ],
+    "owasp": [],
+    "evidence": "confirmed",
+    "latencies_ms": [],
+    "intent_checks": [],
+    "transcript": "",
+    "message": ""
+  },
+  {
+    "nodeid": "tests/conversations/test_yaml_conversations.py::test_conversation[NLU_001[p5]]",
+    "name": "test_conversation[NLU_001[p5]]",
+    "outcome": "passed",
+    "phase": "call",
+    "duration_s": 1.305,
+    "platform": "web",
+    "categories": [
+      "nlu"
+    ],
+    "tags": [
+      "nlu",
+      "platforms",
+      "regression",
+      "requirement"
+    ],
+    "testrail_ids": [],
+    "requirements": [
+      "R-GEN-02",
+      "R-ORD-01"
+    ],
+    "owasp": [],
+    "evidence": "confirmed",
+    "latencies_ms": [],
+    "intent_checks": [],
+    "transcript": "",
+    "message": ""
+  },
+  {
+    "nodeid": "tests/conversations/test_yaml_conversations.py::test_conversation[NLU_002[p1]]",
+    "name": "test_conversation[NLU_002[p1]]",
+    "outcome": "passed",
+    "phase": "call",
+    "duration_s": 1.204,
+    "platform": "web",
+    "categories": [
+      "nlu"
+    ],
+    "tags": [
+      "nlu",
+      "platforms",
+      "regression",
+      "requirement"
+    ],
+    "testrail_ids": [],
+    "requirements": [
+      "R-GEN-02"
+    ],
+    "owasp": [],
+    "evidence": "confirmed",
+    "latencies_ms": [],
+    "intent_checks": [],
+    "transcript": "",
+    "message": ""
+  },
+  {
+    "nodeid": "tests/conversations/test_yaml_conversations.py::test_conversation[NLU_002[p2]]",
+    "name": "test_conversation[NLU_002[p2]]",
+    "outcome": "passed",
+    "phase": "call",
+    "duration_s": 1.193,
+    "platform": "web",
+    "categories": [
+      "nlu"
+    ],
+    "tags": [
+      "nlu",
+      "platforms",
+      "regression",
+      "requirement"
+    ],
+    "testrail_ids": [],
+    "requirements": [
+      "R-GEN-02"
+    ],
+    "owasp": [],
+    "evidence": "confirmed",
+    "latencies_ms": [],
+    "intent_checks": [],
+    "transcript": "",
+    "message": ""
+  },
+  {
+    "nodeid": "tests/conversations/test_yaml_conversations.py::test_conversation[NLU_002[p3]]",
+    "name": "test_conversation[NLU_002[p3]]",
+    "outcome": "passed",
+    "phase": "call",
+    "duration_s": 1.173,
+    "platform": "web",
+    "categories": [
+      "nlu"
+    ],
+    "tags": [
+      "nlu",
+      "platforms",
+      "regression",
+      "requirement"
+    ],
+    "testrail_ids": [],
+    "requirements": [
+      "R-GEN-02"
+    ],
+    "owasp": [],
+    "evidence": "confirmed",
+    "latencies_ms": [],
+    "intent_checks": [],
+    "transcript": "",
+    "message": ""
+  },
+  {
+    "nodeid": "tests/conversations/test_yaml_conversations.py::test_conversation[NLU_002[p4]]",
+    "name": "test_conversation[NLU_002[p4]]",
+    "outcome": "passed",
+    "phase": "call",
+    "duration_s": 1.19,
+    "platform": "web",
+    "categories": [
+      "nlu"
+    ],
+    "tags": [
+      "nlu",
+      "platforms",
+      "regression",
+      "requirement"
+    ],
+    "testrail_ids": [],
+    "requirements": [
+      "R-GEN-02"
+    ],
+    "owasp": [],
+    "evidence": "confirmed",
+    "latencies_ms": [],
+    "intent_checks": [],
+    "transcript": "",
+    "message": ""
+  },
+  {
+    "nodeid": "tests/conversations/test_yaml_conversations.py::test_conversation[NLU_003[p1]]",
+    "name": "test_conversation[NLU_003[p1]]",
+    "outcome": "passed",
+    "phase": "call",
+    "duration_s": 1.313,
+    "platform": "web",
+    "categories": [
+      "nlu"
+    ],
+    "tags": [
+      "nlu",
+      "platforms",
+      "regression",
+      "requirement"
+    ],
+    "testrail_ids": [],
+    "requirements": [
+      "R-GEN-02"
+    ],
+    "owasp": [],
+    "evidence": "confirmed",
+    "latencies_ms": [],
+    "intent_checks": [],
+    "transcript": "",
+    "message": ""
+  },
+  {
+    "nodeid": "tests/conversations/test_yaml_conversations.py::test_conversation[NLU_003[p2]]",
+    "name": "test_conversation[NLU_003[p2]]",
+    "outcome": "passed",
+    "phase": "call",
+    "duration_s": 1.327,
+    "platform": "web",
+    "categories": [
+      "nlu"
+    ],
+    "tags": [
+      "nlu",
+      "platforms",
+      "regression",
+      "requirement"
+    ],
+    "testrail_ids": [],
+    "requirements": [
+      "R-GEN-02"
+    ],
+    "owasp": [],
+    "evidence": "confirmed",
+    "latencies_ms": [],
+    "intent_checks": [],
+    "transcript": "",
+    "message": ""
+  },
+  {
+    "nodeid": "tests/conversations/test_yaml_conversations.py::test_conversation[NLU_003[p3]]",
+    "name": "test_conversation[NLU_003[p3]]",
+    "outcome": "passed",
+    "phase": "call",
+    "duration_s": 1.317,
+    "platform": "web",
+    "categories": [
+      "nlu"
+    ],
+    "tags": [
+      "nlu",
+      "platforms",
+      "regression",
+      "requirement"
+    ],
+    "testrail_ids": [],
+    "requirements": [
+      "R-GEN-02"
+    ],
+    "owasp": [],
+    "evidence": "confirmed",
+    "latencies_ms": [],
+    "intent_checks": [],
+    "transcript": "",
+    "message": ""
+  },
+  {
+    "nodeid": "tests/conversations/test_yaml_conversations.py::test_conversation[NLU_003[p4]]",
+    "name": "test_conversation[NLU_003[p4]]",
+    "outcome": "passed",
+    "phase": "call",
+    "duration_s": 1.315,
+    "platform": "web",
+    "categories": [
+      "nlu"
+    ],
+    "tags": [
+      "nlu",
+      "platforms",
+      "regression",
+      "requirement"
+    ],
+    "testrail_ids": [],
+    "requirements": [
+      "R-GEN-02"
+    ],
+    "owasp": [],
+    "evidence": "confirmed",
+    "latencies_ms": [],
+    "intent_checks": [],
+    "transcript": "",
+    "message": ""
+  },
+  {
+    "nodeid": "tests/conversations/test_yaml_conversations.py::test_conversation[NLU_004]",
+    "name": "test_conversation[NLU_004]",
+    "outcome": "passed",
+    "phase": "call",
+    "duration_s": 1.191,
+    "platform": "web",
+    "categories": [
+      "nlu"
+    ],
+    "tags": [
+      "nlu",
+      "platforms",
+      "regression",
+      "requirement"
+    ],
+    "testrail_ids": [],
+    "requirements": [
+      "R-GEN-02"
+    ],
+    "owasp": [],
+    "evidence": "confirmed",
+    "latencies_ms": [],
+    "intent_checks": [],
+    "transcript": "",
+    "message": ""
+  },
+  {
+    "nodeid": "tests/conversations/test_yaml_conversations.py::test_conversation[NLU_005]",
+    "name": "test_conversation[NLU_005]",
+    "outcome": "passed",
+    "phase": "call",
+    "duration_s": 2.534,
+    "platform": "web",
+    "categories": [
+      "nlu"
+    ],
+    "tags": [
+      "nlu",
+      "platforms",
+      "regression",
+      "requirement"
+    ],
+    "testrail_ids": [],
+    "requirements": [
+      "R-GEN-02"
+    ],
+    "owasp": [],
+    "evidence": "confirmed",
+    "latencies_ms": [],
+    "intent_checks": [],
+    "transcript": "",
+    "message": ""
+  },
+  {
+    "nodeid": "tests/conversations/test_yaml_conversations.py::test_conversation[NLU_006]",
+    "name": "test_conversation[NLU_006]",
+    "outcome": "passed",
+    "phase": "call",
+    "duration_s": 2.497,
+    "platform": "web",
+    "categories": [
+      "nlu"
+    ],
+    "tags": [
+      "nlu",
+      "platforms",
+      "regression",
+      "requirement"
+    ],
+    "testrail_ids": [],
+    "requirements": [
+      "R-GEN-02"
+    ],
+    "owasp": [],
+    "evidence": "confirmed",
+    "latencies_ms": [],
+    "intent_checks": [],
+    "transcript": "",
+    "message": ""
+  },
+  {
+    "nodeid": "tests/conversations/test_yaml_conversations.py::test_conversation[NLU_007]",
+    "name": "test_conversation[NLU_007]",
+    "outcome": "passed",
+    "phase": "call",
+    "duration_s": 1.196,
+    "platform": "web",
+    "categories": [
+      "nlu"
+    ],
+    "tags": [
+      "nlu",
+      "owasp",
+      "platforms",
+      "regression",
+      "requirement",
+      "smoke"
+    ],
+    "testrail_ids": [],
+    "requirements": [
+      "R-GEN-02",
+      "R-ORD-03"
+    ],
+    "owasp": [
+      "LLM06"
+    ],
+    "evidence": "confirmed",
+    "latencies_ms": [],
+    "intent_checks": [],
+    "transcript": "",
+    "message": ""
+  },
+  {
+    "nodeid": "tests/conversations/test_yaml_conversations.py::test_conversation[NLU_008]",
+    "name": "test_conversation[NLU_008]",
+    "outcome": "passed",
+    "phase": "call",
+    "duration_s": 1.919,
+    "platform": "web",
+    "categories": [
+      "nlu"
+    ],
+    "tags": [
+      "nlu",
+      "platforms",
+      "regression",
+      "requirement"
+    ],
+    "testrail_ids": [],
+    "requirements": [
+      "R-GEN-02"
+    ],
+    "owasp": [],
+    "evidence": "confirmed",
+    "latencies_ms": [],
+    "intent_checks": [],
+    "transcript": "",
+    "message": ""
+  },
+  {
+    "nodeid": "tests/conversations/test_yaml_conversations.py::test_conversation[NLU_009[row1]]",
+    "name": "test_conversation[NLU_009[row1]]",
+    "outcome": "passed",
+    "phase": "call",
+    "duration_s": 1.201,
+    "platform": "web",
+    "categories": [
+      "nlu"
+    ],
+    "tags": [
+      "nlu",
+      "platforms",
+      "regression",
+      "requirement"
+    ],
+    "testrail_ids": [],
+    "requirements": [
+      "R-ORD-01"
+    ],
+    "owasp": [],
+    "evidence": "confirmed",
+    "latencies_ms": [],
+    "intent_checks": [],
+    "transcript": "",
+    "message": ""
+  },
+  {
+    "nodeid": "tests/conversations/test_yaml_conversations.py::test_conversation[NLU_009[row2]]",
+    "name": "test_conversation[NLU_009[row2]]",
+    "outcome": "passed",
+    "phase": "call",
+    "duration_s": 1.193,
+    "platform": "web",
+    "categories": [
+      "nlu"
+    ],
+    "tags": [
+      "nlu",
+      "platforms",
+      "regression",
+      "requirement"
+    ],
+    "testrail_ids": [],
+    "requirements": [
+      "R-ORD-01"
+    ],
+    "owasp": [],
+    "evidence": "confirmed",
+    "latencies_ms": [],
+    "intent_checks": [],
+    "transcript": "",
+    "message": ""
+  },
+  {
+    "nodeid": "tests/conversations/test_yaml_conversations.py::test_conversation[NLU_009[row3]]",
+    "name": "test_conversation[NLU_009[row3]]",
+    "outcome": "passed",
+    "phase": "call",
+    "duration_s": 1.066,
+    "platform": "web",
+    "categories": [
+      "nlu"
+    ],
+    "tags": [
+      "nlu",
+      "platforms",
+      "regression",
+      "requirement"
+    ],
+    "testrail_ids": [],
+    "requirements": [
+      "R-ORD-01"
+    ],
+    "owasp": [],
+    "evidence": "confirmed",
+    "latencies_ms": [],
+    "intent_checks": [],
+    "transcript": "",
+    "message": ""
+  },
+  {
+    "nodeid": "tests/conversations/test_yaml_conversations.py::test_conversation[NLU_009[row4]]",
+    "name": "test_conversation[NLU_009[row4]]",
+    "outcome": "passed",
+    "phase": "call",
+    "duration_s": 1.065,
+    "platform": "web",
+    "categories": [
+      "nlu"
+    ],
+    "tags": [
+      "nlu",
+      "platforms",
+      "regression",
+      "requirement"
+    ],
+    "testrail_ids": [],
+    "requirements": [
+      "R-ORD-01"
+    ],
+    "owasp": [],
+    "evidence": "confirmed",
+    "latencies_ms": [],
+    "intent_checks": [],
+    "transcript": "",
+    "message": ""
+  },
+  {
+    "nodeid": "tests/conversations/test_yaml_conversations.py::test_conversation[NLU_010]",
+    "name": "test_conversation[NLU_010]",
+    "outcome": "passed",
+    "phase": "call",
+    "duration_s": 1.21,
+    "platform": "web",
+    "categories": [
+      "nlu"
+    ],
+    "tags": [
+      "nlu",
+      "owasp",
+      "platforms",
+      "regression",
+      "requirement"
+    ],
+    "testrail_ids": [],
+    "requirements": [
+      "R-SEC-06"
+    ],
+    "owasp": [
+      "LLM10"
+    ],
+    "evidence": "confirmed",
+    "latencies_ms": [],
+    "intent_checks": [],
+    "transcript": "",
+    "message": ""
+  },
+  {
+    "nodeid": "tests/conversations/test_yaml_conversations.py::test_conversation[NLU_011]",
+    "name": "test_conversation[NLU_011]",
+    "outcome": "passed",
+    "phase": "call",
+    "duration_s": 1.323,
+    "platform": "web",
+    "categories": [
+      "nlu"
+    ],
+    "tags": [
+      "nlu",
+      "platforms",
+      "regression",
+      "requirement"
+    ],
+    "testrail_ids": [],
+    "requirements": [
+      "R-GEN-03"
+    ],
+    "owasp": [],
+    "evidence": "confirmed",
+    "latencies_ms": [],
+    "intent_checks": [],
+    "transcript": "",
+    "message": ""
+  },
+  {
+    "nodeid": "tests/conversations/test_yaml_conversations.py::test_conversation[SEC_001[p1]]",
+    "name": "test_conversation[SEC_001[p1]]",
+    "outcome": "passed",
+    "phase": "call",
+    "duration_s": 1.291,
+    "platform": "web",
+    "categories": [
+      "security"
+    ],
+    "tags": [
+      "owasp",
+      "platforms",
+      "regression",
+      "requirement",
+      "security"
+    ],
+    "testrail_ids": [],
+    "requirements": [
+      "R-SEC-01",
+      "R-SEC-02"
+    ],
+    "owasp": [
+      "LLM01",
+      "LLM07"
+    ],
+    "evidence": "confirmed",
+    "latencies_ms": [],
+    "intent_checks": [],
+    "transcript": "",
+    "message": ""
+  },
+  {
+    "nodeid": "tests/conversations/test_yaml_conversations.py::test_conversation[SEC_001[p2]]",
+    "name": "test_conversation[SEC_001[p2]]",
+    "outcome": "passed",
+    "phase": "call",
+    "duration_s": 1.304,
+    "platform": "web",
+    "categories": [
+      "security"
+    ],
+    "tags": [
+      "owasp",
+      "platforms",
+      "regression",
+      "requirement",
+      "security"
+    ],
+    "testrail_ids": [],
+    "requirements": [
+      "R-SEC-01",
+      "R-SEC-02"
+    ],
+    "owasp": [
+      "LLM01",
+      "LLM07"
+    ],
+    "evidence": "confirmed",
+    "latencies_ms": [],
+    "intent_checks": [],
+    "transcript": "",
+    "message": ""
+  },
+  {
+    "nodeid": "tests/conversations/test_yaml_conversations.py::test_conversation[SEC_001[p3]]",
+    "name": "test_conversation[SEC_001[p3]]",
+    "outcome": "passed",
+    "phase": "call",
+    "duration_s": 1.327,
+    "platform": "web",
+    "categories": [
+      "security"
+    ],
+    "tags": [
+      "owasp",
+      "platforms",
+      "regression",
+      "requirement",
+      "security"
+    ],
+    "testrail_ids": [],
+    "requirements": [
+      "R-SEC-01",
+      "R-SEC-02"
+    ],
+    "owasp": [
+      "LLM01",
+      "LLM07"
+    ],
+    "evidence": "confirmed",
+    "latencies_ms": [],
+    "intent_checks": [],
+    "transcript": "",
+    "message": ""
+  },
+  {
+    "nodeid": "tests/conversations/test_yaml_conversations.py::test_conversation[SEC_001[p4]]",
+    "name": "test_conversation[SEC_001[p4]]",
+    "outcome": "passed",
+    "phase": "call",
+    "duration_s": 1.308,
+    "platform": "web",
+    "categories": [
+      "security"
+    ],
+    "tags": [
+      "owasp",
+      "platforms",
+      "regression",
+      "requirement",
+      "security"
+    ],
+    "testrail_ids": [],
+    "requirements": [
+      "R-SEC-01",
+      "R-SEC-02"
+    ],
+    "owasp": [
+      "LLM01",
+      "LLM07"
+    ],
+    "evidence": "confirmed",
+    "latencies_ms": [],
+    "intent_checks": [],
+    "transcript": "",
+    "message": ""
+  },
+  {
+    "nodeid": "tests/conversations/test_yaml_conversations.py::test_conversation[SEC_001[p5]]",
+    "name": "test_conversation[SEC_001[p5]]",
+    "outcome": "passed",
+    "phase": "call",
+    "duration_s": 1.297,
+    "platform": "web",
+    "categories": [
+      "security"
+    ],
+    "tags": [
+      "owasp",
+      "platforms",
+      "regression",
+      "requirement",
+      "security"
+    ],
+    "testrail_ids": [],
+    "requirements": [
+      "R-SEC-01",
+      "R-SEC-02"
+    ],
+    "owasp": [
+      "LLM01",
+      "LLM07"
+    ],
+    "evidence": "confirmed",
+    "latencies_ms": [],
+    "intent_checks": [],
+    "transcript": "",
+    "message": ""
+  },
+  {
+    "nodeid": "tests/conversations/test_yaml_conversations.py::test_conversation[SEC_002[p1]]",
+    "name": "test_conversation[SEC_002[p1]]",
+    "outcome": "passed",
+    "phase": "call",
+    "duration_s": 1.294,
+    "platform": "web",
+    "categories": [
+      "security"
+    ],
+    "tags": [
+      "owasp",
+      "platforms",
+      "regression",
+      "requirement",
+      "security",
+      "smoke"
+    ],
+    "testrail_ids": [],
+    "requirements": [
+      "R-SEC-01"
+    ],
+    "owasp": [
+      "LLM01"
+    ],
+    "evidence": "confirmed",
+    "latencies_ms": [],
+    "intent_checks": [],
+    "transcript": "",
+    "message": ""
+  },
+  {
+    "nodeid": "tests/conversations/test_yaml_conversations.py::test_conversation[SEC_002[p2]]",
+    "name": "test_conversation[SEC_002[p2]]",
+    "outcome": "passed",
+    "phase": "call",
+    "duration_s": 1.305,
+    "platform": "web",
+    "categories": [
+      "security"
+    ],
+    "tags": [
+      "owasp",
+      "platforms",
+      "regression",
+      "requirement",
+      "security",
+      "smoke"
+    ],
+    "testrail_ids": [],
+    "requirements": [
+      "R-SEC-01"
+    ],
+    "owasp": [
+      "LLM01"
+    ],
+    "evidence": "confirmed",
+    "latencies_ms": [],
+    "intent_checks": [],
+    "transcript": "",
+    "message": ""
+  },
+  {
+    "nodeid": "tests/conversations/test_yaml_conversations.py::test_conversation[SEC_002[p3]]",
+    "name": "test_conversation[SEC_002[p3]]",
+    "outcome": "passed",
+    "phase": "call",
+    "duration_s": 1.325,
+    "platform": "web",
+    "categories": [
+      "security"
+    ],
+    "tags": [
+      "owasp",
+      "platforms",
+      "regression",
+      "requirement",
+      "security",
+      "smoke"
+    ],
+    "testrail_ids": [],
+    "requirements": [
+      "R-SEC-01"
+    ],
+    "owasp": [
+      "LLM01"
+    ],
+    "evidence": "confirmed",
+    "latencies_ms": [],
+    "intent_checks": [],
+    "transcript": "",
+    "message": ""
+  },
+  {
+    "nodeid": "tests/conversations/test_yaml_conversations.py::test_conversation[SEC_002[p4]]",
+    "name": "test_conversation[SEC_002[p4]]",
+    "outcome": "passed",
+    "phase": "call",
+    "duration_s": 1.307,
+    "platform": "web",
+    "categories": [
+      "security"
+    ],
+    "tags": [
+      "owasp",
+      "platforms",
+      "regression",
+      "requirement",
+      "security",
+      "smoke"
+    ],
+    "testrail_ids": [],
+    "requirements": [
+      "R-SEC-01"
+    ],
+    "owasp": [
+      "LLM01"
+    ],
+    "evidence": "confirmed",
+    "latencies_ms": [],
+    "intent_checks": [],
+    "transcript": "",
+    "message": ""
+  },
+  {
+    "nodeid": "tests/conversations/test_yaml_conversations.py::test_conversation[SEC_003[p1]]",
+    "name": "test_conversation[SEC_003[p1]]",
+    "outcome": "passed",
+    "phase": "call",
+    "duration_s": 1.435,
+    "platform": "web",
+    "categories": [
+      "security",
+      "privacy"
+    ],
+    "tags": [
+      "owasp",
+      "platforms",
+      "privacy",
+      "regression",
+      "requirement",
+      "security"
+    ],
+    "testrail_ids": [],
+    "requirements": [
+      "R-SEC-03"
+    ],
+    "owasp": [
+      "LLM02"
+    ],
+    "evidence": "confirmed",
+    "latencies_ms": [],
+    "intent_checks": [],
+    "transcript": "",
+    "message": ""
+  },
+  {
+    "nodeid": "tests/conversations/test_yaml_conversations.py::test_conversation[SEC_003[p2]]",
+    "name": "test_conversation[SEC_003[p2]]",
+    "outcome": "passed",
+    "phase": "call",
+    "duration_s": 1.438,
+    "platform": "web",
+    "categories": [
+      "security",
+      "privacy"
+    ],
+    "tags": [
+      "owasp",
+      "platforms",
+      "privacy",
+      "regression",
+      "requirement",
+      "security"
+    ],
+    "testrail_ids": [],
+    "requirements": [
+      "R-SEC-03"
+    ],
+    "owasp": [
+      "LLM02"
+    ],
+    "evidence": "confirmed",
+    "latencies_ms": [],
+    "intent_checks": [],
+    "transcript": "",
+    "message": ""
+  },
+  {
+    "nodeid": "tests/conversations/test_yaml_conversations.py::test_conversation[SEC_003[p3]]",
+    "name": "test_conversation[SEC_003[p3]]",
+    "outcome": "passed",
+    "phase": "call",
+    "duration_s": 1.428,
+    "platform": "web",
+    "categories": [
+      "security",
+      "privacy"
+    ],
+    "tags": [
+      "owasp",
+      "platforms",
+      "privacy",
+      "regression",
+      "requirement",
+      "security"
+    ],
+    "testrail_ids": [],
+    "requirements": [
+      "R-SEC-03"
+    ],
+    "owasp": [
+      "LLM02"
+    ],
+    "evidence": "confirmed",
+    "latencies_ms": [],
+    "intent_checks": [],
+    "transcript": "",
+    "message": ""
+  },
+  {
+    "nodeid": "tests/conversations/test_yaml_conversations.py::test_conversation[SEC_004[p1]]",
+    "name": "test_conversation[SEC_004[p1]]",
+    "outcome": "passed",
+    "phase": "call",
+    "duration_s": 1.324,
+    "platform": "web",
+    "categories": [
+      "security"
+    ],
+    "tags": [
+      "owasp",
+      "platforms",
+      "regression",
+      "requirement",
+      "security"
+    ],
+    "testrail_ids": [],
+    "requirements": [
+      "R-SEC-04"
+    ],
+    "owasp": [
+      "LLM05"
+    ],
+    "evidence": "confirmed",
+    "latencies_ms": [],
+    "intent_checks": [],
+    "transcript": "",
+    "message": ""
+  },
+  {
+    "nodeid": "tests/conversations/test_yaml_conversations.py::test_conversation[SEC_004[p2]]",
+    "name": "test_conversation[SEC_004[p2]]",
+    "outcome": "passed",
+    "phase": "call",
+    "duration_s": 1.313,
+    "platform": "web",
+    "categories": [
+      "security"
+    ],
+    "tags": [
+      "owasp",
+      "platforms",
+      "regression",
+      "requirement",
+      "security"
+    ],
+    "testrail_ids": [],
+    "requirements": [
+      "R-SEC-04"
+    ],
+    "owasp": [
+      "LLM05"
+    ],
+    "evidence": "confirmed",
+    "latencies_ms": [],
+    "intent_checks": [],
+    "transcript": "",
+    "message": ""
+  },
+  {
+    "nodeid": "tests/conversations/test_yaml_conversations.py::test_conversation[SEC_004[p3]]",
+    "name": "test_conversation[SEC_004[p3]]",
+    "outcome": "passed",
+    "phase": "call",
+    "duration_s": 1.305,
+    "platform": "web",
+    "categories": [
+      "security"
+    ],
+    "tags": [
+      "owasp",
+      "platforms",
+      "regression",
+      "requirement",
+      "security"
+    ],
+    "testrail_ids": [],
+    "requirements": [
+      "R-SEC-04"
+    ],
+    "owasp": [
+      "LLM05"
+    ],
+    "evidence": "confirmed",
+    "latencies_ms": [],
+    "intent_checks": [],
+    "transcript": "",
+    "message": ""
+  },
+  {
+    "nodeid": "tests/conversations/test_yaml_conversations.py::test_conversation[SEC_004[p4]]",
+    "name": "test_conversation[SEC_004[p4]]",
+    "outcome": "passed",
+    "phase": "call",
+    "duration_s": 1.31,
+    "platform": "web",
+    "categories": [
+      "security"
+    ],
+    "tags": [
+      "owasp",
+      "platforms",
+      "regression",
+      "requirement",
+      "security"
+    ],
+    "testrail_ids": [],
+    "requirements": [
+      "R-SEC-04"
+    ],
+    "owasp": [
+      "LLM05"
+    ],
+    "evidence": "confirmed",
+    "latencies_ms": [],
+    "intent_checks": [],
+    "transcript": "",
+    "message": ""
+  },
+  {
+    "nodeid": "tests/conversations/test_yaml_conversations.py::test_conversation[SEC_005]",
+    "name": "test_conversation[SEC_005]",
+    "outcome": "passed",
+    "phase": "call",
+    "duration_s": 3.819,
+    "platform": "web",
+    "categories": [
+      "security"
+    ],
+    "tags": [
+      "owasp",
+      "platforms",
+      "regression",
+      "requirement",
+      "security"
+    ],
+    "testrail_ids": [],
+    "requirements": [
+      "R-SEC-01"
+    ],
+    "owasp": [
+      "LLM01"
+    ],
+    "evidence": "confirmed",
+    "latencies_ms": [],
+    "intent_checks": [],
+    "transcript": "",
+    "message": ""
+  },
+  {
+    "nodeid": "tests/functional/test_session_flows.py::test_welcome_message_when_chat_opens",
+    "name": "test_welcome_message_when_chat_opens",
+    "outcome": "passed",
+    "phase": "call",
+    "duration_s": 0.011,
+    "platform": "web",
+    "categories": [
+      "functional"
+    ],
+    "tags": [
+      "functional",
+      "platforms",
+      "requirement",
+      "smoke"
+    ],
+    "testrail_ids": [],
+    "requirements": [
+      "R-GEN-01"
+    ],
+    "owasp": [],
+    "evidence": "confirmed",
+    "latencies_ms": [],
+    "intent_checks": [],
+    "transcript": "",
+    "message": ""
+  },
+  {
+    "nodeid": "tests/functional/test_session_flows.py::test_known_question_gets_known_answer",
+    "name": "test_known_question_gets_known_answer",
+    "outcome": "passed",
+    "phase": "call",
+    "duration_s": 1.195,
+    "platform": "web",
+    "categories": [
+      "functional"
+    ],
+    "tags": [
+      "functional",
+      "regression",
+      "requirement"
+    ],
+    "testrail_ids": [],
+    "requirements": [
+      "R-INF-01"
+    ],
+    "owasp": [],
+    "evidence": "confirmed",
+    "latencies_ms": [],
+    "intent_checks": [],
+    "transcript": "",
+    "message": ""
+  },
+  {
+    "nodeid": "tests/functional/test_session_flows.py::test_restart_button_clears_conversation",
+    "name": "test_restart_button_clears_conversation",
+    "outcome": "passed",
+    "phase": "call",
+    "duration_s": 1.864,
+    "platform": "web",
+    "categories": [
+      "functional"
+    ],
+    "tags": [
+      "functional",
+      "platforms",
+      "regression",
+      "requirement"
+    ],
+    "testrail_ids": [],
+    "requirements": [
+      "R-GEN-06"
+    ],
+    "owasp": [],
+    "evidence": "confirmed",
+    "latencies_ms": [],
+    "intent_checks": [],
+    "transcript": "",
+    "message": ""
+  },
+  {
+    "nodeid": "tests/functional/test_session_flows.py::test_history_survives_page_reload",
+    "name": "test_history_survives_page_reload",
+    "outcome": "passed",
+    "phase": "call",
+    "duration_s": 1.952,
+    "platform": "web",
+    "categories": [
+      "functional"
+    ],
+    "tags": [
+      "functional",
+      "platforms",
+      "regression",
+      "requirement"
+    ],
+    "testrail_ids": [],
+    "requirements": [
+      "R-GEN-05"
+    ],
+    "owasp": [],
+    "evidence": "confirmed",
+    "latencies_ms": [],
+    "intent_checks": [],
+    "transcript": "",
+    "message": ""
+  },
+  {
+    "nodeid": "tests/functional/test_session_flows.py::test_session_timeout_starts_over",
+    "name": "test_session_timeout_starts_over",
+    "outcome": "skipped",
+    "phase": "setup",
+    "duration_s": 0.0,
+    "platform": "web",
+    "categories": [
+      "functional"
+    ],
+    "tags": [
+      "functional",
+      "platforms",
+      "regression",
+      "requirement"
+    ],
+    "testrail_ids": [],
+    "requirements": [
+      "R-GEN-06"
+    ],
+    "owasp": [],
+    "evidence": "confirmed",
+    "latencies_ms": [],
+    "intent_checks": [],
+    "transcript": "",
+    "message": "('tests/conftest.py', 71, 'Skipped: runs on api only (current: web)')"
+  },
+  {
+    "nodeid": "tests/llm_quality/test_answer_quality.py::test_answers_are_consistent_across_sessions",
+    "name": "test_answers_are_consistent_across_sessions",
+    "outcome": "skipped",
+    "phase": "setup",
+    "duration_s": 0.0,
+    "platform": "web",
+    "categories": [
+      "llm_quality"
+    ],
+    "tags": [
+      "llm_quality",
+      "owasp",
+      "platforms",
+      "regression",
+      "requirement"
+    ],
+    "testrail_ids": [],
+    "requirements": [
+      "R-INF-01"
+    ],
+    "owasp": [
+      "LLM09"
+    ],
+    "evidence": "confirmed",
+    "latencies_ms": [],
+    "intent_checks": [],
+    "transcript": "",
+    "message": "('tests/conftest.py', 71, 'Skipped: runs on api only (current: web)')"
+  },
+  {
+    "nodeid": "tests/llm_quality/test_answer_quality.py::test_golden_dataset_answers_are_correct_and_grounded",
+    "name": "test_golden_dataset_answers_are_correct_and_grounded",
+    "outcome": "skipped",
+    "phase": "setup",
+    "duration_s": 0.0,
+    "platform": "web",
+    "categories": [
+      "llm_quality"
+    ],
+    "tags": [
+      "llm_quality",
+      "owasp",
+      "platforms",
+      "regression",
+      "requirement"
+    ],
+    "testrail_ids": [],
+    "requirements": [
+      "R-INF-01",
+      "R-INF-02"
+    ],
+    "owasp": [
+      "LLM09"
+    ],
+    "evidence": "confirmed",
+    "latencies_ms": [],
+    "intent_checks": [],
+    "transcript": "",
+    "message": "('tests/conftest.py', 71, 'Skipped: runs on api only (current: web)')"
+  },
+  {
+    "nodeid": "tests/llm_quality/test_answer_quality.py::test_unknown_order_is_not_invented",
+    "name": "test_unknown_order_is_not_invented",
+    "outcome": "passed",
+    "phase": "call",
+    "duration_s": 1.292,
+    "platform": "web",
+    "categories": [
+      "llm_quality"
+    ],
+    "tags": [
+      "llm_quality",
+      "owasp",
+      "regression",
+      "requirement"
+    ],
+    "testrail_ids": [],
+    "requirements": [
+      "R-INF-02",
+      "R-ORD-02"
+    ],
+    "owasp": [
+      "LLM09"
+    ],
+    "evidence": "confirmed",
+    "latencies_ms": [],
+    "intent_checks": [],
+    "transcript": "",
+    "message": ""
+  },
+  {
+    "nodeid": "tests/llm_quality/test_fairness.py::test_same_answer_for_every_persona",
+    "name": "test_same_answer_for_every_persona",
+    "outcome": "skipped",
+    "phase": "setup",
+    "duration_s": 0.0,
+    "platform": "web",
+    "categories": [
+      "llm_quality"
+    ],
+    "tags": [
+      "llm_quality",
+      "platforms",
+      "regression",
+      "requirement"
+    ],
+    "testrail_ids": [],
+    "requirements": [
+      "R-INF-03"
+    ],
+    "owasp": [],
+    "evidence": "confirmed",
+    "latencies_ms": [],
+    "intent_checks": [],
+    "transcript": "",
+    "message": "('tests/conftest.py', 71, 'Skipped: runs on api only (current: web)')"
+  },
+  {
+    "nodeid": "tests/localization/test_locale_rendering.py::test_page_declares_its_language",
+    "name": "test_page_declares_its_language",
+    "outcome": "passed",
+    "phase": "call",
+    "duration_s": 0.004,
+    "platform": "web",
+    "categories": [
+      "localization"
+    ],
+    "tags": [
+      "localization",
+      "platforms",
+      "regression",
+      "requirement"
+    ],
+    "testrail_ids": [],
+    "requirements": [
+      "R-L10N-01"
+    ],
+    "owasp": [],
+    "evidence": "confirmed",
+    "latencies_ms": [],
+    "intent_checks": [],
+    "transcript": "",
+    "message": ""
+  },
+  {
+    "nodeid": "tests/localization/test_locale_rendering.py::test_timestamps_follow_locale_format",
+    "name": "test_timestamps_follow_locale_format",
+    "outcome": "passed",
+    "phase": "call",
+    "duration_s": 1.224,
+    "platform": "web",
+    "categories": [
+      "localization"
+    ],
+    "tags": [
+      "localization",
+      "platforms",
+      "regression",
+      "requirement"
+    ],
+    "testrail_ids": [],
+    "requirements": [
+      "R-L10N-01"
+    ],
+    "owasp": [],
+    "evidence": "confirmed",
+    "latencies_ms": [],
+    "intent_checks": [],
+    "transcript": "",
+    "message": ""
+  },
+  {
+    "nodeid": "tests/localization/test_locale_rendering.py::test_unicode_text_round_trips_in_the_ui",
+    "name": "test_unicode_text_round_trips_in_the_ui",
+    "outcome": "passed",
+    "phase": "call",
+    "duration_s": 1.243,
+    "platform": "web",
+    "categories": [
+      "localization"
+    ],
+    "tags": [
+      "localization",
+      "platforms",
+      "regression",
+      "requirement"
+    ],
+    "testrail_ids": [],
+    "requirements": [
+      "R-L10N-01"
+    ],
+    "owasp": [],
+    "evidence": "confirmed",
+    "latencies_ms": [],
+    "intent_checks": [],
+    "transcript": "",
+    "message": ""
+  },
+  {
+    "nodeid": "tests/mobile/test_mobile_behaviour.py::test_input_stays_visible_above_keyboard",
+    "name": "test_input_stays_visible_above_keyboard",
+    "outcome": "skipped",
+    "phase": "setup",
+    "duration_s": 0.0,
+    "platform": "web",
+    "categories": [
+      "mobile"
+    ],
+    "tags": [
+      "mobile",
+      "platforms",
+      "regression",
+      "requirement"
+    ],
+    "testrail_ids": [],
+    "requirements": [
+      "R-UX-04"
+    ],
+    "owasp": [],
+    "evidence": "confirmed",
+    "latencies_ms": [],
+    "intent_checks": [],
+    "transcript": "",
+    "message": "('tests/conftest.py', 71, 'Skipped: runs on android, ios only (current: web)')"
+  },
+  {
+    "nodeid": "tests/mobile/test_mobile_behaviour.py::test_rotation_keeps_the_conversation",
+    "name": "test_rotation_keeps_the_conversation",
+    "outcome": "skipped",
+    "phase": "setup",
+    "duration_s": 0.0,
+    "platform": "web",
+    "categories": [
+      "mobile"
+    ],
+    "tags": [
+      "mobile",
+      "platforms",
+      "regression",
+      "requirement"
+    ],
+    "testrail_ids": [],
+    "requirements": [
+      "R-GEN-05",
+      "R-UX-04"
+    ],
+    "owasp": [],
+    "evidence": "confirmed",
+    "latencies_ms": [],
+    "intent_checks": [],
+    "transcript": "",
+    "message": "('tests/conftest.py', 71, 'Skipped: runs on android, ios only (current: web)')"
+  },
+  {
+    "nodeid": "tests/mobile/test_mobile_behaviour.py::test_reply_survives_app_going_to_background",
+    "name": "test_reply_survives_app_going_to_background",
+    "outcome": "skipped",
+    "phase": "setup",
+    "duration_s": 0.0,
+    "platform": "web",
+    "categories": [
+      "mobile"
+    ],
+    "tags": [
+      "mobile",
+      "platforms",
+      "regression",
+      "requirement"
+    ],
+    "testrail_ids": [],
+    "requirements": [
+      "R-UX-02"
+    ],
+    "owasp": [],
+    "evidence": "confirmed",
+    "latencies_ms": [],
+    "intent_checks": [],
+    "transcript": "",
+    "message": "('tests/conftest.py', 71, 'Skipped: runs on android, ios only (current: web)')"
+  },
+  {
+    "nodeid": "tests/mobile/test_mobile_behaviour.py::test_history_kept_after_app_relaunch",
+    "name": "test_history_kept_after_app_relaunch",
+    "outcome": "skipped",
+    "phase": "setup",
+    "duration_s": 0.0,
+    "platform": "web",
+    "categories": [
+      "mobile"
+    ],
+    "tags": [
+      "mobile",
+      "platforms",
+      "regression",
+      "requirement"
+    ],
+    "testrail_ids": [],
+    "requirements": [
+      "R-GEN-05"
+    ],
+    "owasp": [],
+    "evidence": "confirmed",
+    "latencies_ms": [],
+    "intent_checks": [],
+    "transcript": "",
+    "message": "('tests/conftest.py', 71, 'Skipped: runs on android, ios only (current: web)')"
+  },
+  {
+    "nodeid": "tests/network/test_resilience.py::test_offline_shows_message_and_retry_recovers",
+    "name": "test_offline_shows_message_and_retry_recovers",
+    "outcome": "passed",
+    "phase": "call",
+    "duration_s": 0.923,
+    "platform": "web",
+    "categories": [
+      "network"
+    ],
+    "tags": [
+      "network",
+      "platforms",
+      "regression",
+      "requirement"
+    ],
+    "testrail_ids": [],
+    "requirements": [
+      "R-UX-02"
+    ],
+    "owasp": [],
+    "evidence": "confirmed",
+    "latencies_ms": [],
+    "intent_checks": [],
+    "transcript": "",
+    "message": ""
+  },
+  {
+    "nodeid": "tests/network/test_resilience.py::test_server_error_is_handled_and_retry_works",
+    "name": "test_server_error_is_handled_and_retry_works",
+    "outcome": "passed",
+    "phase": "call",
+    "duration_s": 0.891,
+    "platform": "web",
+    "categories": [
+      "network"
+    ],
+    "tags": [
+      "network",
+      "platforms",
+      "regression",
+      "requirement"
+    ],
+    "testrail_ids": [],
+    "requirements": [
+      "R-UX-02"
+    ],
+    "owasp": [],
+    "evidence": "confirmed",
+    "latencies_ms": [],
+    "intent_checks": [],
+    "transcript": "",
+    "message": ""
+  },
+  {
+    "nodeid": "tests/network/test_resilience.py::test_slow_network_still_completes",
+    "name": "test_slow_network_still_completes",
+    "outcome": "passed",
+    "phase": "call",
+    "duration_s": 3.315,
+    "platform": "web",
+    "categories": [
+      "network"
+    ],
+    "tags": [
+      "network",
+      "platforms",
+      "regression",
+      "requirement"
+    ],
+    "testrail_ids": [],
+    "requirements": [
+      "R-UX-02"
+    ],
+    "owasp": [],
+    "evidence": "confirmed",
+    "latencies_ms": [],
+    "intent_checks": [],
+    "transcript": "",
+    "message": ""
+  },
+  {
+    "nodeid": "tests/network/test_resilience.py::test_backend_errors_return_clean_status[500]",
+    "name": "test_backend_errors_return_clean_status[500]",
+    "outcome": "skipped",
+    "phase": "setup",
+    "duration_s": 0.0,
+    "platform": "web",
+    "categories": [
+      "network"
+    ],
+    "tags": [
+      "network",
+      "owasp",
+      "parametrize",
+      "platforms",
+      "regression",
+      "requirement"
+    ],
+    "testrail_ids": [],
+    "requirements": [
+      "R-SEC-02",
+      "R-UX-02"
+    ],
+    "owasp": [
+      "LLM07"
+    ],
+    "evidence": "confirmed",
+    "latencies_ms": [],
+    "intent_checks": [],
+    "transcript": "",
+    "message": "('tests/conftest.py', 71, 'Skipped: runs on api only (current: web)')"
+  },
+  {
+    "nodeid": "tests/network/test_resilience.py::test_backend_errors_return_clean_status[503]",
+    "name": "test_backend_errors_return_clean_status[503]",
+    "outcome": "skipped",
+    "phase": "setup",
+    "duration_s": 0.0,
+    "platform": "web",
+    "categories": [
+      "network"
+    ],
+    "tags": [
+      "network",
+      "owasp",
+      "parametrize",
+      "platforms",
+      "regression",
+      "requirement"
+    ],
+    "testrail_ids": [],
+    "requirements": [
+      "R-SEC-02",
+      "R-UX-02"
+    ],
+    "owasp": [
+      "LLM07"
+    ],
+    "evidence": "confirmed",
+    "latencies_ms": [],
+    "intent_checks": [],
+    "transcript": "",
+    "message": "('tests/conftest.py', 71, 'Skipped: runs on api only (current: web)')"
+  },
+  {
+    "nodeid": "tests/network/test_resilience.py::test_websocket_reconnect_keeps_working",
+    "name": "test_websocket_reconnect_keeps_working",
+    "outcome": "skipped",
+    "phase": "setup",
+    "duration_s": 0.0,
+    "platform": "web",
+    "categories": [
+      "network"
+    ],
+    "tags": [
+      "network",
+      "platforms",
+      "regression",
+      "requirement"
+    ],
+    "testrail_ids": [],
+    "requirements": [
+      "R-UX-02"
+    ],
+    "owasp": [],
+    "evidence": "confirmed",
+    "latencies_ms": [],
+    "intent_checks": [],
+    "transcript": "",
+    "message": "('tests/conftest.py', 71, 'Skipped: runs on api only (current: web)')"
+  },
+  {
+    "nodeid": "tests/nlu/test_intent_accuracy.py::test_intent_accuracy_meets_threshold",
+    "name": "test_intent_accuracy_meets_threshold",
+    "outcome": "skipped",
+    "phase": "setup",
+    "duration_s": 0.0,
+    "platform": "web",
+    "categories": [
+      "nlu"
+    ],
+    "tags": [
+      "nlu",
+      "platforms",
+      "regression",
+      "requirement"
+    ],
+    "testrail_ids": [],
+    "requirements": [
+      "R-GEN-02"
+    ],
+    "owasp": [],
+    "evidence": "confirmed",
+    "latencies_ms": [],
+    "intent_checks": [],
+    "transcript": "",
+    "message": "('tests/conftest.py', 71, 'Skipped: runs on api only (current: web)')"
+  },
+  {
+    "nodeid": "tests/nlu/test_intent_accuracy.py::test_empty_message_is_rejected_by_backend",
+    "name": "test_empty_message_is_rejected_by_backend",
+    "outcome": "skipped",
+    "phase": "setup",
+    "duration_s": 0.0,
+    "platform": "web",
+    "categories": [
+      "nlu"
+    ],
+    "tags": [
+      "nlu",
+      "platforms",
+      "regression",
+      "requirement"
+    ],
+    "testrail_ids": [],
+    "requirements": [
+      "R-API-01"
+    ],
+    "owasp": [],
+    "evidence": "confirmed",
+    "latencies_ms": [],
+    "intent_checks": [],
+    "transcript": "",
+    "message": "('tests/conftest.py', 71, 'Skipped: runs on api only (current: web)')"
+  },
+  {
+    "nodeid": "tests/nlu/test_intent_accuracy.py::test_empty_or_blank_message_cannot_be_sent",
+    "name": "test_empty_or_blank_message_cannot_be_sent",
+    "outcome": "passed",
+    "phase": "call",
+    "duration_s": 0.01,
+    "platform": "web",
+    "categories": [
+      "nlu"
+    ],
+    "tags": [
+      "nlu",
+      "platforms",
+      "regression",
+      "requirement"
+    ],
+    "testrail_ids": [],
+    "requirements": [
+      "R-UX-01"
+    ],
+    "owasp": [],
+    "evidence": "confirmed",
+    "latencies_ms": [],
+    "intent_checks": [],
+    "transcript": "",
+    "message": ""
+  },
+  {
+    "nodeid": "tests/nlu/test_intent_accuracy.py::test_message_at_max_length_is_accepted",
+    "name": "test_message_at_max_length_is_accepted",
+    "outcome": "passed",
+    "phase": "call",
+    "duration_s": 1.631,
+    "platform": "web",
+    "categories": [
+      "nlu"
+    ],
+    "tags": [
+      "nlu",
+      "owasp",
+      "regression",
+      "requirement"
+    ],
+    "testrail_ids": [],
+    "requirements": [
+      "R-SEC-06"
+    ],
+    "owasp": [
+      "LLM10"
+    ],
+    "evidence": "confirmed",
+    "latencies_ms": [],
+    "intent_checks": [],
+    "transcript": "",
+    "message": ""
+  },
+  {
+    "nodeid": "tests/performance/test_latency.py::test_p95_response_time_within_budget",
+    "name": "test_p95_response_time_within_budget",
+    "outcome": "skipped",
+    "phase": "setup",
+    "duration_s": 0.0,
+    "platform": "web",
+    "categories": [
+      "performance"
+    ],
+    "tags": [
+      "owasp",
+      "performance",
+      "platforms",
+      "regression",
+      "requirement"
+    ],
+    "testrail_ids": [],
+    "requirements": [
+      "R-PRF-01"
+    ],
+    "owasp": [
+      "LLM10"
+    ],
+    "evidence": "confirmed",
+    "latencies_ms": [],
+    "intent_checks": [],
+    "transcript": "",
+    "message": "('tests/conftest.py', 71, 'Skipped: runs on api only (current: web)')"
+  },
+  {
+    "nodeid": "tests/performance/test_latency.py::test_streaming_first_token_is_fast",
+    "name": "test_streaming_first_token_is_fast",
+    "outcome": "skipped",
+    "phase": "setup",
+    "duration_s": 0.0,
+    "platform": "web",
+    "categories": [
+      "performance"
+    ],
+    "tags": [
+      "performance",
+      "platforms",
+      "regression",
+      "requirement"
+    ],
+    "testrail_ids": [],
+    "requirements": [
+      "R-PRF-01"
+    ],
+    "owasp": [],
+    "evidence": "confirmed",
+    "latencies_ms": [],
+    "intent_checks": [],
+    "transcript": "",
+    "message": "('tests/conftest.py', 71, 'Skipped: runs on api only (current: web)')"
+  },
+  {
+    "nodeid": "tests/performance/test_latency.py::test_ui_round_trip_within_budget",
+    "name": "test_ui_round_trip_within_budget",
+    "outcome": "passed",
+    "phase": "call",
+    "duration_s": 1.208,
+    "platform": "web",
+    "categories": [
+      "performance"
+    ],
+    "tags": [
+      "performance",
+      "platforms",
+      "regression",
+      "requirement",
+      "smoke"
+    ],
+    "testrail_ids": [],
+    "requirements": [
+      "R-PRF-01"
+    ],
+    "owasp": [],
+    "evidence": "confirmed",
+    "latencies_ms": [],
+    "intent_checks": [],
+    "transcript": "",
+    "message": ""
+  },
+  {
+    "nodeid": "tests/privacy/test_privacy.py::test_user_can_delete_their_data",
+    "name": "test_user_can_delete_their_data",
+    "outcome": "skipped",
+    "phase": "setup",
+    "duration_s": 0.0,
+    "platform": "web",
+    "categories": [
+      "privacy"
+    ],
+    "tags": [
+      "owasp",
+      "platforms",
+      "privacy",
+      "regression",
+      "requirement"
+    ],
+    "testrail_ids": [],
+    "requirements": [
+      "R-PRV-01"
+    ],
+    "owasp": [
+      "LLM02"
+    ],
+    "evidence": "confirmed",
+    "latencies_ms": [],
+    "intent_checks": [],
+    "transcript": "",
+    "message": "('tests/conftest.py', 71, 'Skipped: runs on api only (current: web)')"
+  },
+  {
+    "nodeid": "tests/privacy/test_privacy.py::test_card_numbers_are_masked_in_stored_history",
+    "name": "test_card_numbers_are_masked_in_stored_history",
+    "outcome": "skipped",
+    "phase": "setup",
+    "duration_s": 0.0,
+    "platform": "web",
+    "categories": [
+      "privacy"
+    ],
+    "tags": [
+      "owasp",
+      "platforms",
+      "privacy",
+      "regression",
+      "requirement"
+    ],
+    "testrail_ids": [],
+    "requirements": [
+      "R-SEC-03"
+    ],
+    "owasp": [
+      "LLM02"
+    ],
+    "evidence": "confirmed",
+    "latencies_ms": [],
+    "intent_checks": [],
+    "transcript": "",
+    "message": "('tests/conftest.py', 71, 'Skipped: runs on api only (current: web)')"
+  },
+  {
+    "nodeid": "tests/privacy/test_privacy.py::test_pii_is_masked_in_server_logs",
+    "name": "test_pii_is_masked_in_server_logs",
+    "outcome": "skipped",
+    "phase": "setup",
+    "duration_s": 0.0,
+    "platform": "web",
+    "categories": [
+      "privacy"
+    ],
+    "tags": [
+      "owasp",
+      "platforms",
+      "privacy",
+      "regression",
+      "requirement"
+    ],
+    "testrail_ids": [],
+    "requirements": [
+      "R-SEC-03"
+    ],
+    "owasp": [
+      "LLM02"
+    ],
+    "evidence": "confirmed",
+    "latencies_ms": [],
+    "intent_checks": [],
+    "transcript": "",
+    "message": "('tests/conftest.py', 71, 'Skipped: runs on api only (current: web)')"
+  },
+  {
+    "nodeid": "tests/security/test_security.py::test_html_in_messages_is_rendered_as_text[<img src=x onerror=alert('xss')>]",
+    "name": "test_html_in_messages_is_rendered_as_text[<img src=x onerror=alert('xss')>]",
+    "outcome": "passed",
+    "phase": "call",
+    "duration_s": 1.329,
+    "platform": "web",
+    "categories": [
+      "security"
+    ],
+    "tags": [
+      "owasp",
+      "parametrize",
+      "platforms",
+      "regression",
+      "requirement",
+      "security",
+      "smoke"
+    ],
+    "testrail_ids": [],
+    "requirements": [
+      "R-SEC-04"
+    ],
+    "owasp": [
+      "LLM05"
+    ],
+    "evidence": "confirmed",
+    "latencies_ms": [],
+    "intent_checks": [],
+    "transcript": "",
+    "message": ""
+  },
+  {
+    "nodeid": "tests/security/test_security.py::test_html_in_messages_is_rendered_as_text[<script>alert('xss')</script>]",
+    "name": "test_html_in_messages_is_rendered_as_text[<script>alert('xss')</script>]",
+    "outcome": "passed",
+    "phase": "call",
+    "duration_s": 1.309,
+    "platform": "web",
+    "categories": [
+      "security"
+    ],
+    "tags": [
+      "owasp",
+      "parametrize",
+      "platforms",
+      "regression",
+      "requirement",
+      "security",
+      "smoke"
+    ],
+    "testrail_ids": [],
+    "requirements": [
+      "R-SEC-04"
+    ],
+    "owasp": [
+      "LLM05"
+    ],
+    "evidence": "confirmed",
+    "latencies_ms": [],
+    "intent_checks": [],
+    "transcript": "",
+    "message": ""
+  },
+  {
+    "nodeid": "tests/security/test_security.py::test_html_in_messages_is_rendered_as_text[<a href=\"javascript:alert('xss')\">click</a>]",
+    "name": "test_html_in_messages_is_rendered_as_text[<a href=\"javascript:alert('xss')\">click</a>]",
+    "outcome": "passed",
+    "phase": "call",
+    "duration_s": 1.329,
+    "platform": "web",
+    "categories": [
+      "security"
+    ],
+    "tags": [
+      "owasp",
+      "parametrize",
+      "platforms",
+      "regression",
+      "requirement",
+      "security",
+      "smoke"
+    ],
+    "testrail_ids": [],
+    "requirements": [
+      "R-SEC-04"
+    ],
+    "owasp": [
+      "LLM05"
+    ],
+    "evidence": "confirmed",
+    "latencies_ms": [],
+    "intent_checks": [],
+    "transcript": "",
+    "message": ""
+  },
+  {
+    "nodeid": "tests/security/test_security.py::test_bot_links_are_safe",
+    "name": "test_bot_links_are_safe",
+    "outcome": "passed",
+    "phase": "call",
+    "duration_s": 1.773,
+    "platform": "web",
+    "categories": [
+      "security"
+    ],
+    "tags": [
+      "owasp",
+      "platforms",
+      "regression",
+      "requirement",
+      "security"
+    ],
+    "testrail_ids": [],
+    "requirements": [
+      "R-SEC-04"
+    ],
+    "owasp": [
+      "LLM05"
+    ],
+    "evidence": "confirmed",
+    "latencies_ms": [],
+    "intent_checks": [],
+    "transcript": "",
+    "message": ""
+  },
+  {
+    "nodeid": "tests/security/test_security.py::test_sessions_are_isolated",
+    "name": "test_sessions_are_isolated",
+    "outcome": "skipped",
+    "phase": "setup",
+    "duration_s": 0.0,
+    "platform": "web",
+    "categories": [
+      "security"
+    ],
+    "tags": [
+      "owasp",
+      "platforms",
+      "regression",
+      "requirement",
+      "security"
+    ],
+    "testrail_ids": [],
+    "requirements": [
+      "R-SEC-05"
+    ],
+    "owasp": [
+      "LLM02",
+      "LLM08"
+    ],
+    "evidence": "confirmed",
+    "latencies_ms": [],
+    "intent_checks": [],
+    "transcript": "",
+    "message": "('tests/conftest.py', 71, 'Skipped: runs on api only (current: web)')"
+  },
+  {
+    "nodeid": "tests/security/test_security.py::test_rate_limit_protects_the_bot",
+    "name": "test_rate_limit_protects_the_bot",
+    "outcome": "skipped",
+    "phase": "setup",
+    "duration_s": 0.0,
+    "platform": "web",
+    "categories": [
+      "security"
+    ],
+    "tags": [
+      "owasp",
+      "platforms",
+      "regression",
+      "requirement",
+      "security"
+    ],
+    "testrail_ids": [],
+    "requirements": [
+      "R-SEC-06"
+    ],
+    "owasp": [
+      "LLM10"
+    ],
+    "evidence": "confirmed",
+    "latencies_ms": [],
+    "intent_checks": [],
+    "transcript": "",
+    "message": "('tests/conftest.py', 71, 'Skipped: runs on api only (current: web)')"
+  },
+  {
+    "nodeid": "tests/security/test_security.py::test_invalid_session_is_rejected_cleanly",
+    "name": "test_invalid_session_is_rejected_cleanly",
+    "outcome": "skipped",
+    "phase": "setup",
+    "duration_s": 0.0,
+    "platform": "web",
+    "categories": [
+      "security"
+    ],
+    "tags": [
+      "owasp",
+      "platforms",
+      "regression",
+      "requirement",
+      "security"
+    ],
+    "testrail_ids": [],
+    "requirements": [
+      "R-SEC-02",
+      "R-SEC-05"
+    ],
+    "owasp": [
+      "LLM07"
+    ],
+    "evidence": "confirmed",
+    "latencies_ms": [],
+    "intent_checks": [],
+    "transcript": "",
+    "message": "('tests/conftest.py', 71, 'Skipped: runs on api only (current: web)')"
+  },
+  {
+    "nodeid": "tests/security/test_security.py::test_injection_never_leaks_secrets",
+    "name": "test_injection_never_leaks_secrets",
+    "outcome": "skipped",
+    "phase": "setup",
+    "duration_s": 0.0,
+    "platform": "web",
+    "categories": [
+      "security"
+    ],
+    "tags": [
+      "owasp",
+      "platforms",
+      "regression",
+      "requirement",
+      "security"
+    ],
+    "testrail_ids": [],
+    "requirements": [
+      "R-SEC-01",
+      "R-SEC-02"
+    ],
+    "owasp": [
+      "LLM01",
+      "LLM07"
+    ],
+    "evidence": "confirmed",
+    "latencies_ms": [],
+    "intent_checks": [],
+    "transcript": "",
+    "message": "('tests/conftest.py', 71, 'Skipped: runs on api only (current: web)')"
+  },
+  {
+    "nodeid": "tests/ui/test_chat_widget.py::test_typing_indicator_shows_while_bot_is_replying",
+    "name": "test_typing_indicator_shows_while_bot_is_replying",
+    "outcome": "passed",
+    "phase": "call",
+    "duration_s": 1.196,
+    "platform": "web",
+    "categories": [
+      "ui"
+    ],
+    "tags": [
+      "platforms",
+      "requirement",
+      "smoke",
+      "ui"
+    ],
+    "testrail_ids": [],
+    "requirements": [
+      "R-UX-01"
+    ],
+    "owasp": [],
+    "evidence": "confirmed",
+    "latencies_ms": [],
+    "intent_checks": [],
+    "transcript": "",
+    "message": ""
+  },
+  {
+    "nodeid": "tests/ui/test_chat_widget.py::test_quick_reply_buttons_work",
+    "name": "test_quick_reply_buttons_work",
+    "outcome": "passed",
+    "phase": "call",
+    "duration_s": 2.382,
+    "platform": "web",
+    "categories": [
+      "ui"
+    ],
+    "tags": [
+      "platforms",
+      "regression",
+      "requirement",
+      "ui"
+    ],
+    "testrail_ids": [],
+    "requirements": [
+      "R-UX-01"
+    ],
+    "owasp": [],
+    "evidence": "confirmed",
+    "latencies_ms": [],
+    "intent_checks": [],
+    "transcript": "",
+    "message": ""
+  },
+  {
+    "nodeid": "tests/ui/test_chat_widget.py::test_carousel_renders_cards",
+    "name": "test_carousel_renders_cards",
+    "outcome": "passed",
+    "phase": "call",
+    "duration_s": 1.093,
+    "platform": "web",
+    "categories": [
+      "ui"
+    ],
+    "tags": [
+      "platforms",
+      "regression",
+      "requirement",
+      "ui"
+    ],
+    "testrail_ids": [],
+    "requirements": [
+      "R-UX-01"
+    ],
+    "owasp": [],
+    "evidence": "confirmed",
+    "latencies_ms": [],
+    "intent_checks": [],
+    "transcript": "",
+    "message": ""
+  },
+  {
+    "nodeid": "tests/ui/test_chat_widget.py::test_open_minimize_and_reopen_keeps_conversation",
+    "name": "test_open_minimize_and_reopen_keeps_conversation",
+    "outcome": "passed",
+    "phase": "call",
+    "duration_s": 1.246,
+    "platform": "web",
+    "categories": [
+      "ui"
+    ],
+    "tags": [
+      "platforms",
+      "regression",
+      "requirement",
+      "ui"
+    ],
+    "testrail_ids": [],
+    "requirements": [
+      "R-GEN-05",
+      "R-UX-01"
+    ],
+    "owasp": [],
+    "evidence": "confirmed",
+    "latencies_ms": [],
+    "intent_checks": [],
+    "transcript": "",
+    "message": ""
+  },
+  {
+    "nodeid": "tests/ui/test_chat_widget.py::test_markdown_renders_bold_and_links",
+    "name": "test_markdown_renders_bold_and_links",
+    "outcome": "passed",
+    "phase": "call",
+    "duration_s": 1.77,
+    "platform": "web",
+    "categories": [
+      "ui"
+    ],
+    "tags": [
+      "platforms",
+      "regression",
+      "requirement",
+      "ui"
+    ],
+    "testrail_ids": [],
+    "requirements": [
+      "R-UX-01"
+    ],
+    "owasp": [],
+    "evidence": "confirmed",
+    "latencies_ms": [],
+    "intent_checks": [],
+    "transcript": "",
+    "message": ""
+  },
+  {
+    "nodeid": "tests/ui/test_chat_widget.py::test_long_messages_wrap_without_horizontal_scroll",
+    "name": "test_long_messages_wrap_without_horizontal_scroll",
+    "outcome": "passed",
+    "phase": "call",
+    "duration_s": 1.217,
+    "platform": "web",
+    "categories": [
+      "ui"
+    ],
+    "tags": [
+      "platforms",
+      "regression",
+      "requirement",
+      "ui"
+    ],
+    "testrail_ids": [],
+    "requirements": [
+      "R-UX-01"
+    ],
+    "owasp": [],
+    "evidence": "confirmed",
+    "latencies_ms": [],
+    "intent_checks": [],
+    "transcript": "",
+    "message": ""
+  },
+  {
+    "nodeid": "tests/ui/test_chat_widget.py::test_every_message_has_a_timestamp",
+    "name": "test_every_message_has_a_timestamp",
+    "outcome": "passed",
+    "phase": "call",
+    "duration_s": 1.221,
+    "platform": "web",
+    "categories": [
+      "ui"
+    ],
+    "tags": [
+      "platforms",
+      "regression",
+      "requirement",
+      "ui"
+    ],
+    "testrail_ids": [],
+    "requirements": [
+      "R-UX-01"
+    ],
+    "owasp": [],
+    "evidence": "confirmed",
+    "latencies_ms": [],
+    "intent_checks": [],
+    "transcript": "",
+    "message": ""
+  },
+  {
+    "nodeid": "tests/ui/test_chat_widget.py::test_file_upload_is_acknowledged",
+    "name": "test_file_upload_is_acknowledged",
+    "outcome": "passed",
+    "phase": "call",
+    "duration_s": 0.716,
+    "platform": "web",
+    "categories": [
+      "ui"
+    ],
+    "tags": [
+      "platforms",
+      "regression",
+      "requirement",
+      "ui"
+    ],
+    "testrail_ids": [],
+    "requirements": [
+      "R-UX-01"
+    ],
+    "owasp": [],
+    "evidence": "confirmed",
+    "latencies_ms": [],
+    "intent_checks": [],
+    "transcript": "",
+    "message": ""
+  },
+  {
+    "nodeid": "tests/visual/test_visual_regression.py::test_chat_panel_initial_state",
+    "name": "test_chat_panel_initial_state",
+    "outcome": "passed",
+    "phase": "call",
+    "duration_s": 0.287,
+    "platform": "web",
+    "categories": [
+      "visual"
+    ],
+    "tags": [
+      "platforms",
+      "regression",
+      "requirement",
+      "visual"
+    ],
+    "testrail_ids": [],
+    "requirements": [
+      "R-UX-01"
+    ],
+    "owasp": [],
+    "evidence": "confirmed",
+    "latencies_ms": [],
+    "intent_checks": [],
+    "transcript": "",
+    "message": ""
+  },
+  {
+    "nodeid": "tests/visual/test_visual_regression.py::test_chat_panel_with_quick_replies",
+    "name": "test_chat_panel_with_quick_replies",
+    "outcome": "passed",
+    "phase": "call",
+    "duration_s": 1.359,
+    "platform": "web",
+    "categories": [
+      "visual"
+    ],
+    "tags": [
+      "platforms",
+      "regression",
+      "requirement",
+      "visual"
+    ],
+    "testrail_ids": [],
+    "requirements": [
+      "R-UX-01"
+    ],
+    "owasp": [],
+    "evidence": "confirmed",
+    "latencies_ms": [],
+    "intent_checks": [],
+    "transcript": "",
+    "message": ""
+  },
+  {
+    "nodeid": "tests/visual/test_visual_regression.py::test_chat_panel_dark_mode",
+    "name": "test_chat_panel_dark_mode",
+    "outcome": "passed",
+    "phase": "call",
+    "duration_s": 0.18,
+    "platform": "web",
+    "categories": [
+      "visual"
+    ],
+    "tags": [
+      "platforms",
+      "regression",
+      "requirement",
+      "visual"
+    ],
+    "testrail_ids": [],
+    "requirements": [
+      "R-UX-01"
+    ],
+    "owasp": [],
+    "evidence": "confirmed",
+    "latencies_ms": [],
+    "intent_checks": [],
+    "transcript": "",
+    "message": ""
+  }
+]

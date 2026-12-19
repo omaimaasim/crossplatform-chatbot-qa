@@ -71,6 +71,28 @@ def test_history_finds_flaky_tests(tmp_path: Path) -> None:
     assert [t["pass_rate"] for t in history.trend(runs)] == [1.0, 0.5, 1.0]
 
 
+def test_report_has_verdict_gate_and_every_test(tmp_path: Path) -> None:
+    src = tmp_path / "src"
+    src.mkdir()
+    (src / "results-web.json").write_text(json.dumps([
+        {"nodeid": "tests/x.py::test_ok", "outcome": "passed", "categories": ["security"], "duration_s": 1},
+        {"nodeid": "tests/x.py::test_conversation[SEC_004[p3]]", "outcome": "failed", "categories": ["security"],
+         "message": "boom"},
+        {"nodeid": "tests/x.py::test_api", "outcome": "skipped",
+         "message": "('c.py', 71, 'Skipped: runs on api only')"},
+    ]))
+    (src / "web-summary.json").write_text(json.dumps({"totals": {}, "latency_ms": {"p95": 100, "count": 1}}))
+    (src / "coverage.json").write_text(json.dumps({"totals": {"requirement_coverage": 1, "owasp_covered": 8},
+                                                   "requirements": [], "owasp": []}))
+    data = site.collect(src)
+    assert data["gate"]["verdict"] == "NO-GO"  # a security failure blocks the release
+    ids = {(t["id"], t["variant"]) for t in data["tests"]}
+    assert ("SEC_004", "p3") in ids
+    assert data["tests"][2]["message"] == "Not applicable here: api test"
+    page = site.build(src, tmp_path / "out").read_text()
+    assert "Release gate" in page and "NO-GO" in page
+
+
 def test_site_links_dashboards_and_reports(tmp_path: Path) -> None:
     src = tmp_path / "src"
     src.mkdir()
@@ -79,4 +101,4 @@ def test_site_links_dashboards_and_reports(tmp_path: Path) -> None:
     (src / "web-dashboard.html").write_text("<html></html>")
     (src / "coverage.md").write_text("# x\n\n- **40 / 40 requirements covered (100%)**\n")
     page = site.build(src, tmp_path / "out").read_text()
-    assert "web-dashboard.html" in page and "90%" in page and "40 / 40 requirements" in page
+    assert "web-dashboard.html" in page and "Web run dashboard" in page

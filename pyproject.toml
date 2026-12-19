@@ -50,6 +50,9 @@ chatqa = "chatqa.cli:app"
 where = ["src", "."]
 include = ["chatqa*", "mockbot*"]
 
+[tool.setuptools.package-data]
+chatqa = ["reporting/*.html"]
+
 [tool.pytest.ini_options]
 testpaths = ["tests", "framework_tests"]
 pythonpath = ["src", "."]

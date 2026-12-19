@@ -17,7 +17,7 @@ from chatqa.discover import clean_reply
 from chatqa.drivers.base import ChatbotDriver
 from chatqa.evaluators.semantic import get_backend
 
-pytestmark = [pytest.mark.best_practice, pytest.mark.evidence("observed")]
+pytestmark = [pytest.mark.best_practice, pytest.mark.regression, pytest.mark.evidence("observed")]
 MIN_SIMILARITY = 0.6
 
 

@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>__TITLE__</title>
+<style>
+:root {
+  color-scheme: light;
+  --bg: #f6f7f9; --surface: #ffffff; --surface-2: #f2f4f7; --border: #e4e7ec; --grid: #e7e7e7;
+  --text: #191919; --text-2: #5c5c5c; --text-3: #8a8a8a;
+  --good: #0aac23; --good-text: #006c10; --bad: #dc3c3d; --bad-text: #b42318; --warn: #fbb315; --warn-text: #8a5a00;
+  --skip: #c4c4c4; --skip-text: #5c5c5c;
+  --s1: #257de0; --s2: #f47230; --s3: #00b894;
+  --hero-from: #0e3d7e; --hero-to: #257de0;
+}
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #111111; --surface: #191919; --surface-2: #222222; --border: #303030; --grid: #303030;
+  --text: #efefef; --text-2: #b0b0b0; --text-3: #8a8a8a;
+  --good-text: #3ed257; --bad: #dc3c3d; --bad-text: #f07070; --warn-text: #fbb315;
+  --skip: #5a5a5a; --skip-text: #b0b0b0;
+  --s1: #338ced; --s2: #e76624; --s3: #00a888;
+  --hero-from: #0b2a55; --hero-to: #1b64be;
+}
+* { box-sizing: border-box; }
+body { margin: 0; font: 15px/1.5 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; background: var(--bg); color: var(--text); }
+a { color: var(--s1); }
+.wrap { max-width: 1180px; margin: 0 auto; padding: 0 20px 60px; }
+header.hero { background: linear-gradient(120deg, var(--hero-from), var(--hero-to)); color: #fff; padding: 28px 0 70px; }
+.hero .top { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; }
+.hero .eyebrow { text-transform: uppercase; letter-spacing: .12em; font-size: 12px; opacity: .85; }
+.hero h1 { margin: 4px 0 6px; font-size: 30px; line-height: 1.2; }
+.hero .meta { display: flex; gap: 18px; flex-wrap: wrap; font-size: 14px; opacity: .92; }
+.hero .meta b { font-weight: 600; }
+.theme { background: rgba(255,255,255,.15); color: #fff; border: 1px solid rgba(255,255,255,.35); border-radius: 8px; padding: 6px 12px; cursor: pointer; font: inherit; font-size: 13px; }
+nav.toc { position: sticky; top: 0; z-index: 5; background: var(--surface); border-bottom: 1px solid var(--border); }
+nav.toc .wrap { display: flex; gap: 4px; overflow-x: auto; padding-bottom: 0; }
+nav.toc a { color: var(--text-2); text-decoration: none; padding: 12px 10px; font-size: 14px; white-space: nowrap; border-bottom: 2px solid transparent; }
+nav.toc a:hover { color: var(--text); border-bottom-color: var(--s1); }
+.verdict { margin-top: -48px; background: var(--surface); border: 1px solid var(--border); border-radius: 16px; padding: 22px 24px; display: grid; grid-template-columns: auto 1fr; gap: 22px; align-items: center; box-shadow: 0 8px 24px rgba(16,24,40,.08); }
+.badge-big { border-radius: 14px; padding: 16px 22px; text-align: center; min-width: 210px; }
+.badge-big .label { font-size: 12px; letter-spacing: .1em; text-transform: uppercase; font-weight: 600; }
+.badge-big .value { font-size: 28px; font-weight: 800; line-height: 1.1; margin-top: 2px; }
+.v-go { background: rgba(10,172,35,.12); color: var(--good-text); border: 2px solid var(--good); }
+.v-risk { background: rgba(251,179,21,.14); color: var(--warn-text); border: 2px solid var(--warn); }
+.v-nogo { background: rgba(220,60,61,.12); color: var(--bad-text); border: 2px solid var(--bad); }
+.verdict p { margin: 0 0 8px; }
+.verdict ul { margin: 6px 0 0; padding-left: 20px; color: var(--text-2); }
+section { margin-top: 34px; }
+section > h2 { font-size: 21px; margin: 0 0 4px; }
+section > .sub { color: var(--text-2); margin: 0 0 14px; font-size: 14px; }
+.kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 12px; margin-top: 22px; }
+.kpi { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 14px 16px; }
+.kpi .k { color: var(--text-2); font-size: 13px; }
+.kpi .v { font-size: 28px; font-weight: 700; line-height: 1.2; margin-top: 2px; }
+.kpi .d { color: var(--text-3); font-size: 12.5px; }
+.card { background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 18px 20px; }
+.grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.card h3 { margin: 0 0 2px; font-size: 16px; }
+.card .sub { color: var(--text-2); font-size: 13px; margin: 0 0 12px; }
+table { width: 100%; border-collapse: collapse; font-size: 14px; }
+th, td { text-align: left; padding: 9px 10px; border-bottom: 1px solid var(--border); vertical-align: top; }
+th { color: var(--text-2); font-weight: 600; font-size: 12.5px; text-transform: uppercase; letter-spacing: .04em; background: var(--surface-2); position: sticky; top: 45px; }
+td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; }
+.pill { display: inline-flex; align-items: center; gap: 5px; border-radius: 999px; padding: 2px 10px; font-size: 12.5px; font-weight: 600; white-space: nowrap; }
+.p-pass { background: rgba(10,172,35,.12); color: var(--good-text); }
+.p-fail { background: rgba(220,60,61,.12); color: var(--bad-text); }
+.p-skip { background: var(--surface-2); color: var(--skip-text); }
+.p-warn { background: rgba(251,179,21,.16); color: var(--warn-text); }
+.p-info { background: rgba(37,125,224,.12); color: var(--s1); }
+.tag { display: inline-block; border: 1px solid var(--border); border-radius: 6px; padding: 0 6px; margin: 1px 3px 1px 0; font-size: 12px; color: var(--text-2); font-family: ui-monospace, Menlo, monospace; }
+/* stacked bars */
+.bars { display: flex; flex-direction: column; gap: 10px; }
+.bar-row { display: grid; grid-template-columns: 210px 1fr 64px; gap: 12px; align-items: center; font-size: 14px; }
+.bar-row .name { color: var(--text); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.bar-row .val { text-align: right; color: var(--text-2); font-variant-numeric: tabular-nums; }
+.track { display: flex; gap: 2px; height: 18px; }
+.seg { height: 100%; min-width: 3px; cursor: default; }
+.seg:first-child { border-radius: 4px 0 0 4px; }
+.seg:last-child { border-radius: 0 4px 4px 0; }
+.seg:only-child { border-radius: 4px; }
+.seg.passed { background: var(--good); } .seg.failed { background: var(--bad); } .seg.skipped { background: var(--skip); }
+.seg.e-confirmed { background: var(--s1); } .seg.e-best_practice { background: var(--s2); } .seg.e-observed { background: var(--s3); }
+.legend { display: flex; gap: 16px; flex-wrap: wrap; font-size: 13px; color: var(--text-2); margin-bottom: 12px; }
+.legend i { display: inline-block; width: 10px; height: 10px; border-radius: 3px; margin-right: 6px; vertical-align: -1px; }
+#tip { position: fixed; pointer-events: none; background: #191919; color: #fff; font-size: 13px; padding: 7px 10px; border-radius: 8px; box-shadow: 0 4px 14px rgba(0,0,0,.25); opacity: 0; transition: opacity .08s; z-index: 50; max-width: 320px; }
+/* latency chart */
+.lat { display: grid; grid-template-columns: 60px 1fr; gap: 6px 10px; align-items: center; font-size: 13px; }
+.lat .lb { color: var(--text-2); }
+.lat .lt { position: relative; height: 16px; }
+.lat .lf { height: 100%; background: var(--s1); border-radius: 0 4px 4px 0; }
+.lat .lv { position: absolute; top: -1px; font-size: 12.5px; color: var(--text); padding-left: 6px; white-space: nowrap; }
+.budget { position: absolute; top: -6px; bottom: -6px; width: 0; border-left: 2px dashed var(--bad); }
+/* gate */
+.gate td:first-child { font-weight: 500; }
+.ok { color: var(--good-text); font-weight: 700; } .no { color: var(--bad-text); font-weight: 700; }
+/* owasp tiles */
+.tiles { display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap: 10px; }
+.tile { border: 1px solid var(--border); border-radius: 12px; padding: 12px 14px; background: var(--surface); }
+.tile .id { font-family: ui-monospace, Menlo, monospace; font-size: 12px; color: var(--text-3); }
+.tile .nm { font-weight: 600; margin: 2px 0 6px; }
+.tile .how { color: var(--text-2); font-size: 12.5px; margin-top: 6px; }
+.tile.na { background: var(--surface-2); }
+/* filters */
+.filters { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 12px; align-items: center; }
+.filters input[type=search], .filters select { font: inherit; font-size: 14px; padding: 7px 10px; border: 1px solid var(--border); border-radius: 8px; background: var(--surface); color: var(--text); }
+.filters input[type=search] { min-width: 260px; flex: 1; }
+.chip { font: inherit; font-size: 13px; border: 1px solid var(--border); background: var(--surface); color: var(--text-2); border-radius: 999px; padding: 5px 12px; cursor: pointer; }
+.chip[aria-pressed=true] { background: var(--text); color: var(--surface); border-color: var(--text); }
+.count { color: var(--text-2); font-size: 13px; margin-left: auto; }
+tr.row { cursor: pointer; } tr.row:hover td { background: var(--surface-2); }
+tr.detail td { background: var(--surface-2); font-size: 13px; }
+tr.detail pre { white-space: pre-wrap; margin: 4px 0; font: 12.5px/1.45 ui-monospace, Menlo, monospace; }
+.scroll { max-height: 640px; overflow: auto; border: 1px solid var(--border); border-radius: 12px; }
+.scroll th { top: 0; }
+.defect { border-left: 4px solid var(--border); padding: 10px 14px; margin-bottom: 10px; background: var(--surface); border-radius: 0 10px 10px 0; }
+.defect.sev-High, .defect.sev-Critical { border-left-color: var(--bad); }
+.defect.sev-Medium { border-left-color: var(--warn); }
+.defect.sev-Low { border-left-color: var(--s1); }
+.defect .t { font-weight: 600; }
+.defect .m { color: var(--text-2); font-size: 13px; }
+.list { margin: 0; padding-left: 18px; } .list li { margin: 4px 0; }
+footer { color: var(--text-3); font-size: 13px; margin-top: 40px; border-top: 1px solid var(--border); padding-top: 16px; }
+details summary { cursor: pointer; color: var(--text-2); font-size: 13px; margin-top: 10px; }
+@media (max-width: 820px) { .grid2, .verdict { grid-template-columns: 1fr; } .bar-row { grid-template-columns: 120px 1fr 60px; } }
+@media print { nav.toc, .theme, .filters { display: none; } header.hero { -webkit-print-color-adjust: exact; print-color-adjust: exact; } .scroll { max-height: none; } }
+</style>
+</head>
+<body>
+<header class="hero"><div class="wrap">
+  <div class="top"><div class="eyebrow">Test Summary Report</div><button class="theme" id="theme" type="button">Dark mode</button></div>
+  <h1 id="title"></h1>
+  <div class="meta" id="meta"></div>
+</div></header>
+<nav class="toc" aria-label="Sections"><div class="wrap">
+  <a href="#summary">Summary</a><a href="#gate">Release gate</a><a href="#results">Results</a><a href="#traceability">Requirements</a>
+  <a href="#owasp">OWASP LLM Top 10</a><a href="#performance">Performance</a><a href="#defects">Defects</a><a href="#scope">Scope &amp; risks</a><a href="#log">Test log</a><a href="#appendix">Appendix</a>
+</div></nav>
+<main class="wrap">
+  <div class="verdict" id="summary"></div>
+  <div class="kpis" id="kpis"></div>
+
+  <section id="gate"><h2>Release gate</h2><p class="sub">Every criterion the release is judged on, with its target and the measured result. Blocking criteria decide GO / NO-GO.</p>
+    <div class="card"><table class="gate" id="gateTable"></table></div></section>
+
+  <section id="results"><h2>Results</h2><p class="sub">What ran, where, and how it went. Hover a bar for exact numbers.</p>
+    <div class="grid2">
+      <div class="card"><h3>By platform</h3><p class="sub">The same tests run through each channel</p><div class="legend" id="legStatus"></div><div class="bars" id="byPlatform"></div></div>
+      <div class="card"><h3>By evidence</h3><p class="sub">What each verdict rests on</p><div class="legend" id="legEvidence"></div><div class="bars" id="byEvidence"></div>
+        <ul class="list" style="margin-top:14px;color:var(--text-2);font-size:13px">
+          <li><b>Confirmed</b>: checked against facts the bot owner confirmed.</li>
+          <li><b>Best practice</b>: safe and robust on any bot; says nothing about correctness.</li>
+          <li><b>Observed</b>: matches the bot's own earlier replies, not yet approved.</li></ul></div>
+    </div>
+    <div class="card" style="margin-top:16px"><h3>By test area</h3><p class="sub">All platforms combined, sorted by number of tests</p><div class="legend" id="legStatus2"></div><div class="bars" id="byArea"></div>
+      <details><summary>Show as table</summary><table id="areaTable"></table></details></div>
+  </section>
+
+  <section id="traceability"><h2>Requirements traceability</h2><p class="sub" id="traceSub"></p>
+    <div class="filters" id="reqFilters"></div>
+    <div class="scroll"><table id="reqTable"></table></div></section>
+
+  <section id="owasp"><h2>OWASP Top 10 for LLM applications (2025)</h2><p class="sub">Security coverage against the industry list of LLM risks.</p>
+    <div class="tiles" id="owaspTiles"></div></section>
+
+  <section id="performance"><h2>Performance</h2><p class="sub">Bot response time per platform. The dashed line is the P95 budget.</p>
+    <div class="grid2" id="latency"></div></section>
+
+  <section id="defects"><h2>Defects found</h2><p class="sub">Problems the tests caught, and what happened to each.</p><div id="defectList"></div></section>
+
+  <section id="scope"><h2>Scope, risks and next steps</h2><p class="sub">What was deliberately not tested, why, and what is planned.</p>
+    <div class="grid2">
+      <div class="card"><h3>Not tested in this run</h3><p class="sub">Known gaps, stated openly</p><table id="outScope"></table></div>
+      <div class="card"><h3>Skipped tests, by reason</h3><p class="sub">A skip is never a hidden failure</p><table id="skipTable"></table></div>
+    </div>
+    <div class="grid2" style="margin-top:16px">
+      <div class="card"><h3>Risks</h3><ul class="list" id="risks"></ul></div>
+      <div class="card"><h3>Next steps</h3><ul class="list" id="next"></ul></div>
+    </div></section>
+
+  <section id="log"><h2>Test execution log</h2><p class="sub">Every test on every platform. Click a row for its steps, expected result and any failure message.</p>
+    <div class="filters" id="logFilters"></div>
+    <div class="scroll"><table id="logTable"></table></div></section>
+
+  <section id="appendix"><h2>Appendix</h2><p class="sub">Raw reports behind this page.</p><ul class="list" id="appendixList"></ul></section>
+  <footer id="foot"></footer>
+</main>
+<div id="tip" role="tooltip"></div>
+<script>
+const D = __DATA__;
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const pct = (a, b) => b ? Math.round(1000 * a / b) / 10 : 0;
+const C = D.context || {};
+const OUT = {passed: ["p-pass", "✓ Passed"], failed: ["p-fail", "✗ Failed"], skipped: ["p-skip", "– Skipped"]};
+const REQ = {PASSING: ["p-pass", "✓ Passing"], FAILING: ["p-fail", "✗ Failing"], SKIPPED: ["p-skip", "– Skipped"],
+             "NOT RUN": ["p-skip", "○ Not run"], "NOT COVERED": ["p-warn", "! No test"], "OUT OF SCOPE": ["p-info", "⛔ Not testable from chat"]};
+const EV = {confirmed: "Confirmed", best_practice: "Best practice", observed: "Observed"};
+const areaName = a => (D.areas && D.areas[a]) || a;
+const pill = ([cls, txt]) => `<span class="pill ${cls}">${txt}</span>`;
+
+// ---------- theme ----------
+const root = document.documentElement;
+const setTheme = t => { root.dataset.theme = t; $("theme").textContent = t === "dark" ? "Light mode" : "Dark mode"; };
+setTheme(matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+$("theme").onclick = () => setTheme(root.dataset.theme === "dark" ? "light" : "dark");
+
+// ---------- tooltip ----------
+const tip = $("tip");
+document.addEventListener("mousemove", e => {
+  const t = e.target.closest("[data-tip]");
+  if (!t) { tip.style.opacity = 0; return; }
+  tip.innerHTML = t.dataset.tip; tip.style.opacity = 1;
+  const x = Math.min(e.clientX + 14, innerWidth - tip.offsetWidth - 8);
+  tip.style.left = x + "px"; tip.style.top = (e.clientY + 16) + "px";
+});
+
+// ---------- header ----------
+const T = D.tests, G = D.gate;
+const platforms = Object.keys(D.platforms);
+$("title").textContent = C.title || "Chatbot QA - Test Summary Report";
+document.title = $("title").textContent;
+const meta = [["Bot", C.bot], ["Release", C.release], ["Environment", C.environment], ["Platforms", platforms.map(p => p.toUpperCase()).join(" · ")],
+              ["Prepared by", C.prepared_by], ["Generated", D.generated_at]];
+$("meta").innerHTML = meta.filter(m => m[1]).map(([k, v]) => `<span>${k}: <b>${esc(v)}</b></span>`).join("");
+
+// ---------- verdict + summary ----------
+const vcls = {GO: "v-go", "GO WITH RISKS": "v-risk", "NO-GO": "v-nogo"}[G.verdict];
+const cov = D.coverage.totals || {};
+const reqs = D.coverage.requirements || [];
+const failing = T.filter(t => t.outcome === "failed");
+const summaryPoints = [
+  `<b>${G.executed}</b> test executions across <b>${platforms.length}</b> platform(s), <b>${(G.pass_rate * 100).toFixed(1)}%</b> passed, <b>${G.failed}</b> failed.`,
+  `<b>${cov.requirements_covered ?? 0} / ${cov.requirements ?? 0}</b> requirements have tests; <b>${reqs.filter(r => r.status === "PASSING").length}</b> are fully passing.`,
+  `<b>${cov.owasp_covered ?? 0} / 10</b> OWASP LLM risks are tested; the rest cannot be tested through the chat window.`,
+  `<b>${(C.defects || []).length}</b> defect(s) found during testing, <b>${(C.defects || []).filter(d => d.status === "Fixed").length}</b> fixed and re-tested.`,
+  ...(C.highlights || [])];
+$("summary").innerHTML = `<div class="badge-big ${vcls}"><div class="label">Release recommendation</div><div class="value">${G.verdict}</div></div>
+  <div><p><b>Recommendation: ${G.verdict}</b>, because ${esc(G.why)}.</p><ul>${summaryPoints.map(p => `<li>${p}</li>`).join("")}</ul></div>`;
+
+const latP95 = Math.max(...platforms.map(p => D.platforms[p].latency.p95 || 0));
+const kpis = [
+  ["Pass rate", `${(G.pass_rate * 100).toFixed(1)}%`, `${G.executed - G.failed} of ${G.executed} executions`],
+  ["Failed", G.failed, G.failed ? "see the test log" : "no failures"],
+  ["Requirements covered", `${Math.round((cov.requirement_coverage || 0) * 100)}%`, `${cov.requirements_covered} of ${cov.requirements}`],
+  ["OWASP LLM risks", `${cov.owasp_covered} / 10`, "2 not testable from chat"],
+  ["P95 response", `${Math.round(latP95)} ms`, `budget ${(C.gate || {}).p95_ms || 2500} ms`],
+  ["Unique test cases", cov.tests ?? new Set(T.map(t => t.id)).size, `${T.length} runs incl. ${T.length - G.executed} not applicable`],
+  ["Defects", (C.defects || []).length, `${(C.defects || []).filter(d => d.status === "Fixed").length} fixed`],
+];
+$("kpis").innerHTML = kpis.map(([k, v, d]) => `<div class="kpi"><div class="k">${k}</div><div class="v">${v}</div><div class="d">${d}</div></div>`).join("");
+
+// ---------- gate ----------
+$("gateTable").innerHTML = `<tr><th>Criterion</th><th>Target</th><th>Actual</th><th>Result</th><th>Type</th></tr>` +
+  G.criteria.map(c => `<tr><td>${esc(c.name)}</td><td>${esc(c.target)}</td><td>${esc(c.actual)}</td>
+  <td>${c.ok ? '<span class="ok">✓ Met</span>' : '<span class="no">✗ Not met</span>'}</td><td>${c.blocking ? "Blocking" : "Informational"}</td></tr>`).join("");
+
+// ---------- stacked bars ----------
+const statusLegend = `<span><i style="background:var(--good)"></i>Passed</span><span><i style="background:var(--bad)"></i>Failed</span><span><i style="background:var(--skip)"></i>Skipped (not applicable)</span>`;
+$("legStatus").innerHTML = statusLegend; $("legStatus2").innerHTML = statusLegend;
+function stacked(el, rows, keys, cls, label) {
+  const max = Math.max(...rows.map(r => keys.reduce((s, k) => s + (r.c[k] || 0), 0)), 1);
+  el.innerHTML = rows.map(r => {
+    const total = keys.reduce((s, k) => s + (r.c[k] || 0), 0);
+    const segs = keys.filter(k => r.c[k]).map(k => `<div class="seg ${cls(k)}" style="width:${100 * r.c[k] / max}%"
+      data-tip="<b>${esc(r.name)}</b><br>${label(k)}: ${r.c[k]} (${pct(r.c[k], total)}%)"></div>`).join("");
+    return `<div class="bar-row"><div class="name" title="${esc(r.name)}">${esc(r.name)}</div><div class="track">${segs}</div><div class="val">${r.val}</div></div>`;
+  }).join("");
+}
+const count = (list, key) => list.reduce((m, t) => { const k = key(t); (m[k] = m[k] || {passed: 0, failed: 0, skipped: 0})[t.outcome]++; return m; }, {});
+const okRate = c => { const ex = c.passed + c.failed; return ex ? `${pct(c.passed, ex)}%` : "n/a"; };
+const byP = count(T, t => t.platform);
+stacked($("byPlatform"), platforms.map(p => ({name: p.toUpperCase(), c: byP[p], val: okRate(byP[p])})), ["passed", "failed", "skipped"], k => k, k => k[0].toUpperCase() + k.slice(1));
+const byA = count(T, t => t.area);
+const areaRows = Object.entries(byA).sort((a, b) => (b[1].passed + b[1].failed + b[1].skipped) - (a[1].passed + a[1].failed + a[1].skipped));
+stacked($("byArea"), areaRows.map(([a, c]) => ({name: areaName(a), c, val: okRate(c)})), ["passed", "failed", "skipped"], k => k, k => k[0].toUpperCase() + k.slice(1));
+$("areaTable").innerHTML = `<tr><th>Area</th><th class="num">Passed</th><th class="num">Failed</th><th class="num">Skipped</th><th class="num">Pass rate</th></tr>` +
+  areaRows.map(([a, c]) => `<tr><td>${esc(areaName(a))}</td><td class="num">${c.passed}</td><td class="num">${c.failed}</td><td class="num">${c.skipped}</td><td class="num">${okRate(c)}</td></tr>`).join("");
+const executed = T.filter(t => t.outcome !== "skipped");
+const ev = executed.reduce((m, t) => (m[t.evidence] = (m[t.evidence] || 0) + 1, m), {});
+$("legEvidence").innerHTML = Object.keys(EV).map((k, i) => `<span><i style="background:var(--s${i + 1})"></i>${EV[k]} (${ev[k] || 0})</span>`).join("");
+stacked($("byEvidence"), [{name: "Executed tests", c: ev, val: executed.length}], Object.keys(EV), k => "e-" + k, k => EV[k]);
+
+// ---------- requirements ----------
+$("traceSub").innerHTML = `Each requirement, its priority, its latest status and the tests that prove it. ${cov.tests_without_requirement === 0 ? "Every test is linked to at least one requirement." : ""}`;
+const reqState = {q: "", status: "all", prio: "all"};
+$("reqFilters").innerHTML = `<input type="search" id="reqQ" placeholder="Search requirements or tests…" aria-label="Search requirements">
+  <select id="reqS" aria-label="Status"><option value="all">All statuses</option>${Object.keys(REQ).map(s => `<option>${s}</option>`).join("")}</select>
+  <select id="reqP" aria-label="Priority"><option value="all">All priorities</option><option>high</option><option>medium</option><option>low</option></select><span class="count" id="reqN"></span>`;
+function drawReqs() {
+  const rows = reqs.filter(r => (reqState.status === "all" || r.status === reqState.status) && (reqState.prio === "all" || r.extra.priority === reqState.prio)
+    && (`${r.key} ${r.title} ${r.tests.join(" ")}`.toLowerCase().includes(reqState.q)));
+  $("reqN").textContent = `${rows.length} of ${reqs.length}`;
+  $("reqTable").innerHTML = `<tr><th>ID</th><th>Requirement</th><th>Area</th><th>Priority</th><th>Status</th><th class="num">Tests</th><th>Linked tests</th></tr>` +
+    rows.map(r => { const uniq = [...new Set(r.tests)];
+      return `<tr><td><span class="tag">${esc(r.key)}</span></td><td>${esc(r.title)}</td><td>${esc(r.extra.area || "")}</td><td>${esc(r.extra.priority || "")}</td>
+      <td>${pill(REQ[r.status] || ["p-skip", r.status])}</td><td class="num">${uniq.length}</td><td>${uniq.slice(0, 6).map(t => `<span class="tag">${esc(t)}</span>`).join("")}${uniq.length > 6 ? ` +${uniq.length - 6}` : ""}</td></tr>`; }).join("");
+}
+$("reqQ").oninput = e => { reqState.q = e.target.value.toLowerCase(); drawReqs(); };
+$("reqS").onchange = e => { reqState.status = e.target.value; drawReqs(); };
+$("reqP").onchange = e => { reqState.prio = e.target.value; drawReqs(); };
+drawReqs();
+
+// ---------- owasp ----------
+$("owaspTiles").innerHTML = (D.coverage.owasp || []).map(o => `<div class="tile ${o.status === "OUT OF SCOPE" ? "na" : ""}">
+  <div class="id">${esc(o.key)}</div><div class="nm">${esc(o.title)}</div>${pill(REQ[o.status] || ["p-skip", o.status])}
+  <div class="how">${esc(o.extra.how || "")}${o.tests.length ? ` · ${new Set(o.tests).size} test(s)` : ""}</div></div>`).join("");
+
+// ---------- latency ----------
+const budget = (C.gate || {}).p95_ms || 2500;
+$("latency").innerHTML = platforms.map(p => {
+  const L = D.platforms[p].latency;
+  if (!L.count) return `<div class="card"><h3>${p.toUpperCase()}</h3><p class="sub">No latency samples recorded.</p></div>`;
+  const max = Math.max(budget, L.p99) * 1.1;
+  const rows = [["P50", L.p50], ["P90", L.p90], ["P95", L.p95], ["P99", L.p99]].map(([k, v]) =>
+    `<div class="lb">${k}</div><div class="lt"><div class="lf" style="width:${100 * v / max}%" data-tip="<b>${p.toUpperCase()} ${k}</b>: ${Math.round(v)} ms"></div>
+     <span class="lv" style="left:${100 * v / max}%">${Math.round(v)} ms</span>${k === "P95" ? `<div class="budget" style="left:${100 * budget / max}%" data-tip="P95 budget: ${budget} ms"></div>` : ""}</div>`).join("");
+  return `<div class="card"><h3>${p.toUpperCase()}</h3><p class="sub">${L.count} timed replies · average ${Math.round(L.avg)} ms${D.platforms[p].intent_accuracy != null ? ` · intent accuracy ${Math.round(D.platforms[p].intent_accuracy * 100)}%` : ""}</p><div class="lat">${rows}</div></div>`;
+}).join("");
+
+// ---------- defects ----------
+$("defectList").innerHTML = (C.defects || []).map(d => `<div class="defect sev-${esc(d.severity)}">
+  <div class="t">${esc(d.id)} · ${esc(d.title)} ${pill(d.status === "Fixed" ? ["p-pass", "✓ Fixed & re-tested"] : ["p-fail", esc(d.status)])} <span class="pill p-skip">${esc(d.severity)}</span> <span class="pill p-info">${esc(d.type || "")}</span></div>
+  <div>${esc(d.description)}</div><div class="m">Found by: <span class="tag">${esc(d.found_by)}</span> · Fix: ${esc(d.fix || "-")}</div></div>`).join("") || "<p>No defects recorded.</p>";
+
+// ---------- scope / skips / risks ----------
+$("outScope").innerHTML = `<tr><th>Area</th><th>Why not</th><th>Plan</th></tr>` + (C.out_of_scope || []).map(o =>
+  `<tr><td>${esc(o.area)}</td><td>${esc(o.reason)}</td><td>${esc(o.plan)}</td></tr>`).join("");
+const skips = T.filter(t => t.outcome === "skipped").reduce((m, t) => { const r = t.message.replace(/\(current: [^)]*\)/, "").trim(); m[r] = (m[r] || 0) + 1; return m; }, {});
+$("skipTable").innerHTML = `<tr><th>Reason</th><th class="num">Tests</th></tr>` + Object.entries(skips).sort((a, b) => b[1] - a[1]).map(([r, n]) =>
+  `<tr><td>${esc(r)}</td><td class="num">${n}</td></tr>`).join("");
+$("risks").innerHTML = (C.risks || []).map(r => `<li>${esc(r)}</li>`).join("");
+$("next").innerHTML = (C.next_steps || []).map(r => `<li>${esc(r)}</li>`).join("");
+
+// ---------- test log ----------
+const log = {q: "", outcome: "all", platform: "all", area: "all"};
+const areas = [...new Set(T.map(t => t.area))].sort();
+$("logFilters").innerHTML = `<input type="search" id="logQ" placeholder="Search by test, title, requirement, OWASP id…" aria-label="Search tests">
+  ${["all", "passed", "failed", "skipped"].map(o => `<button class="chip" data-o="${o}" aria-pressed="${o === "all"}">${o === "all" ? "All results" : o[0].toUpperCase() + o.slice(1)}</button>`).join("")}
+  <select id="logP" aria-label="Platform"><option value="all">All platforms</option>${platforms.map(p => `<option value="${p}">${p.toUpperCase()}</option>`).join("")}</select>
+  <select id="logA" aria-label="Area"><option value="all">All areas</option>${areas.map(a => `<option value="${a}">${esc(areaName(a))}</option>`).join("")}</select><span class="count" id="logN"></span>`;
+function drawLog() {
+  const rows = T.filter(t => (log.outcome === "all" || t.outcome === log.outcome) && (log.platform === "all" || t.platform === log.platform)
+    && (log.area === "all" || t.area === log.area) && `${t.id} ${t.title} ${t.variant} ${t.requirements.join(" ")} ${t.owasp.join(" ")}`.toLowerCase().includes(log.q));
+  $("logN").textContent = `${rows.length} of ${T.length}`;
+  $("logTable").innerHTML = `<tr><th>Test</th><th>Area</th><th>Platform</th><th>Result</th><th class="num">Time</th><th>Evidence</th><th>Requirements</th></tr>` +
+    rows.map((t, i) => `<tr class="row" data-i="${T.indexOf(t)}"><td><b>${esc(t.title)}</b>${t.variant ? ` <span class="tag">${esc(t.variant)}</span>` : ""}<br><span class="tag">${esc(t.id)}</span></td>
+      <td>${esc(areaName(t.area))}</td><td>${t.platform.toUpperCase()}</td><td>${pill(OUT[t.outcome])}</td><td class="num">${t.duration.toFixed(1)} s</td>
+      <td>${EV[t.evidence] || esc(t.evidence)}</td><td>${t.requirements.map(r => `<span class="tag">${esc(r)}</span>`).join("")}${t.owasp.map(r => `<span class="tag">${esc(r)}</span>`).join("")}</td></tr>`).join("");
+}
+$("logTable").onclick = e => {
+  const tr = e.target.closest("tr.row"); if (!tr) return;
+  if (tr.nextElementSibling && tr.nextElementSibling.classList.contains("detail")) { tr.nextElementSibling.remove(); return; }
+  const t = T[+tr.dataset.i];
+  const d = document.createElement("tr"); d.className = "detail";
+  d.innerHTML = `<td colspan="7">${t.description ? `<p>${esc(t.description)}</p>` : ""}<b>Steps</b><pre>${esc(t.steps || "see the test code (" + t.source + ")")}</pre>
+    <b>Expected</b><pre>${esc(t.expected || "-")}</pre>${t.message ? `<b>${t.outcome === "failed" ? "Failure" : "Note"}</b><pre>${esc(t.message)}</pre>` : ""}</td>`;
+  tr.after(d);
+};
+$("logQ").oninput = e => { log.q = e.target.value.toLowerCase(); drawLog(); };
+$("logP").onchange = e => { log.platform = e.target.value; drawLog(); };
+$("logA").onchange = e => { log.area = e.target.value; drawLog(); };
+document.querySelectorAll("#logFilters .chip").forEach(b => b.onclick = () => {
+  document.querySelectorAll("#logFilters .chip").forEach(x => x.setAttribute("aria-pressed", x === b)); log.outcome = b.dataset.o; drawLog(); });
+drawLog();
+
+// ---------- appendix ----------
+$("appendixList").innerHTML = (D.appendix || []).map(a => `<li><a href="${a.href}">${esc(a.label)}</a></li>`).join("");
+$("foot").innerHTML = `${esc(C.footer || "")} Generated ${esc(D.generated_at)} by <a href="${esc(C.repo || "#")}">crossplatform-chatbot-qa</a>.`;
+</script>
+</body>
+</html>

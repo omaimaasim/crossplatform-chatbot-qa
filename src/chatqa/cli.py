@@ -144,6 +144,38 @@ def flaky(
         console.print(table)
 
 
+@app.command("publish-results")
+def publish_results(
+    src: Annotated[Path, typer.Option(help="reports folder of the run")] = Path("reports"),
+    out: Annotated[Path, typer.Option(help="folder the results website is built from")] = Path("docs/sample-results"),
+    site_dir: Annotated[Path, typer.Option(help="also build the website here to preview it")] = Path("_site"),
+) -> None:
+    """Copy the latest run into the results-website folder (local paths removed) and build the report."""
+    import re as _re
+
+    from chatqa.reporting import site
+
+    home = str(Path.home())
+
+    def clean(text: str) -> str:
+        text = text.replace(str(PROJECT_ROOT) + "/", "").replace(str(PROJECT_ROOT), ".")
+        return _re.sub(_re.escape(home) + r"[^\s'\"]*", "~", text)
+
+    out.mkdir(parents=True, exist_ok=True)
+    copies = {"summary.html": None, "coverage.json": "coverage.json", "coverage.md": "coverage.md",
+              "coverage.html": "coverage.html", "inventory.json": "inventory.json",
+              "test-catalog.csv": "test-catalog.csv",
+              "test-catalog.md": "test-catalog.md", "audit.md": "audit.md"}
+    for f in sorted(src.glob("results-*.json")):
+        copies[f.name] = f.name
+    for name, target in copies.items():
+        if target and (src / name).exists():
+            (out / target).write_text(clean((src / name).read_text(encoding="utf-8")), encoding="utf-8")
+            console.print(f"  {out / target}")
+    index = site.build(out, site_dir)
+    console.print(f"[green]Report built:[/] {index}  (push {out} to publish it)")
+
+
 @app.command("profiles")
 def list_profiles() -> None:
     """List every profile the framework can see."""
