@@ -71,6 +71,8 @@ on your laptop in minutes, with no real bot needed.
 
 ## 📊 Status at a glance
 
+🌐 **Live results website:** https://omaimaasim.github.io/crossplatform-chatbot-qa/ (dashboards, coverage report, test catalog)
+
 The honest version: what has really run, what is built but not yet proven on real hardware, and what
 comes next.
 
