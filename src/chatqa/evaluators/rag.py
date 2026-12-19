@@ -31,7 +31,8 @@ class Grounded(Evaluator):
 
     def evaluate(self, ctx: EvalContext, expected: Any) -> EvalResult:
         if not ctx.turn.context:
-            return EvalResult.skip(self.name, "no retrieved passages exposed (needs a RAG bot via --platform=api)")
+            return EvalResult.skip(self.name, "no retrieved passages exposed; use kb_grounded to check against "
+                                                   "the profile's knowledge_base/ instead")
         passages = "\n".join(ctx.turn.context)
         if judge_available() and ctx.options.get("grounded_method", "auto") != "lexical":
             result = judge(ctx.turn.user_text, ctx.turn.text,

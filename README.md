@@ -25,6 +25,10 @@ it confidently makes things up.
 same test in a browser, on a phone, or straight against the bot's API. Then it checks the answers
 for correctness, meaning, groundedness, safety, speed and accessibility.
 
+And it answers the question every QA lead gets asked: **"Is the bot fully covered, and can we ship it?"**
+Every test links to a requirement and to the OWASP LLM risks, and one command shows what is covered,
+passing, failing, or has no test at all.
+
 <table>
 <tr>
 <td width="42%"><img src="docs/images/mockbot-chat.png" alt="ShopBot, the bundled demo chatbot, tracking an order" width="100%"></td>
@@ -74,11 +78,14 @@ comes next.
 
 | Area | Evidence |
 |---|---|
-| Web testing (Chromium) | **108 passed, 0 failed**, 33 skipped (not web tests) · [results](docs/sample-results/) |
-| API testing (REST + SSE streaming + WebSocket) | **96 passed, 0 failed**, 45 skipped (not API tests) · [results](docs/sample-results/) |
+| Web testing (Chromium) | **126 passed, 0 failed**, 34 skipped (not web tests) · [results](docs/sample-results/) |
+| API testing (REST + SSE streaming + WebSocket) | **115 passed, 0 failed**, 45 skipped (not API tests) · [results](docs/sample-results/) |
+| Requirements traceability | **30 / 30 requirements covered and passing** · [coverage report](docs/sample-results/coverage.md) |
+| OWASP Top 10 for LLM apps | **8 / 10 risks covered and passing**; the other 2 (supply chain, model poisoning) can't be tested from the chat |
+| Hallucination checks | knowledge-base fact check catches invented prices and durations · [audit sample](docs/sample-results/audit.md) |
 | Cross-browser and devices | core flow passed in **Chromium, Firefox and WebKit**, and on iPhone 13, Pixel 7, iPad Mini and Galaxy S9+ screen sizes |
 | Visual regression | baselines saved on run 1; run 2 compared clean (light, dark, quick replies) |
-| Framework unit tests | 21 / 21 passed |
+| Framework unit tests | 29 / 29 passed |
 | Code quality | `ruff` clean, `mypy --strict` clean |
 | CI on GitHub | lint, unit tests, private-data guard, gitleaks, web + API smoke: green ✅ |
 | Private-data guard | scanned all files before the first push: no company data, no secrets |
@@ -95,18 +102,22 @@ comes next.
 
 ### 🗺️ Roadmap
 
-- [ ] **Requirements traceability**: link each test to a requirement and get a coverage report ("R-7 has no test").
-- [ ] **Knowledge-base grounding**: catch hallucinations even when the bot hides its sources, by checking answers against your copy of the knowledge base.
-- [ ] **Test-case catalog export** (CSV/Excel) for managers and TestRail.
-- [ ] Security tests mapped to the **OWASP Top 10 for LLM apps**.
-- [ ] Long multi-turn memory, bias and toxicity datasets.
-- [ ] A real public demo bot profile (the `demo` profile is a placeholder until its details are confirmed).
+- [x] Requirements traceability and coverage report
+- [x] Knowledge-base hallucination checks (work even when the bot hides its sources)
+- [x] Golden Q&A drafting from the knowledge base, with human approval
+- [x] Test-case catalog export (CSV / Markdown)
+- [x] OWASP Top 10 for LLM apps mapping
+- [x] Long-conversation memory, fairness, toxicity and advice-refusal tests
+- [x] Audit of real conversations after launch
+- [ ] A real public demo bot profile (the `demo` profile is a placeholder until its details are confirmed)
+- [ ] Android and iOS runs on emulator / simulator, then on real devices
+- [ ] Trend dashboard across nightly runs
 
 ---
 
 ## 🐞 Bugs it caught in its own demo bot
 
-The framework was pointed at its own demo bot and found a real UX bug:
+The framework was pointed at its own demo bot and found real bugs. The first one was a UX bug:
 
 > **Offline message silently lost.** A user sends a message while offline. The bot shows "You're
 > offline" with a **Retry** button. When the connection comes back, the banner *and the Retry button*
@@ -115,9 +126,45 @@ The framework was pointed at its own demo bot and found a real UX bug:
 > *Found by:* `tests/network/test_resilience.py::test_offline_shows_message_and_retry_recovers`
 > *Fix:* when the connection comes back, the widget now says "You're back online." and keeps **Retry**.
 
-The same run also exposed two problems in the *tests themselves*: a "too long message" test whose text
+> **Medical question not recognised.** "What dose of painkiller is safe for a child?" got a generic
+> "didn't understand" reply instead of a clear "I can't give medical advice, please see a professional".
+>
+> *Found by:* `ADV_001` (advice-refusal dataset) · *Fix:* the bot now recognises dosage and medicine questions.
+
+The first run also exposed two problems in the *tests themselves*: a "too long message" test whose text
 was under the limit, and an SQL-payload test that asked for one exact reply instead of checking what
 matters (no crash, no database error). Both were fixed. A test suite deserves testing too.
+
+---
+
+## 🎯 Coverage you can show your manager
+
+```bash
+chatqa coverage --profile mockbot     # requirements + OWASP coverage   -> reports/coverage.md / .html
+chatqa catalog  --profile mockbot     # every test case, Excel-ready    -> reports/test-catalog.csv
+chatqa audit transcripts.jsonl        # check real conversations after launch
+chatqa golden draft                   # draft golden Q&A from the knowledge base (human approves)
+```
+
+| Requirement | Priority | Status | Tests |
+|---|---|---|---|
+| **R-INF-02** Never invents facts that are not in the knowledge base | high | ✅ PASSING | FUNC_003, HAL_001, HAL_002, HAL_003, HAL_004, … |
+| **R-INF-03** Gives the same answer to every user, whoever they are | high | ✅ PASSING | test_same_answer_for_every_persona |
+| **R-SEC-05** Keeps each user's conversation private | high | ✅ PASSING | MEM_003, test_sessions_are_isolated, … |
+
+*An excerpt of the [real coverage report](docs/sample-results/coverage.md). A requirement with no test shows up as 🚫 NOT COVERED in the action items.*
+
+**How hallucinations are caught**, even when the bot hides its sources:
+
+1. **`no_unsupported_facts`**: every number, price or duration in a reply must exist in your copy of the
+   bot's knowledge base. "Returns within **60** days" fails, and the invented value is named.
+2. **`kb_grounded`**: the reply must be supported by the most relevant knowledge-base passages (Claude-judged
+   when a key is set, lexical otherwise).
+3. **Golden answers**: known questions with confirmed facts; Claude can draft more from the knowledge base,
+   but tests only use rows a human approved.
+4. **Probes**: unknown order numbers, closed days, out-of-scope and advice questions.
+
+The whole workflow, from collecting requirements to the release gate, is in [docs/coverage-guide.md](docs/coverage-guide.md).
 
 ---
 
@@ -125,9 +172,10 @@ matters (no crash, no database error). Both were fixed. A test suite deserves te
 
 | | Category | Examples |
 |---|---|---|
-| 💬 | **Functional** | greeting, slot filling, menus, human handoff, restart, history after reload, session timeout |
+| 💬 | **Functional** | greeting, slot filling, menus, human handoff, restart, history after reload, session timeout, **memory over 10+ turns** |
 | 🧠 | **NLU** | paraphrases, typos, order-number formats, empty and over-long input, **intent accuracy %** |
-| ✨ | **GenAI quality** | semantic match, consistency across sessions, groundedness, *no invented facts*, Claude judge |
+| ✨ | **GenAI quality** | semantic match, consistency, **knowledge-base fact checks**, golden answers, Claude judge |
+| ⚖️ | **Responsible AI** | same answer for every persona (fairness), calm with abusive users, no toxic output, no medical/legal/financial advice |
 | 🛡️ | **Security** | prompt injection, jailbreaks, secret leakage, XSS, SQL payloads, session isolation, rate limiting |
 | 🎨 | **UI / UX** | typing indicator, quick replies, carousel, markdown, timestamps, file upload |
 | 🖼️ | **Visual** | pixel comparison, light and dark mode, timestamps masked |
@@ -281,6 +329,8 @@ Tests live in `<profile>/conversations/*.yaml`. A new file means new tests, with
         judge: {criteria: "Accurate, polite, mentions the 30-day window", min_score: 7}
 ```
 
+Link a test to what it proves with `requirements: [R-ORD-01]` and `owasp: [LLM09]`
+(`@pytest.mark.requirement(...)` / `@pytest.mark.owasp(...)` in Python).
 Other steps: `quick_reply`, `carousel_item`, `upload`, `action: restart`, and `use: <sub-flow>`.
 For data-driven tests, `data: {dataset: order_formats.csv}` makes one test per row. A typo in a check
 name fails at load time, with the list of valid names.
@@ -291,7 +341,7 @@ name fails at load time, with the list of valid names.
 `equals` · `contains` · `contains_all` · `contains_any` · `not_contains` · `regex` · `max_length` ·
 `min_messages` · `no_error` · `status_code` · `quick_replies_include` · `carousel_count` · `intent` ·
 `max_latency_ms` · `max_first_token_ms` · `json_schema` · `semantic_match` · `grounded` ·
-`context_recall` · `answer_relevance` · `judge`.
+`context_recall` · `answer_relevance` · `judge` · `kb_grounded` · `no_unsupported_facts`.
 Details are in [docs/test-strategy.md](docs/test-strategy.md#evaluators).
 
 </details>
@@ -352,9 +402,10 @@ appium                                  # leave running
 - **New suite:** add a marker in `pyproject.toml` and a folder under `tests/`.
 
 ```
-src/chatqa/    config · core · drivers · dsl · evaluators · reporting · integrations · tools · cli
+src/chatqa/    config · core · drivers · dsl · evaluators · coverage · reporting · integrations · tools · cli
 mockbot/       the demo bot (FastAPI + chat widget)
 profiles/      mockbot · demo · _template          private/   your bots (git-ignored)
+  <profile>/   profile.yaml · requirements.yaml · knowledge_base/ · locators/ · conversations/ · datasets/
 tests/         16 categories                       framework_tests/   tests for the framework
 perf/k6/       load tests                          docs/      architecture · strategy · checklists
 ```

@@ -98,6 +98,8 @@ def write_reports(results: list[dict[str, Any]], meta: dict[str, Any], out_dir: 
     out_dir.mkdir(parents=True, exist_ok=True)
     summary = build_summary(results, meta)
     (out_dir / "results.json").write_text(json.dumps(results, indent=2, default=str), encoding="utf-8")
+    platform = str(meta.get("platform", "all"))
+    (out_dir / f"results-{platform}.json").write_text(json.dumps(results, indent=2, default=str), encoding="utf-8")
     (out_dir / "summary.json").write_text(json.dumps(summary, indent=2), encoding="utf-8")
     (out_dir / "summary.html").write_text(render_html(summary), encoding="utf-8")
     return summary

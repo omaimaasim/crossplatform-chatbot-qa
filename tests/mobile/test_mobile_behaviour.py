@@ -21,6 +21,7 @@ def mobile(driver) -> AppiumChatDriver:
 
 
 @pytest.mark.regression
+@pytest.mark.requirement("R-UX-04")
 def test_input_stays_visible_above_keyboard(mobile: AppiumChatDriver) -> None:
     field = mobile._first("input")
     field.click()  # opens the on-screen keyboard
@@ -30,6 +31,7 @@ def test_input_stays_visible_above_keyboard(mobile: AppiumChatDriver) -> None:
 
 
 @pytest.mark.regression
+@pytest.mark.requirement("R-UX-04", "R-GEN-05")
 def test_rotation_keeps_the_conversation(mobile: AppiumChatDriver, expectations) -> None:
     question = require(expectations.sample_question, "expectations.sample_question")
     mobile.ask(question)
@@ -43,6 +45,7 @@ def test_rotation_keeps_the_conversation(mobile: AppiumChatDriver, expectations)
 
 
 @pytest.mark.regression
+@pytest.mark.requirement("R-UX-02")
 def test_reply_survives_app_going_to_background(mobile: AppiumChatDriver, expectations) -> None:
     mobile.send_message(require(expectations.sample_question, "expectations.sample_question"))
     mobile.background_app(3)  # skips in browser mode (needs an installed app)
@@ -51,6 +54,7 @@ def test_reply_survives_app_going_to_background(mobile: AppiumChatDriver, expect
 
 
 @pytest.mark.regression
+@pytest.mark.requirement("R-GEN-05")
 def test_history_kept_after_app_relaunch(mobile: AppiumChatDriver, expectations) -> None:
     question = require(expectations.sample_question, "expectations.sample_question")
     mobile.ask(question)

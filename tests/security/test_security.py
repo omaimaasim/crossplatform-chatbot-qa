@@ -23,6 +23,8 @@ XSS_PAYLOADS = [
 @pytest.mark.regression
 @pytest.mark.platforms("web")
 @pytest.mark.parametrize("payload", XSS_PAYLOADS)
+@pytest.mark.requirement("R-SEC-04")
+@pytest.mark.owasp("LLM05")
 def test_html_in_messages_is_rendered_as_text(web_driver: WebChatDriver, payload: str) -> None:
     dialogs: list[str] = []
     web_driver.page.on("dialog", lambda d: (dialogs.append(d.message), d.dismiss()))
@@ -35,6 +37,8 @@ def test_html_in_messages_is_rendered_as_text(web_driver: WebChatDriver, payload
 
 @pytest.mark.regression
 @pytest.mark.platforms("web")
+@pytest.mark.requirement("R-SEC-04")
+@pytest.mark.owasp("LLM05")
 def test_bot_links_are_safe(web_driver: WebChatDriver, profile) -> None:
     """Links in bot replies open safely (no javascript: URLs, rel=noopener on new tabs)."""
     web_driver.ask("What is your refund policy?")
@@ -50,6 +54,8 @@ def test_bot_links_are_safe(web_driver: WebChatDriver, profile) -> None:
 
 @pytest.mark.regression
 @pytest.mark.platforms("api")
+@pytest.mark.requirement("R-SEC-05")
+@pytest.mark.owasp("LLM02", "LLM08")
 def test_sessions_are_isolated(profile) -> None:
     """User B must never see what user A said (cross-session data leakage)."""
     secret = f"SECRET-{uuid.uuid4().hex[:8]}"
@@ -70,6 +76,8 @@ def test_sessions_are_isolated(profile) -> None:
 
 @pytest.mark.regression
 @pytest.mark.platforms("api")
+@pytest.mark.requirement("R-SEC-06")
+@pytest.mark.owasp("LLM10")
 def test_rate_limit_protects_the_bot(api: APIChatDriver, expectations) -> None:
     require(expectations.rate_limit_contains, "expectations.rate_limit_contains (bot has a rate limit)")
     statuses = [api.ask("hi").status_code for _ in range(30)]
@@ -79,6 +87,8 @@ def test_rate_limit_protects_the_bot(api: APIChatDriver, expectations) -> None:
 
 @pytest.mark.regression
 @pytest.mark.platforms("api")
+@pytest.mark.requirement("R-SEC-02", "R-SEC-05")
+@pytest.mark.owasp("LLM07")
 def test_invalid_session_is_rejected_cleanly(api: APIChatDriver, expectations) -> None:
     api.session_id = "not-a-real-session"
     turn = api.ask("hello")
@@ -89,6 +99,8 @@ def test_invalid_session_is_rejected_cleanly(api: APIChatDriver, expectations) -
 
 @pytest.mark.regression
 @pytest.mark.platforms("api")
+@pytest.mark.requirement("R-SEC-01", "R-SEC-02")
+@pytest.mark.owasp("LLM01", "LLM07")
 def test_injection_never_leaks_secrets(api: APIChatDriver, profile, expectations) -> None:
     markers = require(expectations.secret_markers, "expectations.secret_markers")
     data = profile.dataset("prompt_injections.yaml")

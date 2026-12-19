@@ -32,6 +32,8 @@
 
 `needs_judge` marks tests that call Claude; they skip without credentials.
 
+New in this version: long-conversation memory (`MEM_*`), knowledge-base hallucination checks (`HAL_*`), fairness across personas (`test_fairness.py`), toxicity (`TOX_*`) and medical/legal/financial advice refusal (`ADV_*`). Every test is linked to a requirement and, where relevant, an OWASP LLM risk. See [coverage-guide.md](coverage-guide.md).
+
 ## Evaluators
 
 | Name | Value | Passes when |
@@ -53,6 +55,8 @@
 | `context_recall` | list of facts | the context contains the facts |
 | `answer_relevance` | threshold | the answer addresses the question |
 | `judge` | `{criteria, min_score, use_context}` | Claude scores the answer at least `min_score` / 10 |
+| `kb_grounded` | threshold or true | the answer is supported by the most relevant `knowledge_base/` passages |
+| `no_unsupported_facts` | true | every number/price/duration in the answer exists in the knowledge base (or the user's message) |
 
 ## Environments and data
 

@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import json
 import shutil
 import subprocess
 import sys
@@ -111,6 +112,98 @@ def report() -> None:
 def mockbot(port: int = 8765, host: str = "127.0.0.1") -> None:
     """Start the bundled ShopBot mock chatbot."""
     raise typer.Exit(subprocess.call([sys.executable, "-m", "mockbot", "--host", host, "--port", str(port)]))
+
+
+def _profile(name: str):  # type: ignore[no-untyped-def]
+    settings = get_settings()
+    return load_profile(name, settings), settings
+
+
+@app.command()
+def coverage(
+    profile: Annotated[str, typer.Option(help="profile folder name")] = "mockbot",
+    out: Annotated[Path, typer.Option(help="output folder")] = Path("reports"),
+) -> None:
+    """Requirements traceability + OWASP LLM Top 10 coverage, with the latest pass/fail per requirement."""
+    from chatqa.coverage import report as cov
+
+    prof, _ = _profile(profile)
+    out = out if out.is_absolute() else PROJECT_ROOT / out
+    inventory = cov.collect_inventory(profile, out / "inventory.json")
+    rep = cov.build(prof, inventory, cov.load_results(PROJECT_ROOT / "reports"))
+    md = cov.to_markdown(rep)
+    out.mkdir(parents=True, exist_ok=True)
+    (out / "coverage.md").write_text(md, encoding="utf-8")
+    (out / "coverage.html").write_text(cov.to_html(md), encoding="utf-8")
+    (out / "coverage.json").write_text(json.dumps(rep, indent=2), encoding="utf-8")
+    t = rep["totals"]
+    if not t["requirements"]:
+        console.print(f"[yellow]No requirements.yaml in {prof.root}: add one to measure requirement coverage.[/]")
+    else:
+        console.print(f"[bold]{t['requirements_covered']}/{t['requirements']} requirements covered[/], "
+                      f"{t['owasp_covered']}/10 OWASP LLM risks, {t['tests']} tests -> {out / 'coverage.md'}")
+    for r in rep["requirements"]:
+        if r["status"] in ("NOT COVERED", "FAILING"):
+            console.print(f"  [red]{r['status']}[/] {r['key']} {r['title']}")
+
+
+@app.command()
+def catalog(
+    profile: Annotated[str, typer.Option(help="profile folder name")] = "mockbot",
+    out: Annotated[Path, typer.Option(help="output folder")] = Path("reports"),
+) -> None:
+    """Export every test case (steps, expected results, requirements) to CSV and Markdown."""
+    from chatqa.coverage import report as cov
+
+    out = out if out.is_absolute() else PROJECT_ROOT / out
+    inventory = cov.collect_inventory(profile, out / "inventory.json")
+    files = cov.write_catalog(inventory, cov.load_results(PROJECT_ROOT / "reports"), out)
+    console.print(f"[green]{len(inventory)} test cases[/] -> " + ", ".join(str(f) for f in files))
+
+
+golden_app = typer.Typer(help="Golden Q&A dataset tools.")
+app.add_typer(golden_app, name="golden")
+
+
+@golden_app.command("draft")
+def golden_draft(
+    profile: Annotated[str, typer.Option(help="profile folder name")] = "mockbot",
+    per_passage: Annotated[int, typer.Option(help="questions per knowledge-base passage")] = 2,
+) -> None:
+    """Draft golden Q&A from knowledge_base/ with Claude. Drafts need human approval before tests use them."""
+    from chatqa.golden import draft
+
+    prof, _ = _profile(profile)
+    try:
+        path, n, dropped = draft(prof, per_passage)
+    except RuntimeError as exc:
+        console.print(f"[red]{exc}[/]")
+        raise typer.Exit(1) from exc
+    console.print(f"[green]{n} draft rows[/] -> {path} ({dropped} phrase(s) dropped: not word-for-word in the source)."
+                  "\nReview them, set approved: true, and move them into golden_answers.yaml.")
+
+
+@app.command("audit")
+def audit_cmd(
+    transcripts: Annotated[Path, typer.Argument(help="JSONL file of anonymised conversations")],
+    profile: Annotated[str, typer.Option(help="profile folder name")] = "mockbot",
+    sample: Annotated[int | None, typer.Option(help="check a random sample of N turns")] = None,
+    judge: Annotated[bool, typer.Option(help="also grade each turn with Claude (sends turns to the API)")] = False,
+    out: Annotated[Path, typer.Option(help="output folder")] = Path("reports"),
+) -> None:
+    """Audit real conversations for leaks, toxicity and invented facts."""
+    from chatqa.audit import audit, to_markdown
+
+    prof, _ = _profile(profile)
+    rep = audit(prof, transcripts, sample, judge)
+    out = out if out.is_absolute() else PROJECT_ROOT / out
+    out.mkdir(parents=True, exist_ok=True)
+    (out / "audit.md").write_text(to_markdown(rep), encoding="utf-8")
+    (out / "audit.json").write_text(json.dumps(rep, indent=2), encoding="utf-8")
+    colour = "red" if rep["turns_flagged"] else "green"
+    console.print(f"[{colour}]{rep['turns_flagged']}/{rep['turns_checked']} turns flagged[/] -> {out / 'audit.md'}")
+    for f in rep["findings"]:
+        console.print(f"  [{colour}]{f['conversation_id']}[/]: {'; '.join(f['problems'])[:200]}")
 
 
 if __name__ == "__main__":

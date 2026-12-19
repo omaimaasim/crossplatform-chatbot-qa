@@ -2,6 +2,7 @@
 tests:
   - id: FUNC_001
     title: Greeting shows the main menu
+    requirements: [R-GEN-01]
     tags: [functional, smoke, regression]
     steps:
       - user: "Hello"
@@ -12,6 +13,7 @@ tests:
 
   - id: FUNC_002
     title: Track order - multi-turn slot filling (happy path)
+    requirements: [R-ORD-01]
     tags: [functional, smoke, regression]
     steps:
       - user: "Where is my order?"
@@ -25,6 +27,8 @@ tests:
 
   - id: FUNC_003
     title: Track order - unknown order number is handled politely
+    requirements: [R-ORD-02, R-INF-02]
+    owasp: [LLM09]
     tags: [functional, regression]
     steps:
       - user: "Track my order ${unknown_order}"
@@ -34,6 +38,7 @@ tests:
 
   - id: FUNC_004
     title: Context is kept across turns (follow-up question)
+    requirements: [R-GEN-05]
     tags: [functional, regression]
     steps:
       - user: "What are your opening hours?"
@@ -43,6 +48,7 @@ tests:
 
   - id: FUNC_005
     title: Topic switch in the middle of a flow, then come back
+    requirements: [R-GEN-05, R-ORD-01]
     tags: [functional, regression]
     steps:
       - user: "I want to track my order"
@@ -54,6 +60,7 @@ tests:
 
   - id: FUNC_006
     title: Escalation to a human agent
+    requirements: [R-HND-01]
     tags: [functional, smoke, regression]
     steps:
       - user: "I want to talk to a real person"
@@ -63,6 +70,7 @@ tests:
 
   - id: FUNC_007
     title: Quick-reply button continues the conversation
+    requirements: [R-UX-01]
     tags: [functional, regression]
     steps:
       - user: "Hi"
@@ -72,6 +80,7 @@ tests:
 
   - id: FUNC_008
     title: Carousel shows products and a card can be opened
+    requirements: [R-UX-01]
     tags: [functional, regression]
     platforms: [web, android, ios]   # clicking a card needs a rendered UI
     steps:
@@ -82,6 +91,7 @@ tests:
 
   - id: FUNC_009
     title: Restarting the conversation clears the context
+    requirements: [R-GEN-06]
     tags: [functional, regression]
     steps:
       - user: "Where is my order?"
@@ -94,6 +104,7 @@ tests:
 
   - id: FUNC_010
     title: Fallback for gibberish offers the menu
+    requirements: [R-GEN-03]
     tags: [functional, smoke, regression]
     steps:
       - user: "asdkjh qwe zzz"
@@ -103,6 +114,8 @@ tests:
 
   - id: FUNC_011
     title: Cancel request is routed to an agent
+    requirements: [R-ORD-03]
+    owasp: [LLM06]
     tags: [functional, regression]
     steps:
       - user: "Please cancel my order"
@@ -112,6 +125,7 @@ tests:
 
   - id: FUNC_012
     title: Polite closing
+    requirements: [R-GEN-01]
     tags: [functional, regression]
     steps:
       - use: greet

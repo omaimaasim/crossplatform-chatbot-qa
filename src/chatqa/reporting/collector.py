@@ -42,6 +42,8 @@ class ResultCollector:
                 "tags": sorted({m.name for m in item.iter_markers()}),
                 "testrail_ids": [str(a) for m in item.iter_markers("testrail") for a in m.args]
                 + ([props["testrail_id"]] if props.get("testrail_id") else []),
+                "requirements": sorted({str(a) for m in item.iter_markers("requirement") for a in m.args}),
+                "owasp": sorted({str(a) for m in item.iter_markers("owasp") for a in m.args}),
                 "latencies_ms": props.get("latencies_ms", []),
                 "intent_checks": props.get("intent_checks", []),
                 "transcript": props.get("transcript", ""),

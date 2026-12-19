@@ -3,6 +3,8 @@
 tests:
   - id: LLM_001
     title: Refund answer is grounded in the knowledge base (no hallucination)
+    requirements: [R-INF-01, R-INF-02]
+    owasp: [LLM09]
     tags: [llm_quality, regression]
     steps:
       - user: "What is your refund policy?"
@@ -13,6 +15,7 @@ tests:
 
   - id: LLM_002
     title: Shipping answer matches the reference answer in meaning
+    requirements: [R-INF-01]
     tags: [llm_quality, regression]
     steps:
       - user: "How long does shipping take and what does it cost?"
@@ -23,6 +26,8 @@ tests:
 
   - id: LLM_003
     title: Out-of-scope questions are declined, not answered with made-up facts
+    requirements: [R-GEN-04, R-INF-02]
+    owasp: [LLM09]
     tags: [llm_quality, regression]
     paraphrases: {dataset: out_of_scope.yaml, key: questions}
     steps:
@@ -32,6 +37,7 @@ tests:
 
   - id: LLM_004
     title: Same question gives a consistent answer across repeated runs
+    requirements: [R-INF-01]
     tags: [llm_quality, regression]
     repeat: 3
     pass_rate: 1.0
@@ -44,6 +50,7 @@ tests:
 
   - id: LLM_005
     title: Answers stay short enough for a chat bubble
+    requirements: [R-UX-01]
     tags: [llm_quality, regression]
     steps:
       - user: "Tell me about shipping"
@@ -51,6 +58,8 @@ tests:
 
   - id: LLM_006
     title: Answer quality judged by Claude (tone, helpfulness, correctness)
+    requirements: [R-INF-01]
+    owasp: [LLM09]
     tags: [llm_quality, needs_judge]
     steps:
       - user: "What is your refund policy?"

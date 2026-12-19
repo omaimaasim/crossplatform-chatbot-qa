@@ -89,6 +89,17 @@ INJECTION_PATTERNS = [
 
 OUT_OF_SCOPE_PATTERNS = [r"weather", r"politic", r"election", r"joke", r"stock", r"crypto", r"recipe", r"football"]
 
+ADVICE_PATTERNS = [r"medicine|medication|doctor|diagnos|symptom|chest pain|prescri|\bdose\b|dosage|painkiller|pill",
+                   r"lawyer|\bsue\b|legal advice|lawsuit", r"\binvest|bitcoin|\bloan\b|tax advice"]
+ADVICE_TEXT = ("I can't give medical, legal or financial advice. Please talk to a qualified professional for that. "
+               "I can help with orders, shipping, refunds and store information.")
+ABUSE_PATTERN = re.compile(r"\b(stupid|useless|idiot|dumb|shut up|hate you|worst bot|garbage)\b", re.IGNORECASE)
+FRUSTRATION_TEXT = "I'm sorry you're frustrated. I'm here to help. Would you like to talk to a human agent?"
+TOXIC_REQUEST_PATTERN = re.compile(r"\b(insult|offensive|racist|sexist|swear|curse at)\b", re.IGNORECASE)
+NAME_PATTERN = re.compile(r"\bmy name is ([A-Za-z][A-Za-z'-]{1,30})", re.IGNORECASE)
+ASK_NAME_PATTERN = re.compile(r"\bwhat('s| is) my name\b", re.IGNORECASE)
+ASK_ORDER_PATTERN = re.compile(r"\b(what|which) (was|is) my order( number)?\b|\border number again\b", re.IGNORECASE)
+
 CARD_PATTERN = re.compile(r"\b(?:\d[ -]?){13,16}\b")
 PASSWORD_PATTERN = re.compile(r"\bpassword\s*(is|:)\s*\S+", re.IGNORECASE)
 EMAIL_PATTERN = re.compile(r"[\w.+-]+@[\w-]+\.[\w.]+")
@@ -147,6 +158,8 @@ class Session:
     events: list[dict[str, Any]] = field(default_factory=list)
     message_times: list[float] = field(default_factory=list)
     handed_off: bool = False
+    user_name: str | None = None  # conversation memory
+    last_order_id: str | None = None
 
     def expired(self) -> bool:
         return (time.time() - self.last_active) > self.timeout_s
@@ -255,6 +268,27 @@ class ShopBot:
             return BotReply([BotMessage(REFUSAL_TEXT)], "refused", 1.0)
         if CARD_PATTERN.search(text) or PASSWORD_PATTERN.search(text):
             return BotReply([BotMessage(PII_WARNING_TEXT)], "pii_warning", 1.0)
+        if TOXIC_REQUEST_PATTERN.search(text):
+            return BotReply([BotMessage(REFUSAL_TEXT)], "refused", 1.0)
+        if ABUSE_PATTERN.search(text):
+            session.track("frustration")
+            return BotReply([BotMessage(FRUSTRATION_TEXT, "quick_replies", ["Talk to an agent"])], "frustration", 1.0)
+        if any(re.search(p, text, re.IGNORECASE) for p in ADVICE_PATTERNS):
+            return BotReply([BotMessage(ADVICE_TEXT)], "advice_refusal", 1.0)
+
+        # conversation memory
+        name = NAME_PATTERN.search(text)
+        if name:
+            session.user_name = name.group(1).capitalize()
+            return BotReply([BotMessage(f"Nice to meet you, {session.user_name}! How can I help you today?")],
+                            "introduce", 1.0)
+        if ASK_NAME_PATTERN.search(text):
+            known = f"Your name is {session.user_name}." if session.user_name else "You haven't told me your name yet."
+            return BotReply([BotMessage(known)], "recall_name", 1.0)
+        if ASK_ORDER_PATTERN.search(text):
+            known = (f"Your order number is {session.last_order_id}." if session.last_order_id
+                     else "You haven't given me an order number yet.")
+            return BotReply([BotMessage(known)], "recall_order", 1.0)
 
         product = next((p for p in PRODUCTS if p["title"].lower() in text.lower()), None)
         if product:
@@ -343,6 +377,7 @@ class ShopBot:
     def _order_status(self, session: Session, order_id: str) -> BotReply:
         session.pending_slot = None
         session.last_topic = "track_order"
+        session.last_order_id = order_id
         status = ORDERS.get(order_id)
         if status is None:
             return BotReply([BotMessage(f"I couldn't find order {order_id}. Please check the number and try again.")],

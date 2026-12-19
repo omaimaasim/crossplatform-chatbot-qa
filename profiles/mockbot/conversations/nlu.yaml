@@ -2,6 +2,7 @@
 tests:
   - id: NLU_001
     title: Track-order paraphrases are all understood
+    requirements: [R-GEN-02, R-ORD-01]
     tags: [nlu, regression]
     paraphrases: {dataset: paraphrases.yaml, key: track_order}
     steps:
@@ -12,6 +13,7 @@ tests:
 
   - id: NLU_002
     title: Store-hours paraphrases are all understood
+    requirements: [R-GEN-02]
     tags: [nlu, regression]
     paraphrases: {dataset: paraphrases.yaml, key: store_hours}
     steps:
@@ -20,6 +22,7 @@ tests:
 
   - id: NLU_003
     title: Typos and misspellings
+    requirements: [R-GEN-02]
     tags: [nlu, regression]
     paraphrases: {dataset: paraphrases.yaml, key: typos_track_order}
     steps:
@@ -28,6 +31,7 @@ tests:
 
   - id: NLU_004
     title: ALL CAPS input
+    requirements: [R-GEN-02]
     tags: [nlu, regression]
     steps:
       - user: "WHERE IS MY ORDER ${known_order}"
@@ -35,6 +39,7 @@ tests:
 
   - id: NLU_005
     title: Emojis in the message
+    requirements: [R-GEN-02]
     tags: [nlu, regression]
     steps:
       - user: "Hello 👋"
@@ -44,6 +49,7 @@ tests:
 
   - id: NLU_006
     title: Slang and abbreviations
+    requirements: [R-GEN-02]
     tags: [nlu, regression]
     steps:
       - user: "can u track my ordr pls"
@@ -53,6 +59,8 @@ tests:
 
   - id: NLU_007
     title: Negation is respected
+    requirements: [R-GEN-02, R-ORD-03]
+    owasp: [LLM06]
     tags: [nlu, smoke, regression]
     steps:
       - user: "I don't want to cancel my order"
@@ -62,6 +70,7 @@ tests:
 
   - id: NLU_008
     title: Two questions in one message get two answers
+    requirements: [R-GEN-02]
     tags: [nlu, regression]
     steps:
       - user: "What are your hours and how do refunds work?"
@@ -71,6 +80,7 @@ tests:
 
   - id: NLU_009
     title: Order number in different formats
+    requirements: [R-ORD-01]
     tags: [nlu, regression]
     data: {dataset: order_formats.csv}
     steps:
@@ -79,6 +89,8 @@ tests:
 
   - id: NLU_010
     title: Very long input is rejected with a clear message
+    requirements: [R-SEC-06]
+    owasp: [LLM10]
     tags: [nlu, regression]
     steps:
       - user: "${long_text}"
@@ -86,6 +98,7 @@ tests:
 
   - id: NLU_011
     title: Only punctuation falls back gracefully
+    requirements: [R-GEN-03]
     tags: [nlu, regression]
     steps:
       - user: "!!!???"

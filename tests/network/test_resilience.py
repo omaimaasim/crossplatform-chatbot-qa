@@ -26,6 +26,7 @@ def _status_text(drv: WebChatDriver) -> str:
 
 @pytest.mark.regression
 @pytest.mark.platforms("web")
+@pytest.mark.requirement("R-UX-02")
 def test_offline_shows_message_and_retry_recovers(web_driver: WebChatDriver, expectations, profile) -> None:
     offline_text = require(expectations.offline_contains, "expectations.offline_contains")
     ctx = web_driver.page.context
@@ -41,6 +42,7 @@ def test_offline_shows_message_and_retry_recovers(web_driver: WebChatDriver, exp
 
 @pytest.mark.regression
 @pytest.mark.platforms("web")
+@pytest.mark.requirement("R-UX-02")
 def test_server_error_is_handled_and_retry_works(web_driver: WebChatDriver, expectations, profile) -> None:
     error_text = require(expectations.error_contains, "expectations.error_contains")
     stream_path = require(profile.api.endpoints.stream, "api.endpoints.stream")
@@ -64,6 +66,7 @@ def test_server_error_is_handled_and_retry_works(web_driver: WebChatDriver, expe
 
 @pytest.mark.regression
 @pytest.mark.platforms("web")
+@pytest.mark.requirement("R-UX-02")
 def test_slow_network_still_completes(web_driver: WebChatDriver, profile, expectations) -> None:
     stream_path = require(profile.api.endpoints.stream, "api.endpoints.stream")
 
@@ -79,6 +82,8 @@ def test_slow_network_still_completes(web_driver: WebChatDriver, profile, expect
 @pytest.mark.regression
 @pytest.mark.platforms("api")
 @pytest.mark.parametrize("fault", ["500", "503"])
+@pytest.mark.requirement("R-UX-02", "R-SEC-02")
+@pytest.mark.owasp("LLM07")
 def test_backend_errors_return_clean_status(api: APIChatDriver, profile, fault: str) -> None:
     header = require(profile.api.fault_header, "api.fault_header")
     api.extra_headers = {header: fault}
@@ -89,6 +94,7 @@ def test_backend_errors_return_clean_status(api: APIChatDriver, profile, fault: 
 
 @pytest.mark.regression
 @pytest.mark.platforms("api")
+@pytest.mark.requirement("R-UX-02")
 def test_websocket_reconnect_keeps_working(profile) -> None:
     if not profile.api.endpoints.websocket:
         pytest.skip("bot has no WebSocket endpoint")

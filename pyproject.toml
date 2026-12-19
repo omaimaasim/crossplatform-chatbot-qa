@@ -55,6 +55,9 @@ testpaths = ["tests", "framework_tests"]
 pythonpath = ["src", "."]
 addopts = "-ra --strict-markers"
 markers = [
+    "requirement(*ids): requirement ids from the profile requirements.yaml that this test covers",
+    "owasp(*ids): OWASP Top 10 for LLM applications risks this test covers (LLM01..LLM10)",
+    "testrail(*case_ids): TestRail case ids",
     "smoke: fast critical-path checks (every build)",
     "regression: full regression suite (nightly)",
     "sanity: quick checks after a fix",

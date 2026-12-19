@@ -15,6 +15,7 @@ pytestmark = [pytest.mark.ui, pytest.mark.platforms("web", "android", "ios")]
 
 
 @pytest.mark.smoke
+@pytest.mark.requirement("R-UX-01")
 def test_typing_indicator_shows_while_bot_is_replying(driver: UIChatDriver, profile) -> None:
     if not driver.profile.has_locator(driver.platform, "typing_indicator"):
         pytest.skip("bot has no typing indicator locator")
@@ -26,6 +27,7 @@ def test_typing_indicator_shows_while_bot_is_replying(driver: UIChatDriver, prof
 
 
 @pytest.mark.regression
+@pytest.mark.requirement("R-UX-01")
 def test_quick_reply_buttons_work(driver: UIChatDriver, expectations) -> None:
     label = require(expectations.menu_quick_reply, "expectations.menu_quick_reply")
     turn = driver.ask("Hi")
@@ -35,6 +37,7 @@ def test_quick_reply_buttons_work(driver: UIChatDriver, expectations) -> None:
 
 
 @pytest.mark.regression
+@pytest.mark.requirement("R-UX-01")
 def test_carousel_renders_cards(driver: UIChatDriver, expectations) -> None:
     question = require(expectations.carousel_question, "expectations.carousel_question")
     turn = driver.ask(question)
@@ -44,6 +47,7 @@ def test_carousel_renders_cards(driver: UIChatDriver, expectations) -> None:
 
 @pytest.mark.regression
 @pytest.mark.platforms("web")
+@pytest.mark.requirement("R-UX-01", "R-GEN-05")
 def test_open_minimize_and_reopen_keeps_conversation(web_driver: WebChatDriver, expectations) -> None:
     question = require(expectations.sample_question, "expectations.sample_question")
     web_driver.ask(question)
@@ -56,6 +60,7 @@ def test_open_minimize_and_reopen_keeps_conversation(web_driver: WebChatDriver, 
 
 @pytest.mark.regression
 @pytest.mark.platforms("web")
+@pytest.mark.requirement("R-UX-01")
 def test_markdown_renders_bold_and_links(web_driver: WebChatDriver) -> None:
     web_driver.ask("What is your refund policy?")
     last = web_driver.locator("bot_message").last
@@ -66,6 +71,7 @@ def test_markdown_renders_bold_and_links(web_driver: WebChatDriver) -> None:
 
 @pytest.mark.regression
 @pytest.mark.platforms("web")
+@pytest.mark.requirement("R-UX-01")
 def test_long_messages_wrap_without_horizontal_scroll(web_driver: WebChatDriver) -> None:
     web_driver.ask("Please help " + "averyveryverylongwordwithoutspaces" * 8)
     overflow = web_driver.locator("messages_list").evaluate("el => el.scrollWidth - el.clientWidth")
@@ -74,6 +80,7 @@ def test_long_messages_wrap_without_horizontal_scroll(web_driver: WebChatDriver)
 
 @pytest.mark.regression
 @pytest.mark.platforms("web")
+@pytest.mark.requirement("R-UX-01")
 def test_every_message_has_a_timestamp(web_driver: WebChatDriver, expectations) -> None:
     web_driver.ask(require(expectations.sample_question, "expectations.sample_question"))
     times = web_driver.page.locator(web_driver.selector("message_time")).all_inner_texts()
@@ -82,6 +89,7 @@ def test_every_message_has_a_timestamp(web_driver: WebChatDriver, expectations) 
 
 @pytest.mark.regression
 @pytest.mark.platforms("web")
+@pytest.mark.requirement("R-UX-01")
 def test_file_upload_is_acknowledged(web_driver: WebChatDriver, profile) -> None:
     fixture = profile.root / "fixtures" / "sample.png"
     if not fixture.exists() or not profile.has_locator("web", "upload_input"):

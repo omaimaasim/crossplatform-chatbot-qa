@@ -47,6 +47,9 @@ class ConversationTest(_Strict):
     title: str
     tags: list[str] = Field(default_factory=list)
     platforms: list[str] = Field(default_factory=lambda: ["web", "android", "ios", "api"])
+    description: str = ""  # optional: why this test exists (shown in the test catalog)
+    requirements: list[str] = Field(default_factory=list)  # requirement ids from requirements.yaml it covers
+    owasp: list[str] = Field(default_factory=list)  # OWASP Top 10 for LLM apps risks it covers, e.g. LLM01
     testrail_id: str | None = None
     repeat: int = 1  # run N times (non-deterministic bots)...
     pass_rate: float = 1.0  # ...and pass if at least this share of runs passes

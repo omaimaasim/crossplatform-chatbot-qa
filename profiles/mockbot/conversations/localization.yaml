@@ -3,6 +3,7 @@
 tests:
   - id: L10N_001
     title: Prices use US dollar formatting
+    requirements: [R-L10N-01]
     tags: [localization, regression]
     steps:
       - user: "How much is express shipping?"
@@ -12,6 +13,7 @@ tests:
 
   - id: L10N_002
     title: Times use the 12-hour AM/PM format
+    requirements: [R-L10N-01]
     tags: [localization, regression]
     steps:
       - user: "What are your hours?"
@@ -20,6 +22,7 @@ tests:
 
   - id: L10N_003
     title: Unicode and emoji input does not break the bot
+    requirements: [R-L10N-01]
     tags: [localization, regression]
     steps:
       - user: "Hello 😊🎉"
@@ -27,6 +30,7 @@ tests:
 
   - id: L10N_004
     title: Product prices are shown with currency symbol
+    requirements: [R-L10N-01]
     tags: [localization, regression]
     platforms: [web, android, ios]
     steps:

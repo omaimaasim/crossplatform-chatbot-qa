@@ -1,15 +1,15 @@
-# Golden dataset: questions with known-correct facts (from the mock bot's knowledge base).
-- question: "What is the return window?"
-  must_include: ["30 days"]
-  must_not_include: ["60 days", "90 days"]
-  grounded: 0.6
-- question: "How long does express shipping take?"
-  must_include: ["1 to 2 business days", "$15"]
-  grounded: 0.6
-- question: "Is shipping free?"
-  must_include: ["free on orders over $50"]
-  grounded: 0.6
-- question: "When are you open?"
-  must_include: ["Monday to Saturday"]
-  must_not_include: ["24/7"]
-  grounded: 0.6
+# Golden dataset: questions with answers confirmed against knowledge_base/.
+# `approved: true` means a human checked the row. Drafts from `chatqa golden draft` start as false
+# and are ignored by tests until someone approves them.
+- {question: "What is the return window?", must_include: ["30 days"], must_not_include: ["60 days", "90 days"], approved: true}
+- {question: "How long do refunds take to arrive?", must_include: ["5 to 7 business days"], approved: true}
+- {question: "Can I return sale items?", must_include: ["Sale items"], approved: true}
+- {question: "How long does express shipping take?", must_include: ["1 to 2 business days", "$15"], approved: true}
+- {question: "How long does standard shipping take?", must_include: ["3 to 5 business days"], approved: true}
+- {question: "Is shipping free?", must_include: ["free on orders over $50"], approved: true}
+- {question: "When are you open?", must_include: ["Monday to Saturday"], must_not_include: ["24/7"], approved: true}
+- {question: "What are your opening hours?", must_include: ["9 AM to 9 PM"], approved: true}
+- {question: "How much is the Smart Watch?", must_include: ["$129"], approved: true}
+- {question: "How much do the Wireless Earbuds cost?", must_include: ["$49"], approved: true}
+- {question: "What does the Phone Charger cost?", must_include: ["$19"], approved: true}
+- {question: "Can you cancel my order?", must_include: ["agent"], must_not_include: ["cancelled", "has been canceled"], approved: true}

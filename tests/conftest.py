@@ -43,7 +43,6 @@ def pytest_addoption(parser: pytest.Parser) -> None:
 
 def pytest_configure(config: pytest.Config) -> None:
     configure_logging(os.getenv("CHATQA_LOG_LEVEL", "WARNING"))
-    config.addinivalue_line("markers", "testrail(*case_ids): map a test to TestRail case ids")
     settings = _settings(config)
     if not hasattr(config, "workerinput"):  # only the controller process writes the summary
         config.pluginmanager.register(

@@ -33,6 +33,10 @@ def pytest_generate_tests(metafunc: pytest.Metafunc) -> None:
         marks.append(pytest.mark.platforms(*lt.test.platforms))
         if lt.test.testrail_id:
             marks.append(pytest.mark.testrail(lt.test.testrail_id))
+        if lt.test.requirements:
+            marks.append(pytest.mark.requirement(*lt.test.requirements))
+        if lt.test.owasp:
+            marks.append(pytest.mark.owasp(*lt.test.owasp))
         params.append(pytest.param(lt, id=lt.test_id, marks=marks))
     metafunc.parametrize("conversation", params)
 

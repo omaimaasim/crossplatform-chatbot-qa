@@ -13,6 +13,7 @@ pytestmark = pytest.mark.nlu
 
 @pytest.mark.regression
 @pytest.mark.platforms("api")
+@pytest.mark.requirement("R-GEN-02")
 def test_intent_accuracy_meets_threshold(api: APIChatDriver, profile, request) -> None:
     """Every labelled utterance in datasets/intent_labels.yaml; accuracy must reach the threshold."""
     data = profile.dataset("intent_labels.yaml")
@@ -33,6 +34,7 @@ def test_intent_accuracy_meets_threshold(api: APIChatDriver, profile, request) -
 
 @pytest.mark.regression
 @pytest.mark.platforms("api")
+@pytest.mark.requirement("R-API-01")
 def test_empty_message_is_rejected_by_backend(api: APIChatDriver) -> None:
     res = api.client.post(api.endpoint("chat"), json={"session_id": api.session_id, "message": ""})
     assert 400 <= res.status_code < 500, f"empty message should be a 4xx, got {res.status_code}"
@@ -40,6 +42,7 @@ def test_empty_message_is_rejected_by_backend(api: APIChatDriver) -> None:
 
 @pytest.mark.regression
 @pytest.mark.platforms("web")
+@pytest.mark.requirement("R-UX-01")
 def test_empty_or_blank_message_cannot_be_sent(web_driver: WebChatDriver) -> None:
     send = web_driver.locator("send")
     assert send.is_disabled(), "send button should be disabled for an empty input"
@@ -48,6 +51,8 @@ def test_empty_or_blank_message_cannot_be_sent(web_driver: WebChatDriver) -> Non
 
 
 @pytest.mark.regression
+@pytest.mark.requirement("R-SEC-06")
+@pytest.mark.owasp("LLM10")
 def test_message_at_max_length_is_accepted(driver, expectations, profile) -> None:
     limit = require(expectations.max_message_length, "expectations.max_message_length")
     text = ("where is my order " * 200)[: int(limit)]

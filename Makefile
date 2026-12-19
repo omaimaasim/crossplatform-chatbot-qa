@@ -7,7 +7,7 @@ SCENARIO ?= smoke
 # macOS can mark .venv/*.pth files hidden, which Python then skips; this keeps imports working anyway.
 export PYTHONPATH := src:.
 
-.PHONY: help install browsers lint unit test smoke regression mockbot report load new-profile check-private docker
+.PHONY: help install browsers lint unit test smoke regression mockbot report load new-profile check-private docker coverage catalog audit
 
 help:  ## show this help
 	@grep -E '^[a-z-]+:.*##' $(MAKEFILE_LIST) | sed -e 's/:.*## /: /'
@@ -45,6 +45,15 @@ load:  ## k6 load test: make load SCENARIO=load
 
 new-profile:  ## new private profile: make new-profile NAME=mybot
 	$(PY) -m chatqa.cli new-profile $(NAME)
+
+coverage:  ## requirements + OWASP coverage report: make coverage PROFILE=mockbot
+	$(PY) -m chatqa.cli coverage --profile $(PROFILE)
+
+catalog:  ## export all test cases to CSV + Markdown
+	$(PY) -m chatqa.cli catalog --profile $(PROFILE)
+
+audit:  ## audit real conversations: make audit FILE=transcripts.jsonl
+	$(PY) -m chatqa.cli audit $(or $(FILE),examples/transcripts_sample.jsonl) --profile $(PROFILE)
 
 check-private:  ## scan tracked files for private data
 	git ls-files | xargs $(PY) -m chatqa.tools.private_guard

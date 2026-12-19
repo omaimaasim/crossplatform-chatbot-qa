@@ -1,0 +1,4 @@
+# What the bot must do, as confirmed with its owner. Link tests with `requirements: [ID]`, then run
+# `chatqa coverage --profile <name>` to see what is covered, passing, failing or untested.
+requirements:
+  - {id: R-001, title: "TODO: confirmed requirement", priority: high, area: functional}

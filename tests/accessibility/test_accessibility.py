@@ -25,6 +25,7 @@ def _violations(drv: WebChatDriver) -> list[str]:
 
 @pytest.mark.smoke
 @pytest.mark.regression
+@pytest.mark.requirement("R-UX-03")
 def test_no_serious_axe_violations_with_chat_open(web_driver: WebChatDriver) -> None:
     web_driver.ask("Hi")
     problems = _violations(web_driver)
@@ -32,6 +33,7 @@ def test_no_serious_axe_violations_with_chat_open(web_driver: WebChatDriver) -> 
 
 
 @pytest.mark.regression
+@pytest.mark.requirement("R-UX-03")
 def test_no_serious_axe_violations_in_dark_mode(web_driver: WebChatDriver) -> None:
     web_driver.page.emulate_media(color_scheme="dark")
     web_driver.ask("Hi")
@@ -40,6 +42,7 @@ def test_no_serious_axe_violations_in_dark_mode(web_driver: WebChatDriver) -> No
 
 
 @pytest.mark.regression
+@pytest.mark.requirement("R-UX-03")
 def test_chat_works_with_keyboard_only(web_driver: WebChatDriver) -> None:
     page = web_driver.page
     web_driver.close_chat()
@@ -55,12 +58,14 @@ def test_chat_works_with_keyboard_only(web_driver: WebChatDriver) -> None:
 
 
 @pytest.mark.regression
+@pytest.mark.requirement("R-UX-03")
 def test_new_messages_are_announced_to_screen_readers(web_driver: WebChatDriver) -> None:
     live = web_driver.locator("messages_list").get_attribute("aria-live")
     assert live in ("polite", "assertive"), f"messages container needs aria-live, has {live!r}"
 
 
 @pytest.mark.regression
+@pytest.mark.requirement("R-UX-03")
 def test_controls_have_names_and_touch_size(web_driver: WebChatDriver) -> None:
     """WCAG 2.5.8: targets at least 24x24 CSS px; every button has an accessible name."""
     web_driver.ask("Hi")

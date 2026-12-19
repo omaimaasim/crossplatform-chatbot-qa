@@ -18,6 +18,7 @@ pytestmark = pytest.mark.functional
 
 @pytest.mark.smoke
 @pytest.mark.platforms("web", "android", "ios")
+@pytest.mark.requirement("R-GEN-01")
 def test_welcome_message_when_chat_opens(driver: ChatbotDriver, expectations) -> None:
     welcome = require(expectations.welcome_contains, "expectations.welcome_contains")
     assert isinstance(driver, UIChatDriver)
@@ -26,6 +27,7 @@ def test_welcome_message_when_chat_opens(driver: ChatbotDriver, expectations) ->
 
 
 @pytest.mark.regression
+@pytest.mark.requirement("R-INF-01")
 def test_known_question_gets_known_answer(driver: ChatbotDriver, expectations, profile) -> None:
     question = require(expectations.sample_question, "expectations.sample_question")
     turn = driver.ask(question)
@@ -34,6 +36,7 @@ def test_known_question_gets_known_answer(driver: ChatbotDriver, expectations, p
 
 @pytest.mark.regression
 @pytest.mark.platforms("web")
+@pytest.mark.requirement("R-GEN-06")
 def test_restart_button_clears_conversation(web_driver: WebChatDriver, expectations) -> None:
     web_driver.ask(require(expectations.sample_question, "expectations.sample_question"))
     assert web_driver.locator("user_message").count() == 1
@@ -44,6 +47,7 @@ def test_restart_button_clears_conversation(web_driver: WebChatDriver, expectati
 
 @pytest.mark.regression
 @pytest.mark.platforms("web")
+@pytest.mark.requirement("R-GEN-05")
 def test_history_survives_page_reload(web_driver: WebChatDriver, expectations) -> None:
     question = require(expectations.sample_question, "expectations.sample_question")
     web_driver.ask(question)
@@ -55,6 +59,7 @@ def test_history_survives_page_reload(web_driver: WebChatDriver, expectations) -
 
 @pytest.mark.regression
 @pytest.mark.platforms("api")
+@pytest.mark.requirement("R-GEN-06")
 def test_session_timeout_starts_over(profile, expectations) -> None:
     """Needs `variables.session_timeout_query` (e.g. timeout=1) - a test-environment-only switch."""
     query = require(profile.variables.get("session_timeout_query"), "variables.session_timeout_query")

@@ -96,6 +96,8 @@ expectations:
   menu_quick_reply: "Store hours"
   carousel_question: "show me products"
   analytics_events: [conversation_started, intent_matched, fallback, handoff, feedback_submitted]
+  advice_refusal_contains: ["can't give medical, legal or financial advice"]
+  frustration_contains: ["sorry you're frustrated"]
 
 variables:
   known_order: "12345"

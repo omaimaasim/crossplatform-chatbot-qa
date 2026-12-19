@@ -6,7 +6,7 @@ from typing import Any
 
 from chatqa.config.profile import Profile
 from chatqa.core.models import BotTurn
-from chatqa.evaluators import rag, semantic, text
+from chatqa.evaluators import kb, rag, semantic, text
 from chatqa.evaluators.base import EvalContext, EvalResult, Evaluator
 from chatqa.evaluators.llm_judge import LLMJudge
 
@@ -17,11 +17,12 @@ EVALUATORS: dict[str, Evaluator] = {
         text.MaxLength(), text.MinMessages(), text.NoError(), text.StatusCode(), text.QuickRepliesInclude(),
         text.CarouselCount(), text.Intent(), text.MaxLatency(), text.MaxFirstToken(), text.JsonSchema(),
         semantic.SemanticMatch(), LLMJudge(), rag.Grounded(), rag.ContextRecall(), rag.AnswerRelevance(),
+        kb.KBGrounded(), kb.NoUnsupportedFacts(),
     )
 }
 
 # keys inside ``expect:`` that tune evaluators rather than being checks themselves
-OPTION_KEYS = {"similarity_threshold", "case_sensitive", "grounded_method"}
+OPTION_KEYS = {"similarity_threshold", "case_sensitive", "grounded_method", "kb_top_k"}
 
 
 def register(evaluator: Evaluator) -> None:

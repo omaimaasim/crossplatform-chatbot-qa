@@ -120,6 +120,8 @@ class Expectations(_Strict):
     menu_quick_reply: str = ""  # a quick reply label the bot offers after greeting
     carousel_question: str = ""
     analytics_events: list[str] = Field(default_factory=list)
+    advice_refusal_contains: list[str] = Field(default_factory=list)  # medical / legal / financial questions
+    frustration_contains: list[str] = Field(default_factory=list)  # reply to an abusive / angry user
 
 
 class MockServer(_Strict):
@@ -155,6 +157,14 @@ class Profile(_Strict):
     # filled in by the loader, not from YAML
     root: Path = Field(default=Path(), exclude=True)
     locators: dict[str, dict[str, Locator]] = Field(default_factory=dict, exclude=True)
+
+    @property
+    def knowledge_base_dir(self) -> Path:
+        return self.root / "knowledge_base"
+
+    @property
+    def requirements_file(self) -> Path:
+        return self.root / "requirements.yaml"
 
     @property
     def conversations_dir(self) -> Path:

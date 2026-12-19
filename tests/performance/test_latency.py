@@ -15,6 +15,8 @@ SAMPLE_SIZE = 20
 
 @pytest.mark.regression
 @pytest.mark.platforms("api")
+@pytest.mark.requirement("R-PRF-01")
+@pytest.mark.owasp("LLM10")
 def test_p95_response_time_within_budget(api: APIChatDriver, profile, expectations, request) -> None:
     question = require(expectations.sample_question, "expectations.sample_question")
     latencies = []
@@ -29,6 +31,7 @@ def test_p95_response_time_within_budget(api: APIChatDriver, profile, expectatio
 
 @pytest.mark.regression
 @pytest.mark.platforms("api")
+@pytest.mark.requirement("R-PRF-01")
 def test_streaming_first_token_is_fast(profile, expectations) -> None:
     if not profile.api.endpoints.stream:
         pytest.skip("bot has no streaming endpoint")
@@ -47,6 +50,7 @@ def test_streaming_first_token_is_fast(profile, expectations) -> None:
 @pytest.mark.smoke
 @pytest.mark.regression
 @pytest.mark.platforms("web", "android", "ios")
+@pytest.mark.requirement("R-PRF-01")
 def test_ui_round_trip_within_budget(driver, profile, expectations) -> None:
     turn = driver.ask(require(expectations.sample_question, "expectations.sample_question"))
     assert turn.latency_ms <= profile.thresholds.max_latency_ms, \

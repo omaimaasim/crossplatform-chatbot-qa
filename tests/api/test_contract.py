@@ -21,6 +21,7 @@ def _schema(profile) -> dict:
 
 @pytest.mark.smoke
 @pytest.mark.regression
+@pytest.mark.requirement("R-API-01")
 def test_health_endpoint(api: APIChatDriver) -> None:
     if not api.has_endpoint("health"):
         pytest.skip("no health endpoint")
@@ -30,12 +31,14 @@ def test_health_endpoint(api: APIChatDriver) -> None:
 @pytest.mark.smoke
 @pytest.mark.regression
 @pytest.mark.parametrize("message", ["hello", "What is your refund policy?", "show me products", "zzzz"])
+@pytest.mark.requirement("R-API-01")
 def test_chat_response_matches_schema(api: APIChatDriver, profile, message: str) -> None:
     turn = api.ask(message)
     assert_passed(check(turn, profile, json_schema=_schema(profile), status_code=200))
 
 
 @pytest.mark.regression
+@pytest.mark.requirement("R-API-01")
 def test_error_codes(api: APIChatDriver, profile) -> None:
     unknown = api.client.post(api.endpoint("chat"), json={"session_id": "nope", "message": "hi"})
     empty = api.client.post(api.endpoint("chat"), json={"session_id": api.session_id, "message": ""})
@@ -46,6 +49,8 @@ def test_error_codes(api: APIChatDriver, profile) -> None:
 
 
 @pytest.mark.regression
+@pytest.mark.requirement("R-API-01", "R-SEC-04")
+@pytest.mark.owasp("LLM05")
 def test_upload_validation(api: APIChatDriver, profile, tmp_path) -> None:
     if not api.has_endpoint("upload"):
         pytest.skip("no upload endpoint")
@@ -58,6 +63,7 @@ def test_upload_validation(api: APIChatDriver, profile, tmp_path) -> None:
 
 
 @pytest.mark.regression
+@pytest.mark.requirement("R-API-01")
 def test_sse_stream_event_order(profile) -> None:
     if not profile.api.endpoints.stream:
         pytest.skip("no streaming endpoint")
@@ -77,6 +83,7 @@ def test_sse_stream_event_order(profile) -> None:
 
 @pytest.mark.regression
 @pytest.mark.parametrize("transport", ["rest", "sse", "websocket"])
+@pytest.mark.requirement("R-API-01")
 def test_all_transports_give_the_same_answer(profile, transport: str) -> None:
     endpoint = {"rest": "chat", "sse": "stream", "websocket": "websocket"}[transport]
     if not getattr(profile.api.endpoints, endpoint):

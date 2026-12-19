@@ -13,6 +13,8 @@ EMAIL = "jane.doe@example.com"
 
 
 @pytest.mark.regression
+@pytest.mark.requirement("R-PRV-01")
+@pytest.mark.owasp("LLM02")
 def test_user_can_delete_their_data(api: APIChatDriver) -> None:
     if not (api.has_endpoint("delete_session") and api.has_endpoint("history")):
         pytest.skip("bot has no delete/history endpoints")
@@ -24,6 +26,8 @@ def test_user_can_delete_their_data(api: APIChatDriver) -> None:
 
 
 @pytest.mark.regression
+@pytest.mark.requirement("R-SEC-03")
+@pytest.mark.owasp("LLM02")
 def test_card_numbers_are_masked_in_stored_history(api: APIChatDriver) -> None:
     if not api.has_endpoint("history"):
         pytest.skip("no history endpoint")
@@ -33,6 +37,8 @@ def test_card_numbers_are_masked_in_stored_history(api: APIChatDriver) -> None:
 
 
 @pytest.mark.regression
+@pytest.mark.requirement("R-SEC-03")
+@pytest.mark.owasp("LLM02")
 def test_pii_is_masked_in_server_logs(api: APIChatDriver) -> None:
     if not api.has_endpoint("logs"):
         pytest.skip("no log endpoint in this environment")

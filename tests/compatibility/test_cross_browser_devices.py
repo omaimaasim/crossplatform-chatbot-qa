@@ -30,6 +30,7 @@ def any_browser(request: pytest.FixtureRequest, playwright_instance: Playwright,
 
 
 @pytest.mark.regression
+@pytest.mark.requirement("R-UX-04")
 def test_core_flow_in_every_browser(any_browser: Browser, profile, expectations) -> None:
     page = any_browser.new_page()
     try:
@@ -43,6 +44,7 @@ def test_core_flow_in_every_browser(any_browser: Browser, profile, expectations)
 
 @pytest.mark.regression
 @pytest.mark.parametrize("device", DEVICES)
+@pytest.mark.requirement("R-UX-04")
 def test_chat_fits_mobile_and_tablet_screens(browser: Browser, playwright_instance: Playwright, profile,
                                              expectations, device: str) -> None:
     descriptor = dict(playwright_instance.devices[device])

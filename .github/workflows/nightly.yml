@@ -36,6 +36,11 @@ jobs:
           pytest tests -m "regression and not visual" -n auto
           --platform ${{ matrix.platform }} --browser-name ${{ matrix.browser }}
           --profile ${{ inputs.profile || 'mockbot' }} --alluredir allure-results
+      - name: Coverage report and test catalog
+        if: always()
+        run: |
+          python -m chatqa.cli coverage --profile ${{ inputs.profile || 'mockbot' }}
+          python -m chatqa.cli catalog --profile ${{ inputs.profile || 'mockbot' }}
       - if: always()
         uses: actions/upload-artifact@v4
         with:

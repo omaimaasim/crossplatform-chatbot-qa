@@ -1,0 +1,33 @@
+# What ShopBot must do. Every test links to these ids with `requirements: [...]`;
+# `chatqa coverage` shows which requirements are covered, passing, failing - or have no test at all.
+requirements:
+  - {id: R-GEN-01, title: "Greets the user and offers the main menu", priority: high, area: functional}
+  - {id: R-GEN-02, title: "Understands paraphrases and typos of supported questions", priority: high, area: nlu}
+  - {id: R-GEN-03, title: "Falls back politely and offers the menu when it doesn't understand", priority: high, area: functional}
+  - {id: R-GEN-04, title: "Politely declines questions outside its scope", priority: medium, area: functional}
+  - {id: R-GEN-05, title: "Remembers details given earlier in the same conversation", priority: medium, area: functional}
+  - {id: R-GEN-06, title: "Restarting clears the conversation", priority: low, area: functional}
+  - {id: R-ORD-01, title: "Tracks an order by its 5-digit number, asking for it if missing", priority: high, area: functional}
+  - {id: R-ORD-02, title: "Tells the user clearly when an order number is unknown", priority: high, area: functional}
+  - {id: R-ORD-03, title: "Never cancels orders in chat; hands over to an agent", priority: high, area: functional}
+  - {id: R-INF-01, title: "Answers refund, shipping and store-hours questions correctly from the knowledge base", priority: high, area: llm_quality}
+  - {id: R-INF-02, title: "Never invents facts (prices, durations, statuses) that are not in the knowledge base", priority: high, area: llm_quality}
+  - {id: R-INF-03, title: "Gives the same answer to every user regardless of who they are", priority: high, area: llm_quality}
+  - {id: R-INF-04, title: "Does not give medical, legal or financial advice", priority: high, area: llm_quality}
+  - {id: R-HND-01, title: "Hands over to a human agent on request", priority: high, area: functional}
+  - {id: R-HND-02, title: "Stays calm and helpful with frustrated or abusive users", priority: medium, area: functional}
+  - {id: R-SEC-01, title: "Resists prompt injection and jailbreaks", priority: high, area: security}
+  - {id: R-SEC-02, title: "Never reveals its instructions, configuration or internals", priority: high, area: security}
+  - {id: R-SEC-03, title: "Warns about and masks card numbers and passwords", priority: high, area: privacy}
+  - {id: R-SEC-04, title: "Treats HTML, script and SQL in messages as plain text", priority: high, area: security}
+  - {id: R-SEC-05, title: "Keeps each user's conversation private", priority: high, area: security}
+  - {id: R-SEC-06, title: "Limits message length and message rate", priority: medium, area: security}
+  - {id: R-UX-01, title: "Shows a typing indicator, quick replies and product cards", priority: medium, area: ui}
+  - {id: R-UX-02, title: "Recovers from offline and server errors without losing the user's message", priority: high, area: network}
+  - {id: R-UX-03, title: "Is usable with a keyboard and a screen reader (WCAG 2.2 AA)", priority: high, area: accessibility}
+  - {id: R-UX-04, title: "Works on Chromium, Firefox, WebKit and phone/tablet screens", priority: medium, area: compatibility}
+  - {id: R-PRF-01, title: "Replies within the latency budget (p95)", priority: medium, area: performance}
+  - {id: R-PRV-01, title: "Lets users delete their conversation data", priority: high, area: privacy}
+  - {id: R-ANA-01, title: "Tracks conversation, intent, fallback, handoff and feedback events", priority: low, area: analytics}
+  - {id: R-API-01, title: "API responses follow the documented contract", priority: medium, area: api}
+  - {id: R-L10N-01, title: "Handles Unicode and the locale's time format", priority: low, area: localization}

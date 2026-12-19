@@ -14,12 +14,14 @@ pytestmark = [pytest.mark.localization, pytest.mark.platforms("web")]
 
 
 @pytest.mark.regression
+@pytest.mark.requirement("R-L10N-01")
 def test_page_declares_its_language(web_driver: WebChatDriver, profile) -> None:
     lang = web_driver.page.evaluate("document.documentElement.lang")
     assert lang and profile.locales[0].lower().startswith(lang.lower()), f"<html lang={lang!r}>"
 
 
 @pytest.mark.regression
+@pytest.mark.requirement("R-L10N-01")
 def test_timestamps_follow_locale_format(web_driver: WebChatDriver, profile, expectations) -> None:
     if profile.locales[0] != "en-US":
         pytest.skip("format rule below is for en-US")
@@ -29,6 +31,7 @@ def test_timestamps_follow_locale_format(web_driver: WebChatDriver, profile, exp
 
 
 @pytest.mark.regression
+@pytest.mark.requirement("R-L10N-01")
 def test_unicode_text_round_trips_in_the_ui(web_driver: WebChatDriver) -> None:
     text = "Hello 😊 café naïve ✓"
     web_driver.ask(text)

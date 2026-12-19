@@ -18,6 +18,7 @@ def _events(api: APIChatDriver, session_id: str) -> list[str]:
 
 @pytest.mark.regression
 @pytest.mark.platforms("api")
+@pytest.mark.requirement("R-ANA-01")
 def test_conversation_events_are_tracked(api: APIChatDriver, expectations) -> None:
     require(expectations.analytics_events, "expectations.analytics_events")
     if not api.has_endpoint("analytics"):
@@ -33,6 +34,7 @@ def test_conversation_events_are_tracked(api: APIChatDriver, expectations) -> No
 
 @pytest.mark.regression
 @pytest.mark.platforms("web")
+@pytest.mark.requirement("R-ANA-01")
 def test_feedback_click_is_tracked(web_driver: WebChatDriver, profile, expectations) -> None:
     if "feedback_submitted" not in expectations.analytics_events or not profile.has_locator("web", "feedback_up"):
         pytest.skip("bot has no feedback buttons / event")

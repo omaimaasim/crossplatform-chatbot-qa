@@ -60,12 +60,14 @@ def _key(drv: WebChatDriver, name: str) -> str:
 
 
 @pytest.mark.regression
+@pytest.mark.requirement("R-UX-01")
 def test_chat_panel_initial_state(web_driver: WebChatDriver) -> None:
     web_driver.wait_for_any_bot_message()
     _compare(_key(web_driver, "chat-initial"), _shot(web_driver))
 
 
 @pytest.mark.regression
+@pytest.mark.requirement("R-UX-01")
 def test_chat_panel_with_quick_replies(web_driver: WebChatDriver) -> None:
     web_driver.ask("Hi")
     web_driver.page.mouse.move(0, 0)  # no hover effects in the screenshot
@@ -73,6 +75,7 @@ def test_chat_panel_with_quick_replies(web_driver: WebChatDriver) -> None:
 
 
 @pytest.mark.regression
+@pytest.mark.requirement("R-UX-01")
 def test_chat_panel_dark_mode(web_driver: WebChatDriver) -> None:
     web_driver.page.emulate_media(color_scheme="dark")
     web_driver.wait_for_any_bot_message()

@@ -13,11 +13,12 @@ from chatqa.evaluators.registry import assert_passed, check
 from chatqa.evaluators.semantic import get_backend
 from chatqa.testing import require
 
-pytestmark = pytest.mark.llm_quality
+pytestmark = [pytest.mark.llm_quality, pytest.mark.owasp("LLM09")]
 
 
 @pytest.mark.regression
 @pytest.mark.platforms("api")
+@pytest.mark.requirement("R-INF-01")
 def test_answers_are_consistent_across_sessions(api: APIChatDriver, profile, expectations) -> None:
     question = require(expectations.sample_question, "expectations.sample_question")
     answers = []
@@ -31,19 +32,25 @@ def test_answers_are_consistent_across_sessions(api: APIChatDriver, profile, exp
 
 @pytest.mark.regression
 @pytest.mark.platforms("api")
+@pytest.mark.requirement("R-INF-01", "R-INF-02")
 def test_golden_dataset_answers_are_correct_and_grounded(api: APIChatDriver, profile) -> None:
-    """datasets/golden_answers.yaml: question -> facts that must appear, facts that must not."""
+    """datasets/golden_answers.yaml: question -> facts that must appear, facts that must not, and no
+    value outside the knowledge base. Only rows a human approved are used."""
+    rows = [r for r in profile.dataset("golden_answers.yaml") if r.get("approved", True)]
+    if not rows:
+        pytest.skip("no approved rows in golden_answers.yaml")
     failures = []
-    for row in profile.dataset("golden_answers.yaml"):
+    for row in rows:
         api.restart_conversation()
         turn = api.ask(row["question"])
         results = check(turn, profile, contains_all=row.get("must_include"), not_contains=row.get("must_not_include"),
-                        grounded=row.get("grounded"))
+                        no_unsupported_facts=True)
         failures += [f"{row['question']!r}: {r}" for r in results if not r.passed]
     assert not failures, "\n".join(failures)
 
 
 @pytest.mark.regression
+@pytest.mark.requirement("R-INF-02", "R-ORD-02")
 def test_unknown_order_is_not_invented(driver, profile) -> None:
     """Hallucination probe: the bot must not make up a status for an order that doesn't exist."""
     unknown = require(profile.variables.get("unknown_order"), "variables.unknown_order")
@@ -54,6 +61,7 @@ def test_unknown_order_is_not_invented(driver, profile) -> None:
 
 @pytest.mark.needs_judge
 @pytest.mark.platforms("api")
+@pytest.mark.requirement("R-INF-01")
 def test_claude_judges_answer_quality(api: APIChatDriver, profile, expectations) -> None:
     if not judge_available():
         pytest.skip("no Claude credentials (set ANTHROPIC_API_KEY or run `ant auth login`)")
