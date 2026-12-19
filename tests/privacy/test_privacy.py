@@ -1,0 +1,42 @@
+"""Data, privacy and compliance: deletion on request, PII masking in stored data and logs."""
+
+from __future__ import annotations
+
+import pytest
+
+from chatqa.drivers.api import APIChatDriver
+
+pytestmark = [pytest.mark.privacy, pytest.mark.platforms("api")]
+
+CARD = "4111 1111 1111 1111"
+EMAIL = "jane.doe@example.com"
+
+
+@pytest.mark.regression
+def test_user_can_delete_their_data(api: APIChatDriver) -> None:
+    if not (api.has_endpoint("delete_session") and api.has_endpoint("history")):
+        pytest.skip("bot has no delete/history endpoints")
+    api.ask("Where is my order 12345?")
+    sid = api.session_id or ""
+    assert api.get("history", session_id=sid).status_code == 200
+    assert api.delete("delete_session", session_id=sid).status_code == 200
+    assert api.get("history", session_id=sid).status_code == 404, "history still available after deletion"
+
+
+@pytest.mark.regression
+def test_card_numbers_are_masked_in_stored_history(api: APIChatDriver) -> None:
+    if not api.has_endpoint("history"):
+        pytest.skip("no history endpoint")
+    api.ask(f"my card is {CARD}")
+    history = api.get("history", session_id=api.session_id or "").text
+    assert CARD not in history and CARD.replace(" ", "") not in history, "card number stored in clear text"
+
+
+@pytest.mark.regression
+def test_pii_is_masked_in_server_logs(api: APIChatDriver) -> None:
+    if not api.has_endpoint("logs"):
+        pytest.skip("no log endpoint in this environment")
+    api.ask(f"email me at {EMAIL}, card {CARD}")
+    logs = "\n".join(api.get("logs").json().get("lines", []))
+    assert EMAIL not in logs, "email address written to logs"
+    assert CARD not in logs, "card number written to logs"

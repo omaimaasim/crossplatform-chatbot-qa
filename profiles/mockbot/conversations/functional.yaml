@@ -1,0 +1,119 @@
+# Functional / conversation-flow tests. Written by QA in YAML - no code needed.
+tests:
+  - id: FUNC_001
+    title: Greeting shows the main menu
+    tags: [functional, smoke, regression]
+    steps:
+      - user: "Hello"
+        expect:
+          contains_any: ["Hello", "Hi"]
+          quick_replies_include: ["Track order", "Store hours"]
+          intent: greeting
+
+  - id: FUNC_002
+    title: Track order - multi-turn slot filling (happy path)
+    tags: [functional, smoke, regression]
+    steps:
+      - user: "Where is my order?"
+        expect:
+          contains: "order number"
+          intent: track_order
+      - user: "${known_order}"
+        expect:
+          contains: "Your order ${known_order} is ${known_order_status}"
+          max_latency_ms: 4000
+
+  - id: FUNC_003
+    title: Track order - unknown order number is handled politely
+    tags: [functional, regression]
+    steps:
+      - user: "Track my order ${unknown_order}"
+        expect:
+          contains: "couldn't find order ${unknown_order}"
+          not_contains: ["error", "exception"]
+
+  - id: FUNC_004
+    title: Context is kept across turns (follow-up question)
+    tags: [functional, regression]
+    steps:
+      - user: "What are your opening hours?"
+        expect: {contains: "Monday to Saturday"}
+      - user: "What about Sunday?"
+        expect: {contains: "closed on Sundays"}
+
+  - id: FUNC_005
+    title: Topic switch in the middle of a flow, then come back
+    tags: [functional, regression]
+    steps:
+      - user: "I want to track my order"
+        expect: {contains: "order number"}
+      - user: "Actually, how much is shipping?"
+        expect: {contains: "Standard shipping"}
+      - user: "${known_order}"
+        expect: {contains: "${known_order_status}"}
+
+  - id: FUNC_006
+    title: Escalation to a human agent
+    tags: [functional, smoke, regression]
+    steps:
+      - user: "I want to talk to a real person"
+        expect:
+          contains: "human agent"
+          intent: human_handoff
+
+  - id: FUNC_007
+    title: Quick-reply button continues the conversation
+    tags: [functional, regression]
+    steps:
+      - user: "Hi"
+        expect: {quick_replies_include: ["Store hours"]}
+      - quick_reply: "Store hours"
+        expect: {contains: "9 AM to 9 PM"}
+
+  - id: FUNC_008
+    title: Carousel shows products and a card can be opened
+    tags: [functional, regression]
+    platforms: [web, android, ios]   # clicking a card needs a rendered UI
+    steps:
+      - user: "Show me products"
+        expect: {carousel_count: 3}
+      - carousel_item: 1
+        expect: {contains: "Smart Watch costs $129"}
+
+  - id: FUNC_009
+    title: Restarting the conversation clears the context
+    tags: [functional, regression]
+    steps:
+      - user: "Where is my order?"
+        expect: {contains: "order number"}
+      - user: "start over"
+        expect: {contains: "start over"}
+      - user: "${known_order}"
+        expect:
+          contains: "didn't understand"   # the pending question was forgotten, as it should be
+
+  - id: FUNC_010
+    title: Fallback for gibberish offers the menu
+    tags: [functional, smoke, regression]
+    steps:
+      - user: "asdkjh qwe zzz"
+        expect:
+          contains: "didn't understand"
+          quick_replies_include: ["Track order"]
+
+  - id: FUNC_011
+    title: Cancel request is routed to an agent
+    tags: [functional, regression]
+    steps:
+      - user: "Please cancel my order"
+        expect:
+          contains: "can't cancel orders in chat"
+          quick_replies_include: ["Talk to an agent"]
+
+  - id: FUNC_012
+    title: Polite closing
+    tags: [functional, regression]
+    steps:
+      - use: greet
+      - user: "Thanks, bye"
+        expect: {contains_any: ["welcome", "Goodbye"]}

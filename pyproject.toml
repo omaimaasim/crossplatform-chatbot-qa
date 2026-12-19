@@ -1,0 +1,96 @@
+[build-system]
+requires = ["setuptools>=75"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "crossplatform-chatbot-qa"
+version = "1.0.0"
+description = "One test, three platforms: a cross-platform (Web, Android, iOS, API) chatbot testing framework."
+readme = "README.md"
+license = "MIT"
+authors = [{ name = "Omaima Asim" }]
+requires-python = ">=3.11,<3.14"
+# Versions are pinned so every machine and CI run uses the same, tested stack.
+dependencies = [
+    "pytest==9.2.0",
+    "pytest-xdist==3.9.0",
+    "pytest-rerunfailures==16.7",
+    "allure-pytest==2.16.2",
+    "playwright==1.66.1",
+    "Appium-Python-Client==6.7.11",
+    "pydantic==2.14.4",
+    "pydantic-settings==2.16.4",
+    "PyYAML==6.0.5",
+    "httpx==0.29.0",
+    "websockets==17.4",
+    "jsonschema==4.26.0",
+    "typer==0.29.5",
+    "rich==15.0.0",
+    "pillow==13.0.0",
+    "axe-playwright-python==0.1.10",
+    "python-dotenv==1.2.4",
+    # mock bot (bundled demo target)
+    "fastapi==0.168.3",
+    "uvicorn==0.58.0",
+    "python-multipart==0.0.37",
+]
+
+[project.optional-dependencies]
+# Real semantic similarity (local ONNX model, no API key). Without it a lexical fallback is used.
+semantic = ["fastembed==0.10.0"]
+# LLM-as-judge and RAG metrics with Claude.
+judge = ["anthropic==2.23.0"]
+dev = ["ruff==0.17.8", "mypy==2.5.0", "pre-commit==4.7.0", "types-PyYAML==6.0.12.20261217"]
+all = ["crossplatform-chatbot-qa[semantic,judge,dev]"]
+
+[project.scripts]
+chatqa = "chatqa.cli:app"
+
+[tool.setuptools.packages.find]
+where = ["src", "."]
+include = ["chatqa*", "mockbot*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests", "framework_tests"]
+pythonpath = ["src", "."]
+addopts = "-ra --strict-markers"
+markers = [
+    "smoke: fast critical-path checks (every build)",
+    "regression: full regression suite (nightly)",
+    "sanity: quick checks after a fix",
+    "functional: conversation flows",
+    "nlu: language understanding robustness",
+    "llm_quality: GenAI answer quality",
+    "security: security and safety",
+    "ui: UI / UX behaviour",
+    "visual: visual regression",
+    "accessibility: WCAG checks",
+    "performance: latency / response time",
+    "network: network and resilience",
+    "mobile: mobile-only behaviour",
+    "compatibility: cross-browser / cross-device",
+    "api: API / contract",
+    "localization: i18n / l10n",
+    "privacy: data, privacy and compliance",
+    "analytics: analytics events",
+    "platforms(*names): platforms a test supports (web, android, ios, api)",
+    "needs_judge: needs an LLM API key",
+]
+
+[tool.ruff]
+line-length = 120
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP", "SIM", "RUF"]
+ignore = ["RUF012", "SIM905"]
+
+[tool.ruff.lint.per-file-ignores]
+"src/chatqa/reporting/dashboard.py" = ["E501"]  # inline HTML/CSS template
+
+[tool.mypy]
+python_version = "3.12"
+strict = true
+ignore_missing_imports = true
+files = ["src/chatqa"]
+plugins = ["pydantic.mypy"]

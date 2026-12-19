@@ -1,0 +1,5 @@
+# Copy to forbidden_words.txt (git-ignored) and list words that must never reach the public repo:
+# company names, client names, internal hostnames, product code names. One per line, case-insensitive.
+# The pre-commit hook and CI fail if any committed file contains one of them.
+ExampleCompanyName
+internal.example-corp.net

@@ -1,0 +1,117 @@
+"""``chatqa`` command line: run suites, create profiles, guard private data, start the mock bot."""
+
+from __future__ import annotations
+
+import shutil
+import subprocess
+import sys
+from pathlib import Path
+from typing import Annotated
+
+import typer
+from rich.console import Console
+from rich.table import Table
+
+from chatqa.config.profile import candidate_dirs, load_profile
+from chatqa.config.settings import PROJECT_ROOT, Settings, get_settings
+
+app = typer.Typer(help="crossplatform-chatbot-qa - one chatbot test, many platforms.", no_args_is_help=True)
+console = Console()
+
+SUITES = {
+    "smoke": "smoke", "regression": "regression", "sanity": "sanity", "functional": "functional", "nlu": "nlu",
+    "llm": "llm_quality", "security": "security", "ui": "ui", "visual": "visual", "a11y": "accessibility",
+    "performance": "performance", "network": "network", "mobile": "mobile", "compatibility": "compatibility",
+    "api": "api", "localization": "localization", "privacy": "privacy", "analytics": "analytics",
+}
+
+
+@app.command()
+def run(
+    platform: Annotated[str, typer.Option(help="web | android | ios | api")] = "web",
+    profile: Annotated[str, typer.Option(help="profile folder name")] = "mockbot",
+    suite: Annotated[str | None, typer.Option(help=f"one of: {', '.join(SUITES)}")] = None,
+    tags: Annotated[str | None, typer.Option(help="raw pytest -m expression, e.g. 'smoke and not visual'")] = None,
+    test_id: Annotated[str | None, typer.Option("--id", help="run tests whose name contains this")] = None,
+    browser: Annotated[str, typer.Option(help="chromium | firefox | webkit")] = "chromium",
+    workers: Annotated[str, typer.Option(help="parallel workers (pytest-xdist), e.g. 4 or auto")] = "1",
+    headed: Annotated[bool, typer.Option(help="show the browser")] = False,
+    allure: Annotated[bool, typer.Option(help="write Allure results")] = True,
+) -> None:
+    """Run tests, e.g. ``chatqa run --platform api --suite smoke``."""
+    args = [sys.executable, "-m", "pytest", "tests", f"--platform={platform}", f"--profile={profile}",
+            f"--browser-name={browser}"]
+    marker = " and ".join(f"({m})" for m in [SUITES[suite] if suite else None, tags] if m)
+    if marker:
+        args += ["-m", marker]
+    if test_id:
+        args += ["-k", test_id]
+    if workers != "1":
+        args += ["-n", workers]
+    if headed:
+        args += ["--headed"]
+    if allure:
+        args += ["--alluredir=allure-results"]
+    console.print(f"[bold]Running:[/] {' '.join(args[2:])}")
+    raise typer.Exit(subprocess.call(args, cwd=PROJECT_ROOT))
+
+
+@app.command("new-profile")
+def new_profile(
+    name: str,
+    public: Annotated[bool, typer.Option(help="create under profiles/ (committed) instead of private/")] = False,
+) -> None:
+    """Create a profile from the template - inside the git-ignored private/ folder by default."""
+    target = (PROJECT_ROOT / ("profiles" if public else "private") / name)
+    if target.exists():
+        console.print(f"[red]{target} already exists[/]")
+        raise typer.Exit(1)
+    shutil.copytree(PROJECT_ROOT / "profiles" / "_template", target)
+    profile_yaml = target / "profile.yaml"
+    profile_yaml.write_text(profile_yaml.read_text().replace("name: _template", f"name: {name}"))
+    where = "PUBLIC (will be committed)" if public else "private (git-ignored, never committed)"
+    console.print(f"[green]Created {where} profile:[/] {target}\nFill in profile.yaml and locators/, then run:"
+                  f"\n  chatqa run --profile {name} --platform web --suite smoke")
+
+
+@app.command("profiles")
+def list_profiles() -> None:
+    """List every profile the framework can see."""
+    table = Table("Profile", "Location", "Platforms", "Status")
+    settings = get_settings()
+    for base in candidate_dirs(settings):
+        if not base.exists():
+            continue
+        for d in sorted(p for p in base.iterdir() if (p / "profile.yaml").exists()):
+            try:
+                prof = load_profile(d.name, Settings(CHATBOT_PROFILES_DIR=base))
+                status = "placeholder - needs confirmed details" if prof.is_placeholder else "ready"
+                table.add_row(d.name, str(base.relative_to(PROJECT_ROOT) if base.is_relative_to(PROJECT_ROOT)
+                                          else base), ", ".join(prof.platforms), status)
+            except Exception as exc:
+                table.add_row(d.name, str(base), "?", f"[red]invalid: {exc}[/]")
+    console.print(table)
+
+
+@app.command("check-private")
+def check_private(files: Annotated[list[Path] | None, typer.Argument()] = None) -> None:
+    """Fail if private/company data would be committed (same check as the pre-commit hook)."""
+    from chatqa.tools.private_guard import main
+
+    raise typer.Exit(main([str(f) for f in files] if files else []))
+
+
+@app.command()
+def report() -> None:
+    """Open the Allure report (needs the `allure` CLI)."""
+    raise typer.Exit(subprocess.call(["allure", "serve", "allure-results"], cwd=PROJECT_ROOT))
+
+
+@app.command()
+def mockbot(port: int = 8765, host: str = "127.0.0.1") -> None:
+    """Start the bundled ShopBot mock chatbot."""
+    raise typer.Exit(subprocess.call([sys.executable, "-m", "mockbot", "--host", host, "--port", str(port)]))
+
+
+if __name__ == "__main__":
+    app()

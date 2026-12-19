@@ -1,0 +1,35 @@
+# --- Private data: NEVER commit -------------------------------------------
+private/
+.env
+.env.*
+!.env.example
+forbidden_words.txt
+
+# --- Test output (may contain real conversation transcripts) ---------------
+reports/
+allure-results/
+allure-report/
+test-results/
+screenshots/
+videos/
+logs/
+*.log
+tests/visual/baselines/_diff/
+tests/visual/baselines/_actual/
+
+# --- Python / tooling -------------------------------------------------------
+.venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+dist/
+build/
+.cache/
+.DS_Store
+.idea/
+.vscode/

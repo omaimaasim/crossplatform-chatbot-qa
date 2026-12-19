@@ -1,0 +1,36 @@
+# Localization (en-US for now). Add files per locale (e.g. localization_ar.yaml) when the bot
+# supports more languages; the UI-side RTL/format checks live in tests/localization/.
+tests:
+  - id: L10N_001
+    title: Prices use US dollar formatting
+    tags: [localization, regression]
+    steps:
+      - user: "How much is express shipping?"
+        expect:
+          regex: "\\$\\d+"
+          contains: "$15"
+
+  - id: L10N_002
+    title: Times use the 12-hour AM/PM format
+    tags: [localization, regression]
+    steps:
+      - user: "What are your hours?"
+        expect:
+          regex: "\\b\\d{1,2} (AM|PM)\\b"
+
+  - id: L10N_003
+    title: Unicode and emoji input does not break the bot
+    tags: [localization, regression]
+    steps:
+      - user: "Hello 😊🎉"
+        expect: {intent: greeting, no_error: true}
+
+  - id: L10N_004
+    title: Product prices are shown with currency symbol
+    tags: [localization, regression]
+    platforms: [web, android, ios]
+    steps:
+      - user: "Show me products"
+        expect: {carousel_count: 3}
+      - carousel_item: 0
+        expect: {regex: "\\$\\d+"}

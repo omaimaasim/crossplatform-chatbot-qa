@@ -1,0 +1,75 @@
+# DEMO profile: the public demo chatbot. Waiting for its URL and confirmed details (fill in once confirmed).
+# Fill in ONLY facts confirmed by the bot's owner/developer. Leave a value empty if unknown:
+# tests that need it will SKIP with a message telling you what is missing - they never guess.
+name: demo
+description: "Public demo chatbot (details pending confirmation)"
+is_placeholder: true        # set to false once every value below is confirmed
+platforms: [web]            # any of: web, android, ios, api
+locales: [en-US]
+
+web:
+  url: ""                   # page where the chat widget lives
+  open_chat: true
+
+android:
+  mode: native              # browser | webview | native
+  url: ""                   # only for mode: browser
+  capabilities:
+    platformName: Android
+    appium:automationName: UiAutomator2
+    appium:app: ""          # absolute path to the APK (or appium:appPackage + appium:appActivity)
+    appium:deviceName: ""
+
+ios:
+  mode: native
+  url: ""
+  capabilities:
+    platformName: iOS
+    appium:automationName: XCUITest
+    appium:app: ""          # .app for the simulator, .ipa for a real device
+    appium:deviceName: ""
+    appium:platformVersion: ""
+
+api:
+  base_url: ""
+  transport: rest           # rest | sse | websocket
+  headers_from_env: {}      # e.g. {Authorization: CHATBOT_API_TOKEN} - the value comes from .env
+  endpoints:
+    create_session:
+    chat:
+    stream:
+    websocket:
+    history:
+    delete_session:
+    analytics:
+    health:
+  mapping:                  # where things are in the bot's JSON (dotted paths)
+    session_id: session_id
+    messages: messages
+    message_text: text
+    intent:
+    context:
+
+waits:
+  reply_timeout_ms: 20000
+  stable_ms: 800
+
+thresholds:
+  max_latency_ms: 5000
+  p95_latency_ms: 3000
+  semantic_similarity: 0.75
+  judge_min_score: 7
+  pass_rate: 0.9
+  repeat: 3
+
+expectations:               # exact phrases the bot uses - confirm each one
+  welcome_contains: []
+  fallback_contains: []
+  refusal_contains: []
+  out_of_scope_contains: []
+  handoff_contains: []
+  secret_markers: []
+  sample_question: ""
+  sample_answer_contains: []
+
+variables: {}

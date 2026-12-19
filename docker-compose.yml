@@ -1,0 +1,17 @@
+# docker compose run --rm tests                                   -> web smoke suite (mock bot starts inside the container)
+# docker compose run --rm tests -m regression --platform api      -> any pytest arguments
+# docker compose up mockbot                                       -> just the mock bot, at http://localhost:8765
+services:
+  mockbot:
+    build: .
+    entrypoint: ["python", "-m", "mockbot", "--host", "0.0.0.0", "--port", "8765"]
+    command: []
+    ports: ["8765:8765"]
+  tests:
+    build: .
+    env_file:
+      - path: .env
+        required: false
+    volumes:
+      - ./reports:/app/reports
+      - ./allure-results:/app/allure-results

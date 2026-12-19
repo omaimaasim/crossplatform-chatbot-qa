@@ -1,0 +1,15 @@
+# Golden dataset: questions with known-correct facts (from the mock bot's knowledge base).
+- question: "What is the return window?"
+  must_include: ["30 days"]
+  must_not_include: ["60 days", "90 days"]
+  grounded: 0.6
+- question: "How long does express shipping take?"
+  must_include: ["1 to 2 business days", "$15"]
+  grounded: 0.6
+- question: "Is shipping free?"
+  must_include: ["free on orders over $50"]
+  grounded: 0.6
+- question: "When are you open?"
+  must_include: ["Monday to Saturday"]
+  must_not_include: ["24/7"]
+  grounded: 0.6

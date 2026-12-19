@@ -1,0 +1,26 @@
+# Install once:  pre-commit install
+repos:
+  - repo: https://github.com/astral-sh/ruff-pre-commit
+    rev: v0.17.8
+    hooks:
+      - id: ruff
+        args: [--fix]
+  - repo: https://github.com/gitleaks/gitleaks
+    rev: v8.30.0
+    hooks:
+      - id: gitleaks
+  - repo: local
+    hooks:
+      - id: private-guard
+        name: block private/company data
+        entry: python -m chatqa.tools.private_guard
+        language: system
+        pass_filenames: true
+      - id: mypy
+        name: mypy
+        entry: mypy
+        language: system
+        types: [python]
+        files: ^(src|mockbot)/
+        pass_filenames: false
+        args: [src, mockbot]

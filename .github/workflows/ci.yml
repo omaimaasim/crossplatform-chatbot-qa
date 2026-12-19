@@ -1,0 +1,57 @@
+name: CI
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  quality:
+    name: Lint, types, unit tests, private-data guard
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with: {fetch-depth: 0}
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12", cache: pip}
+      - run: pip install -e ".[dev]"
+      - run: ruff check src mockbot tests framework_tests
+      - run: mypy src mockbot
+      - run: pytest framework_tests -q
+      - name: Private-data guard (every tracked file)
+        env:
+          CHATQA_FORBIDDEN_WORDS: ${{ secrets.CHATQA_FORBIDDEN_WORDS }}
+        run: python -m chatqa.tools.private_guard $(git ls-files)
+      - uses: gitleaks/gitleaks-action@v2
+        env: {GITHUB_TOKEN: "${{ secrets.GITHUB_TOKEN }}"}
+
+  smoke:
+    name: Smoke (${{ matrix.platform }}) against the mock bot
+    needs: quality
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        platform: [web, api]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12", cache: pip}
+      - run: pip install -e .
+      - if: matrix.platform == 'web'
+        run: playwright install --with-deps chromium
+      - name: Run smoke suite
+        run: >
+          pytest tests -m "smoke and not visual" --platform ${{ matrix.platform }} --profile mockbot
+          --alluredir allure-results
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: report-smoke-${{ matrix.platform }}
+          path: |
+            reports/
+            allure-results/

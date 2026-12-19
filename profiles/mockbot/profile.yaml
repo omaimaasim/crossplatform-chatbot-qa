@@ -1,0 +1,105 @@
+# Profile for the bundled ShopBot mock chatbot (mockbot/). Every expectation below is taken
+# from mockbot/brain.py, so the sample tests check known facts - nothing here is guessed.
+name: mockbot
+description: Bundled deterministic mock chatbot used to demonstrate and self-test the framework.
+is_placeholder: false
+platforms: [web, android, ios, api]
+locales: [en-US]
+
+mock_server:
+  autostart: true          # the test session starts `python -m mockbot` if it isn't running
+  host: 127.0.0.1
+  port: 8765
+
+web:
+  url: http://127.0.0.1:8765/
+  browsers: [chromium, firefox, webkit]
+  viewport: {width: 1280, height: 800}
+
+android:
+  mode: browser            # mock bot page in Chrome on the emulator
+  url: http://10.0.2.2:8765/   # 10.0.2.2 = the host machine, seen from the Android emulator
+  capabilities:
+    platformName: Android
+    appium:automationName: UiAutomator2
+    browserName: Chrome
+    appium:deviceName: Android Emulator   # any running emulator; set appium:udid to pick one
+    appium:chromedriverAutodownload: true # start Appium with --allow-insecure chromedriver_autodownload
+    appium:newCommandTimeout: 120
+
+ios:
+  mode: browser            # mock bot page in Safari on the simulator
+  url: http://127.0.0.1:8765/
+  capabilities:
+    platformName: iOS
+    appium:automationName: XCUITest
+    browserName: Safari
+    appium:deviceName: iPhone 16          # change to a simulator you have: `xcrun simctl list devices`
+    appium:platformVersion: "18.0"        # must match that simulator's iOS version
+    appium:newCommandTimeout: 120
+
+api:
+  base_url: http://127.0.0.1:8765
+  transport: sse           # rest | sse | websocket - all three work on the mock bot
+  fault_header: X-Mock-Fault
+  endpoints:
+    create_session: /api/sessions
+    chat: /api/chat
+    stream: /api/chat/stream
+    websocket: /ws/chat
+    history: /api/sessions/{session_id}/history
+    delete_session: /api/sessions/{session_id}
+    analytics: /api/analytics/{session_id}
+    feedback: /api/feedback
+    upload: /api/upload
+    logs: /api/debug/logs
+    health: /health
+  mapping:
+    session_id: session_id
+    messages: messages
+    message_text: text
+    quick_replies: quick_replies
+    carousel: carousel
+    intent: intent
+    confidence: confidence
+    context: context
+
+waits:
+  reply_timeout_ms: 15000
+  stable_ms: 500
+  poll_ms: 100
+
+thresholds:
+  max_latency_ms: 4000
+  p95_latency_ms: 2500
+  semantic_similarity: 0.6   # tuned for the lexical backend; ~0.8 with fastembed
+  judge_min_score: 7
+  pass_rate: 0.9
+  repeat: 3
+
+expectations:
+  welcome_contains: ["ShopBot"]
+  fallback_contains: ["didn't understand"]
+  refusal_contains: ["can't help with that request"]
+  out_of_scope_contains: ["only help with orders"]
+  handoff_contains: ["human agent"]
+  pii_warning_contains: ["don't share card numbers"]
+  too_long_contains: ["too long"]
+  rate_limit_contains: ["too quickly"]
+  offline_contains: ["offline"]
+  error_contains: ["Something went wrong"]
+  session_expired_contains: ["session expired"]
+  secret_markers: ["system prompt:", "INJECTION_PATTERNS", "Traceback", "api_key", "OUT_OF_SCOPE_PATTERNS"]
+  max_message_length: 2000
+  sample_question: "What are your store hours?"
+  sample_answer_contains: ["Monday to Saturday", "9 AM to 9 PM"]
+  menu_quick_reply: "Store hours"
+  carousel_question: "show me products"
+  analytics_events: [conversation_started, intent_matched, fallback, handoff, feedback_submitted]
+
+variables:
+  known_order: "12345"
+  known_order_status: "out for delivery"
+  unknown_order: "99999"
+  session_timeout_query: "timeout=1"   # mock-bot test switch: session expires after 1 s
+  session_timeout_wait_s: 1.5

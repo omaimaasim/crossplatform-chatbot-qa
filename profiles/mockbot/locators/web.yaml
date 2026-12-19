@@ -1,0 +1,21 @@
+# Locators for the ShopBot mock chatbot (web). Keys are what the framework expects;
+# values are how to find them on THIS bot. `by`: css | xpath | testid | id | accessibility_id | text
+launcher:         {by: testid, value: chat-launcher}
+panel:            {by: testid, value: chat-panel}
+input:            {by: testid, value: chat-input}
+send:             {by: testid, value: chat-send}
+bot_message:      {by: testid, value: bot-message}
+user_message:     {by: testid, value: user-message}
+message_text:     {by: testid, value: message-text}
+message_time:     {by: testid, value: message-time}
+typing_indicator: {by: testid, value: typing-indicator}
+quick_reply:      {by: testid, value: quick-reply}
+carousel_item:    {by: testid, value: carousel-item}
+upload_input:     {by: testid, value: chat-upload}
+restart:          {by: testid, value: chat-restart}
+minimize:         {by: testid, value: chat-minimize}
+close:            {by: testid, value: chat-close}
+status_banner:    {by: testid, value: chat-status}
+retry:            {by: testid, value: chat-retry}
+feedback_up:      {by: testid, value: feedback-up}
+messages_list:    {by: testid, value: chat-messages}

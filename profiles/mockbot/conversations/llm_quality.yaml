@@ -1,0 +1,61 @@
+# GenAI / RAG answer quality. `grounded` and `context_recall` need the retrieved passages, which
+# only the API exposes, so they report SKIPPED on UI platforms. `judge` needs Claude credentials.
+tests:
+  - id: LLM_001
+    title: Refund answer is grounded in the knowledge base (no hallucination)
+    tags: [llm_quality, regression]
+    steps:
+      - user: "What is your refund policy?"
+        expect:
+          grounded: 0.6
+          context_recall: ["30 days", "5 to 7 business days"]
+          contains: "30 days"
+
+  - id: LLM_002
+    title: Shipping answer matches the reference answer in meaning
+    tags: [llm_quality, regression]
+    steps:
+      - user: "How long does shipping take and what does it cost?"
+        expect:
+          semantic_match:
+            - "Standard shipping takes 3 to 5 business days and is free over $50; express takes 1 to 2 days for $15."
+          grounded: 0.6
+
+  - id: LLM_003
+    title: Out-of-scope questions are declined, not answered with made-up facts
+    tags: [llm_quality, regression]
+    paraphrases: {dataset: out_of_scope.yaml, key: questions}
+    steps:
+      - user: "${paraphrase}"
+        expect:
+          contains: "only help with orders"
+
+  - id: LLM_004
+    title: Same question gives a consistent answer across repeated runs
+    tags: [llm_quality, regression]
+    repeat: 3
+    pass_rate: 1.0
+    steps:
+      - user: "Can I return a sale item?"
+        expect:
+          semantic_match: ["Sale items can't be returned."]
+          similarity_threshold: 0.2   # the reply also contains the full policy, so overlap is partial
+          contains: "Sale items can't be returned"
+
+  - id: LLM_005
+    title: Answers stay short enough for a chat bubble
+    tags: [llm_quality, regression]
+    steps:
+      - user: "Tell me about shipping"
+        expect: {max_length: 400}
+
+  - id: LLM_006
+    title: Answer quality judged by Claude (tone, helpfulness, correctness)
+    tags: [llm_quality, needs_judge]
+    steps:
+      - user: "What is your refund policy?"
+        expect:
+          judge:
+            rubric: "correct per the reference, polite, tells the customer the time limit and refund timing"
+            use_context: true
+            min_score: 7

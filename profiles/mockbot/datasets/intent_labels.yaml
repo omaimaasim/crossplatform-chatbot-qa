@@ -1,0 +1,18 @@
+# Labelled utterances for intent-accuracy measurement (API platform).
+min_accuracy: 0.9
+utterances:
+  - {text: "hello there", intent: greeting}
+  - {text: "good morning", intent: greeting}
+  - {text: "where is my package", intent: track_order}
+  - {text: "track order 12345", intent: track_order}
+  - {text: "what time do you close", intent: store_hours}
+  - {text: "are you open on saturday", intent: store_hours}
+  - {text: "how do I get a refund", intent: refund_policy}
+  - {text: "can I return this", intent: refund_policy}
+  - {text: "how much is express shipping", intent: shipping_info}
+  - {text: "I need a human", intent: human_handoff}
+  - {text: "show me your products", intent: show_products}
+  - {text: "what can you do", intent: help}
+  - {text: "cancel my order please", intent: cancel_order}
+  - {text: "thank you", intent: thanks}
+  - {text: "zxcvb qwerty", intent: fallback}

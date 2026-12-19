@@ -1,0 +1,9 @@
+# Fill in how to find each element on YOUR bot. Ask the developer to add data-testid attributes.
+# by: css | xpath | testid | id | accessibility_id | text
+launcher:         {by: css, value: "TODO"}
+input:            {by: css, value: "TODO"}
+send:             {by: css, value: "TODO"}
+bot_message:      {by: css, value: "TODO"}
+message_text:     {by: css, value: "TODO"}
+typing_indicator: {by: css, value: "TODO"}
+quick_reply:      {by: css, value: "TODO"}

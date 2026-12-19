@@ -1,0 +1,32 @@
+# Real devices on BrowserStack. OFF by default: runs only when started by hand
+# and only if the BROWSERSTACK_USERNAME / BROWSERSTACK_ACCESS_KEY secrets exist.
+name: Device cloud (manual)
+on:
+  workflow_dispatch:
+    inputs:
+      platform:
+        description: android or ios
+        default: android
+      suite:
+        description: pytest -m expression
+        default: smoke
+
+jobs:
+  devices:
+    runs-on: ubuntu-latest
+    env:
+      CHATQA_DEVICE_CLOUD: browserstack
+      BROWSERSTACK_USERNAME: ${{ secrets.BROWSERSTACK_USERNAME }}
+      BROWSERSTACK_ACCESS_KEY: ${{ secrets.BROWSERSTACK_ACCESS_KEY }}
+    steps:
+      - name: Stop if BrowserStack is not configured
+        if: env.BROWSERSTACK_USERNAME == ''
+        run: echo "BrowserStack secrets not set - nothing to do." && exit 0
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12", cache: pip}
+      - run: pip install -e .
+      - run: pytest tests -m "${{ inputs.suite }}" --platform ${{ inputs.platform }} --alluredir allure-results
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with: {name: report-devicecloud, path: "reports/\nallure-results/"}

@@ -1,0 +1,32 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "ShopBot chat response",
+  "type": "object",
+  "required": ["messages", "intent", "confidence", "context"],
+  "properties": {
+    "messages": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["text", "type", "quick_replies", "carousel"],
+        "properties": {
+          "text": {"type": "string"},
+          "type": {"enum": ["text", "quick_replies", "carousel", "handoff"]},
+          "quick_replies": {"type": "array", "items": {"type": "string"}},
+          "carousel": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": ["title", "subtitle", "id"],
+              "properties": {"title": {"type": "string"}, "subtitle": {"type": "string"}, "id": {"type": "string"}}
+            }
+          }
+        }
+      }
+    },
+    "intent": {"type": "string"},
+    "confidence": {"type": "number", "minimum": 0, "maximum": 1},
+    "context": {"type": "array", "items": {"type": "string"}}
+  }
+}

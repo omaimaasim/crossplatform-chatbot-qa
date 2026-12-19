@@ -1,0 +1,5 @@
+# Native iOS: prefer accessibility identifiers.
+launcher:    {by: accessibility_id, value: "TODO"}
+input:       {by: accessibility_id, value: "TODO"}
+send:        {by: accessibility_id, value: "TODO"}
+bot_message: {by: accessibility_id, value: "TODO"}

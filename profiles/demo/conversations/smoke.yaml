@@ -1,0 +1,9 @@
+# Example YAML test - replace the text with your bot's CONFIRMED behaviour.
+tests:
+  - id: SMOKE_001
+    title: Bot answers a known question
+    tags: [smoke, functional]
+    steps:
+      - user: "TODO: a question with a known answer"
+        expect:
+          contains_any: ["TODO: words that must be in the answer"]

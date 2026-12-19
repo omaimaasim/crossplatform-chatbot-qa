@@ -1,0 +1,4 @@
+# Reusable sub-flow: open the conversation with a greeting. Use it in a test with `- use: greet`.
+- user: "Hi"
+  expect:
+    contains_any: ["Hello", "Hi"]

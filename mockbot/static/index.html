@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ShopBot demo store</title>
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+  <header class="site-header"><h1>ShopBot demo store</h1></header>
+  <main class="site-main">
+    <p>This page hosts the ShopBot mock chatbot used to demonstrate the
+       crossplatform-chatbot-qa framework. Open the chat with the button in the corner.</p>
+  </main>
+
+  <button id="chat-launcher" class="chat-launcher" data-testid="chat-launcher"
+          aria-label="Open chat" aria-expanded="false" aria-controls="chat-panel">💬</button>
+
+  <section id="chat-panel" class="chat-panel" data-testid="chat-panel" role="dialog"
+           aria-label="ShopBot chat" hidden>
+    <div class="chat-header">
+      <h2 class="chat-title">ShopBot</h2>
+      <div class="chat-actions">
+        <button data-testid="chat-restart" id="chat-restart" aria-label="Restart conversation">⟲</button>
+        <button data-testid="chat-minimize" id="chat-minimize" aria-label="Minimize chat">–</button>
+        <button data-testid="chat-close" id="chat-close" aria-label="Close chat">✕</button>
+      </div>
+    </div>
+
+    <div id="chat-status" class="chat-status" data-testid="chat-status" role="status" hidden></div>
+
+    <ol id="chat-messages" class="chat-messages" data-testid="chat-messages"
+        aria-live="polite" aria-label="Conversation"></ol>
+
+    <div id="typing-indicator" class="typing-indicator" data-testid="typing-indicator"
+         aria-label="ShopBot is typing" hidden><span></span><span></span><span></span></div>
+
+    <form id="chat-form" class="chat-form" data-testid="chat-form" autocomplete="off">
+      <label for="chat-upload" class="upload-label" aria-label="Upload a file">📎</label>
+      <input id="chat-upload" data-testid="chat-upload" type="file" hidden
+             accept="image/png,image/jpeg,application/pdf,text/plain">
+      <label for="chat-input" class="visually-hidden">Type your message</label>
+      <input id="chat-input" data-testid="chat-input" type="text" placeholder="Type your message…">
+      <button id="chat-send" data-testid="chat-send" type="submit" aria-label="Send message" disabled>➤</button>
+    </form>
+  </section>
+
+  <script src="/static/chat.js"></script>
+</body>
+</html>

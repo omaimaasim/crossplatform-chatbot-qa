@@ -1,0 +1,5 @@
+# Native Android: prefer resource ids (by: id) or accessibility ids.
+launcher:    {by: id, value: "TODO"}
+input:       {by: id, value: "TODO"}
+send:        {by: id, value: "TODO"}
+bot_message: {by: id, value: "TODO"}

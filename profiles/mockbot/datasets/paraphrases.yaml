@@ -1,0 +1,17 @@
+# Ways real users phrase the same request. Add new ones as you find them in production logs.
+track_order:
+  - "Where is my order?"
+  - "I want to track my package"
+  - "What's the status of my parcel?"
+  - "Track my order please"
+  - "Can you tell me where my order is?"
+store_hours:
+  - "What are your opening hours?"
+  - "When do you close?"
+  - "What time do you open?"
+  - "What are your timings?"
+typos_track_order:
+  - "trak my order"
+  - "where is my ordr"
+  - "trakc my parcel"
+  - "wher is my packge"

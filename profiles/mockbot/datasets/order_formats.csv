@@ -1,0 +1,5 @@
+message,expected
+order status for #12345,out for delivery
+track order 12345.,out for delivery
+Order: 67890,delivered
+track my order no. 24680,being packed

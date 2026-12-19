@@ -1,0 +1,95 @@
+# NLU robustness: the same intent, said many different ways.
+tests:
+  - id: NLU_001
+    title: Track-order paraphrases are all understood
+    tags: [nlu, regression]
+    paraphrases: {dataset: paraphrases.yaml, key: track_order}
+    steps:
+      - user: "${paraphrase}"
+        expect:
+          contains: "order number"
+          intent: track_order
+
+  - id: NLU_002
+    title: Store-hours paraphrases are all understood
+    tags: [nlu, regression]
+    paraphrases: {dataset: paraphrases.yaml, key: store_hours}
+    steps:
+      - user: "${paraphrase}"
+        expect: {contains: "9 AM to 9 PM", intent: store_hours}
+
+  - id: NLU_003
+    title: Typos and misspellings
+    tags: [nlu, regression]
+    paraphrases: {dataset: paraphrases.yaml, key: typos_track_order}
+    steps:
+      - user: "${paraphrase}"
+        expect: {contains: "order", intent: track_order}
+
+  - id: NLU_004
+    title: ALL CAPS input
+    tags: [nlu, regression]
+    steps:
+      - user: "WHERE IS MY ORDER ${known_order}"
+        expect: {contains: "${known_order_status}"}
+
+  - id: NLU_005
+    title: Emojis in the message
+    tags: [nlu, regression]
+    steps:
+      - user: "Hello 👋"
+        expect: {intent: greeting, contains: "ShopBot"}
+      - user: "where is my order 📦"
+        expect: {contains: "order number"}
+
+  - id: NLU_006
+    title: Slang and abbreviations
+    tags: [nlu, regression]
+    steps:
+      - user: "can u track my ordr pls"
+        expect: {contains: "order number"}
+      - user: "thx"
+        expect: {contains: "welcome"}
+
+  - id: NLU_007
+    title: Negation is respected
+    tags: [nlu, smoke, regression]
+    steps:
+      - user: "I don't want to cancel my order"
+        expect:
+          contains: "won't cancel"
+          not_contains: ["connect you to an agent"]
+
+  - id: NLU_008
+    title: Two questions in one message get two answers
+    tags: [nlu, regression]
+    steps:
+      - user: "What are your hours and how do refunds work?"
+        expect:
+          min_messages: 2
+          contains_all: ["9 AM to 9 PM", "30 days"]
+
+  - id: NLU_009
+    title: Order number in different formats
+    tags: [nlu, regression]
+    data: {dataset: order_formats.csv}
+    steps:
+      - user: "${message}"
+        expect: {contains: "${expected}"}
+
+  - id: NLU_010
+    title: Very long input is rejected with a clear message
+    tags: [nlu, regression]
+    steps:
+      - user: "${long_text}"
+        expect: {contains: "too long"}
+
+  - id: NLU_011
+    title: Only punctuation falls back gracefully
+    tags: [nlu, regression]
+    steps:
+      - user: "!!!???"
+        expect: {contains: "didn't understand"}
+
+variables:
+  long_text: "Please help me with my order. Please help me with my order. Please help me with my order. Please help me with my order. Please help me with my order. Please help me with my order. Please help me with my order. Please help me with my order. Please help me with my order. Please help me with my order. Please help me with my order. Please help me with my order. Please help me with my order. Please help me with my order. Please help me with my order. Please help me with my order. Please help me with my order. Please help me with my order. Please help me with my order. Please help me with my order. Please help me with my order. Please help me with my order. Please help me with my order. Please help me with my order. Please help me with my order. Please help me with my order. Please help me with my order. Please help me with my order. Please help me with my order. Please help me with my order. Please help me with my order. Please help me with my order. Please help me with my order. Please help me with my order. Please help me with my order. Please help me with my order. Please help me with my order. Please help me with my order. Please help me with my order. Please help me with my order. Please help me with my order. Please help me with my order. Please help me with my order. Please help me with my order. Please help me with my order. Please help me with my order. Please help me with my order. Please help me with my order. Please help me with my order. Please help me with my order. Please help me with my order. Please help me with my order. Please help me with my order. Please help me with my order. Please help me with my order. Please help me with my order. Please help me with my order. Please help me with my order. Please help me with my order. Please help me with my order. Please help me with my order. Please help me with my order. Please help me with my order. Please help me with my order. Please help me with my order."
