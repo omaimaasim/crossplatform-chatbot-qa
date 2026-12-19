@@ -26,6 +26,7 @@ def _violations(drv: WebChatDriver) -> list[str]:
 @pytest.mark.smoke
 @pytest.mark.regression
 @pytest.mark.requirement("R-UX-03")
+@pytest.mark.requirement("BP-09")
 def test_no_serious_axe_violations_with_chat_open(web_driver: WebChatDriver) -> None:
     web_driver.ask("Hi")
     problems = _violations(web_driver)

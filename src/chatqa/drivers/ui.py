@@ -12,6 +12,7 @@ Locator keys a profile provides (``locators/<platform>.yaml``):
 
 from __future__ import annotations
 
+import contextlib
 from abc import abstractmethod
 from pathlib import Path
 from typing import Any
@@ -70,13 +71,7 @@ class UIChatDriver(ChatbotDriver):
         if self._has("launcher") and not self._visible("input"):
             self._click(self._first("launcher"))
         poll_until(lambda: self._visible("input"), self._timeout(None), message="chat input to appear")
-        # Let the welcome message / restored history finish rendering, so it is never counted as part of
-        # the first reply (seen on slow CI machines).
-        waits = self.profile.waits
-        if self.profile.expectations.welcome_contains:  # the bot is known to greet: wait for the greeting
-            poll_until(lambda: self.bot_message_count() > 0, self._timeout(None), waits.poll_ms,
-                       message="the welcome message")
-        wait_until_stable(self.bot_message_count, waits.stable_ms, self._timeout(None), waits.poll_ms)
+        self._settle()
 
     def close_chat(self) -> None:
         if self._has("close") and self._visible("close"):
@@ -117,8 +112,21 @@ class UIChatDriver(ChatbotDriver):
     def restart_conversation(self) -> None:
         if not self._has("restart"):
             raise UnsupportedOperation("profile has no 'restart' locator")
+        before = self.bot_message_count()
         self._click(self._first("restart"))
         self.transcript.entries.clear()
+        with contextlib.suppress(Exception):  # old messages usually vanish at once; the count may still match
+            poll_until(lambda: self.bot_message_count() != before, 3000, message="the conversation to reset")
+        self._settle()
+
+    def _settle(self) -> None:
+        """Let the welcome message / restored history finish rendering, so it is never counted as part of
+        the next reply (seen on slow CI machines and right after a restart)."""
+        waits = self.profile.waits
+        if self.profile.expectations.welcome_contains:  # the bot is known to greet: wait for the greeting
+            poll_until(lambda: self.bot_message_count() > 0, self._timeout(None), waits.poll_ms,
+                       message="the welcome message")
+        wait_until_stable(self.bot_message_count, waits.stable_ms, self._timeout(None), waits.poll_ms)
 
     def is_typing_indicator_visible(self) -> bool:
         return self._visible("typing_indicator")

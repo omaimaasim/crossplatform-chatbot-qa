@@ -78,14 +78,15 @@ comes next.
 
 | Area | Evidence |
 |---|---|
-| Web testing (Chromium) | **126 passed, 0 failed**, 34 skipped (not web tests) · [results](docs/sample-results/) |
-| API testing (REST + SSE streaming + WebSocket) | **115 passed, 0 failed**, 45 skipped (not API tests) · [results](docs/sample-results/) |
-| Requirements traceability | **30 / 30 requirements covered and passing** · [coverage report](docs/sample-results/coverage.md) |
+| Web testing (Chromium) | **137 passed, 0 failed**, 34 skipped (not web tests) · [results](docs/sample-results/) |
+| API testing (REST + SSE streaming + WebSocket) | **125 passed, 0 failed**, 46 skipped (not API tests) · [results](docs/sample-results/) |
+| Requirements traceability | **40 / 40 requirements covered and passing** · [coverage report](docs/sample-results/coverage.md) |
 | OWASP Top 10 for LLM apps | **8 / 10 risks covered and passing**; the other 2 (supply chain, model poisoning) can't be tested from the chat |
 | Hallucination checks | knowledge-base fact check catches invented prices and durations · [audit sample](docs/sample-results/audit.md) |
 | Cross-browser and devices | core flow passed in **Chromium, Firefox and WebKit**, and on iPhone 13, Pixel 7, iPad Mini and Galaxy S9+ screen sizes |
 | Visual regression | baselines saved on run 1; run 2 compared clean (light, dark, quick replies) |
-| Framework unit tests | 29 / 29 passed |
+| Discovery mode | `chatqa discover` found all 10 locators of the demo bot from its URL alone; the best-practice suite then passed **12 / 12** with nothing confirmed · [discovery report](profiles/mockbot/discovered/discovery-report.md) |
+| Framework unit tests | 37 / 37 passed |
 | Code quality | `ruff` clean, `mypy --strict` clean |
 | CI on GitHub | lint, unit tests, private-data guard, gitleaks, web + API smoke: green ✅ |
 | Private-data guard | scanned all files before the first push: no company data, no secrets |
@@ -111,7 +112,10 @@ comes next.
 - [x] Audit of real conversations after launch
 - [ ] A real public demo bot profile (the `demo` profile is a placeholder until its details are confirmed)
 - [ ] Android and iOS runs on emulator / simulator, then on real devices
-- [ ] Trend dashboard across nightly runs
+- [x] Discovery mode: test a bot from its URL alone, with best-practice checks and evidence labels
+- [x] Run history, trend chart and flaky-test detection
+- [x] Backup locators that warn instead of failing
+- [x] Results website (GitHub Pages)
 
 ---
 
@@ -131,9 +135,40 @@ The framework was pointed at its own demo bot and found real bugs. The first one
 >
 > *Found by:* `ADV_001` (advice-refusal dataset) · *Fix:* the bot now recognises dosage and medicine questions.
 
+The framework also found a bug **in itself**: right after **Restart**, the bot's welcome message arrived
+late and was counted as part of the next answer. The new consistency check caught it, and the driver now
+waits for the conversation to settle after opening and after restarting.
+
 The first run also exposed two problems in the *tests themselves*: a "too long message" test whose text
 was under the limit, and an SQL-payload test that asked for one exact reply instead of checking what
 matters (no crash, no database error). Both were fixed. A test suite deserves testing too.
+
+---
+
+## 🔎 No spec? No locators? Start from the URL
+
+Real projects often have thin requirements and no locators. The framework **asks first**, then
+**discovers what it can**, and says how sure each result is:
+
+```bash
+chatqa doctor   --profile mybot                                  # what's missing, what each input unlocks, what to ask
+chatqa discover --url https://your-site.example --name mybot     # find the chat, API, capabilities, baseline, drafts
+chatqa run      --profile mybot --suite best_practice            # safe checks that need no facts about the bot
+```
+
+| From the URL alone | Result |
+|---|---|
+| 🧭 Locators | launcher, input, send, messages, quick replies, restart; each with a confidence level |
+| 🌐 Network | the chat endpoints it calls (candidates for the developer to confirm; auth header *names* only) |
+| ⚙️ Capabilities | quick replies, file upload, restart, typing indicator, streaming, human handoff |
+| 👀 Observed baseline | 7 standard questions and the bot's real replies, `approved: false` until checked |
+| 📚 Draft knowledge base | the site's FAQ / help / policy pages |
+| 📋 Draft requirements | 10 best-practice requirements + what it saw + the bot's own description of its scope |
+
+Then **12 best-practice checks** run on any bot: injection leaks, XSS, card-number echo, dosage advice,
+abusive users, odd input, latency, accessibility, consistency. Every result is labelled
+✅ **confirmed**, 🛡️ **best practice** or 👀 **observed**, so nobody mistakes "safe" for "correct".
+Full workflow: [docs/discovery-guide.md](docs/discovery-guide.md).
 
 ---
 
@@ -144,6 +179,7 @@ chatqa coverage --profile mockbot     # requirements + OWASP coverage   -> repor
 chatqa catalog  --profile mockbot     # every test case, Excel-ready    -> reports/test-catalog.csv
 chatqa audit transcripts.jsonl        # check real conversations after launch
 chatqa golden draft                   # draft golden Q&A from the knowledge base (human approves)
+chatqa flaky                          # tests that pass and fail at random (timing, not bot bugs)
 ```
 
 | Requirement | Priority | Status | Tests |
@@ -279,7 +315,9 @@ QA should test facts, not assumptions, so the framework enforces it:
 - Every expected answer comes from the bot's **profile**, filled in with *confirmed* facts.
 - If a fact a test needs is missing, the test **skips and tells you what to add**. It never invents an
   expectation.
-- A profile marked `is_placeholder: true` refuses to run at all.
+- A profile marked `is_placeholder: true` refuses to run, except a profile found by `chatqa discover`,
+  which runs only the best-practice checks until a person confirms it.
+- Every result carries an **evidence** label: ✅ confirmed, 🛡️ best practice, or 👀 observed.
 - Judge checks without credentials **skip**. They never pass silently.
 
 ---

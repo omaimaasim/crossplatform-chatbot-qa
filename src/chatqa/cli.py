@@ -24,6 +24,7 @@ SUITES = {
     "llm": "llm_quality", "security": "security", "ui": "ui", "visual": "visual", "a11y": "accessibility",
     "performance": "performance", "network": "network", "mobile": "mobile", "compatibility": "compatibility",
     "api": "api", "localization": "localization", "privacy": "privacy", "analytics": "analytics",
+    "best_practice": "best_practice",
 }
 
 
@@ -73,6 +74,74 @@ def new_profile(
     where = "PUBLIC (will be committed)" if public else "private (git-ignored, never committed)"
     console.print(f"[green]Created {where} profile:[/] {target}\nFill in profile.yaml and locators/, then run:"
                   f"\n  chatqa run --profile {name} --platform web --suite smoke")
+
+
+@app.command()
+def doctor(profile: Annotated[str, typer.Option(help="profile folder name")] = "mockbot") -> None:
+    """Show which inputs a profile has, which are missing, and which tests each one unlocks."""
+    from chatqa.intake import ALWAYS, check
+
+    prof, _ = _profile(profile)
+    table = Table("Input", "Status", "Level", "Unlocks", "Ask the bot owner")
+    missing_required = 0
+    for item, ok in check(prof):
+        missing_required += item.level == "required" and not ok
+        table.add_row(item.key, "[green]✓ have it[/]" if ok else "[red]✗ missing[/]", item.level, item.unlocks,
+                      "" if ok else item.ask)
+    console.print(f"[bold]Profile {profile}[/] · status: {prof.status}")
+    console.print(table)
+    if prof.status == "discovered":
+        console.print("[yellow]Found by `chatqa discover`: review discovered/discovery-report.md.[/]")
+    console.print(f"[bold]Runs even with nothing confirmed[/] (suite best_practice): {ALWAYS}.")
+    if missing_required:
+        console.print("[red]Required inputs are missing: try `chatqa discover --url <site>`.[/]")
+        raise typer.Exit(1)
+
+
+@app.command()
+def discover(
+    url: Annotated[str, typer.Option(help="page where the chat widget lives")],
+    name: Annotated[str, typer.Option(help="profile name to create or update")],
+    public: Annotated[bool, typer.Option(help="write under profiles/ (committed) instead of private/")] = False,
+    baseline: Annotated[bool, typer.Option(help="ask the standard questions and record the replies")] = True,
+    headed: Annotated[bool, typer.Option(help="show the browser")] = False,
+    max_pages: Annotated[int, typer.Option(help="most FAQ / help pages to save as KB drafts")] = 10,
+) -> None:
+    """Learn an unknown chatbot from its URL: locators, API, capabilities, baseline, KB and requirement drafts.
+
+    Only use it on a bot you own or are allowed to test. It sends about 7 messages.
+    """
+    from chatqa import discover as disc
+
+    root = PROJECT_ROOT / ("profiles" if public else "private") / name
+    console.print(f"[bold]Discovering[/] {url} -> {root}")
+    found = disc.Discoverer(url, headless=not headed, max_kb_pages=max_pages).run(ask_baseline=baseline)
+    for path in disc.write(found, root, name):
+        console.print(f"  wrote {path.relative_to(PROJECT_ROOT)}")
+    for problem in found.problems:
+        console.print(f"[yellow]! {problem}[/]")
+    console.print(f"[green]{len(found.locators)} locators, {sum(found.capabilities.values())} capabilities, "
+                  f"{len(found.baseline)} observed replies, {len(found.kb_pages)} KB drafts.[/] Next: "
+                  f"chatqa doctor --profile {name}")
+
+
+@app.command()
+def flaky(
+    platform: Annotated[str | None, typer.Option(help="only this platform")] = None,
+    last: Annotated[int, typer.Option(help="how many recent runs to look at")] = 10,
+    out: Annotated[Path, typer.Option(help="reports folder")] = Path("reports"),
+) -> None:
+    """List tests that both passed and failed in recent runs (timing problems, not bot bugs)."""
+    from chatqa.reporting import history
+
+    runs = history.load(out, platform, last)
+    found = history.flaky(runs)
+    table = Table("Test", "Failed / runs", "Flip rate")
+    for f in found:
+        table.add_row(f["test"], f"{f['failed']} / {f['runs']}", f"{f['flip_rate']:.0%}")
+    console.print(f"{len(runs)} runs looked at, {len(found)} flaky test(s)")
+    if found:
+        console.print(table)
 
 
 @app.command("profiles")

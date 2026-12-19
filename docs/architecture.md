@@ -49,6 +49,9 @@ UI bots stream text and show typing indicators. `UIChatDriver.wait_for_bot_reply
    **and** the typing indicator is gone;
 4. returns a `BotTurn` with every new bubble, quick replies, cards, latency and time to first token.
 
+Before the first question and right after a restart, the driver waits for the welcome message and for the
+message count to settle, so a late greeting is never counted as part of an answer.
+
 The API driver measures the same numbers from the HTTP response or the SSE/WebSocket stream.
 
 ## Profiles
@@ -80,3 +83,18 @@ name wins over a public one. `environments:` in a profile overrides URLs per `CH
 multi-intent replies, quick replies, carousel, handoff, rate limiting, session timeout, PII masking,
 analytics events, uploads, SSE and WebSocket, and fault injection (`X-Mock-Fault: 500|503|slow`).
 Its chat widget has stable `data-testid` attributes, so it is a realistic, reproducible target.
+
+## Discovery, evidence and history
+
+- `chatqa/intake.py` lists every input a profile can have, its level (required / recommended / optional) and
+  the tests it unlocks; `chatqa doctor` prints it with the question to ask the bot owner.
+- `chatqa/discover.py` drives a real browser: it injects small JS helpers to find controls, watches DOM
+  mutations to tell user and bot messages apart, and listens to network traffic. It writes only the URL
+  and locators into the profile (`status: discovered`); everything else goes to `discovered/` for review.
+- Locators may list `fallbacks`. Drivers try them only when the main locator finds nothing, and
+  `drivers/healing.py` logs each use once, so a stale locator is fixed instead of silently patched.
+- Each test carries an evidence label (`@pytest.mark.evidence`, or implied by `best_practice`), which is
+  recorded in the results and shown in the dashboard.
+- `reporting/history.py` appends one line per run to `reports/history/history.jsonl`; the dashboard shows the
+  pass-rate trend and flaky tests (passed and failed in recent runs of the same profile and platform).
+- `reporting/site.py` turns a results folder into a static site; `.github/workflows/pages.yml` publishes it.

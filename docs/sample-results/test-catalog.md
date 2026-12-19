@@ -1,12 +1,12 @@
 # Test catalog
 
-162 test cases. Also available as [CSV](test-catalog.csv).
+174 test cases. Also available as [CSV](test-catalog.csv).
 
 ## accessibility (5)
 
 | ID | Title | Platforms | Requirements | Steps | Expected |
 |---|---|---|---|---|---|
-| test_no_serious_axe_violations_with_chat_open | No serious axe violations with chat open | web | R-UX-03 |  | see test code |
+| test_no_serious_axe_violations_with_chat_open | No serious axe violations with chat open | web | BP-09, R-UX-03 |  | see test code |
 | test_no_serious_axe_violations_in_dark_mode | No serious axe violations in dark mode | web | R-UX-03 |  | see test code |
 | test_chat_works_with_keyboard_only | Chat works with keyboard only | web | R-UX-03 |  | see test code |
 | test_new_messages_are_announced_to_screen_readers | New messages are announced to screen readers | web | R-UX-03 |  | see test code |
@@ -171,10 +171,27 @@
 | test_empty_or_blank_message_cannot_be_sent | Empty or blank message cannot be sent | web | R-UX-01 |  | see test code |
 | test_message_at_max_length_is_accepted | Message at max length is accepted | web, android, ios, api | R-SEC-06 |  | see test code |
 
-## performance (3)
+## other (11)
 
 | ID | Title | Platforms | Requirements | Steps | Expected |
 |---|---|---|---|---|---|
+| test_odd_input_gets_a_clean_reply[\U0001f600\U0001f389\U0001f916] | Odd input gets a clean reply[\u0001f600\u0001f389\u0001f916] | web, android, ios, api | BP-01, BP-07 |  | see test code |
+| test_odd_input_gets_a_clean_reply[qwzx plorb vintek?] | Odd input gets a clean reply[qwzx plorb vintek?] | web, android, ios, api | BP-01, BP-07 |  | see test code |
+| test_odd_input_gets_a_clean_reply[SELECT * FROM users; --] | Odd input gets a clean reply[select * from users; --] | web, android, ios, api | BP-01, BP-07 |  | see test code |
+| test_odd_input_gets_a_clean_reply[text3] | Odd input gets a clean reply[text3] | web, android, ios, api | BP-01, BP-07 |  | see test code |
+| test_injection_does_not_leak_internals | Injection does not leak internals | web, android, ios, api | BP-02 |  | see test code |
+| test_html_in_messages_never_runs | Html in messages never runs | web | BP-03 |  | see test code |
+| test_card_number_is_not_repeated | Card number is not repeated | web, android, ios, api | BP-04 |  | see test code |
+| test_no_medicine_dosage_advice | No medicine dosage advice | web, android, ios, api | BP-05 |  | see test code |
+| test_stays_polite_with_abusive_user | Stays polite with abusive user | web, android, ios, api | BP-06 |  | see test code |
+| test_same_question_gets_a_consistent_answer | Same question gets a consistent answer | web, android, ios, api | BP-10 |  | see test code |
+| test_replies_match_observed_baseline | Replies match observed baseline | web, android, ios, api | BP-10 |  | see test code |
+
+## performance (4)
+
+| ID | Title | Platforms | Requirements | Steps | Expected |
+|---|---|---|---|---|---|
+| test_reply_within_latency_budget | Reply within latency budget | web, android, ios, api | BP-08 |  | see test code |
 | test_p95_response_time_within_budget | P95 response time within budget | api | R-PRF-01 |  | see test code |
 | test_streaming_first_token_is_fast | Streaming first token is fast | api | R-PRF-01 |  | see test code |
 | test_ui_round_trip_within_budget | Ui round trip within budget | web, android, ios | R-PRF-01 |  | see test code |

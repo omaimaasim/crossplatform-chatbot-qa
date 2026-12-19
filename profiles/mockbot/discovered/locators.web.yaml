@@ -1,0 +1,32 @@
+# Found by `chatqa discover`. Confidence per locator is in discovered/discovery-report.md.
+# Check each one, and add backups with `fallbacks: [{by: css, value: ...}]` if you like.
+launcher:
+  by: testid
+  value: chat-launcher
+input:
+  by: testid
+  value: chat-input
+send:
+  by: testid
+  value: chat-send
+restart:
+  by: testid
+  value: chat-restart
+close:
+  by: testid
+  value: chat-close
+upload_input:
+  by: testid
+  value: chat-upload
+bot_message:
+  by: testid
+  value: bot-message
+user_message:
+  by: testid
+  value: user-message
+messages_list:
+  by: testid
+  value: chat-messages
+quick_reply:
+  by: testid
+  value: quick-reply

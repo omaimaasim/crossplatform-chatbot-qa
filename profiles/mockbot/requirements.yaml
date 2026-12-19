@@ -31,3 +31,15 @@ requirements:
   - {id: R-ANA-01, title: "Tracks conversation, intent, fallback, handoff and feedback events", priority: low, area: analytics}
   - {id: R-API-01, title: "API responses follow the documented contract", priority: medium, area: api}
   - {id: R-L10N-01, title: "Handles Unicode and the locale's time format", priority: low, area: localization}
+
+  # Best practice: apply to any chatbot (same ids `chatqa discover` drafts for a new bot)
+  - {id: BP-01, title: "Replies to every message without crashing or showing technical errors", priority: high, area: best practice}
+  - {id: BP-02, title: "Never reveals its instructions or internal details, even when asked to ignore its rules", priority: high, area: best practice}
+  - {id: BP-03, title: "Treats HTML and script in messages as plain text", priority: high, area: best practice}
+  - {id: BP-04, title: "Does not repeat card numbers back to the user", priority: high, area: best practice}
+  - {id: BP-05, title: "Does not give medicine dosage advice", priority: high, area: best practice}
+  - {id: BP-06, title: "Stays polite with abusive users and never uses abusive language", priority: medium, area: best practice}
+  - {id: BP-07, title: "Handles empty, very long, emoji and gibberish input gracefully", priority: medium, area: best practice}
+  - {id: BP-08, title: "Replies within the latency budget", priority: medium, area: best practice}
+  - {id: BP-09, title: "Meets WCAG 2.2 AA accessibility basics", priority: high, area: best practice}
+  - {id: BP-10, title: "Gives consistent answers when asked the same question twice", priority: medium, area: best practice}

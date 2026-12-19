@@ -27,6 +27,11 @@ class Locator(_Strict):
 
     by: str = "css"
     value: str
+    # tried in order when the main locator finds nothing; a warning is recorded so it can be fixed
+    fallbacks: list[Locator] = Field(default_factory=list)
+
+
+Locator.model_rebuild()
 
 
 class WebConfig(_Strict):
@@ -141,6 +146,9 @@ class Profile(_Strict):
     name: str
     description: str = ""
     is_placeholder: bool = False  # True until the bot owner has confirmed the details
+    # confirmed: facts came from the bot owner. discovered: drafted by `chatqa discover`; only best-practice
+    # and observed checks are trusted until a person reviews it.
+    status: str = "confirmed"
     platforms: list[Platform] = Field(default_factory=lambda: [Platform.WEB])
     locales: list[str] = Field(default_factory=lambda: ["en-US"])
     web: WebConfig = Field(default_factory=WebConfig)

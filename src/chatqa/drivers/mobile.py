@@ -20,6 +20,7 @@ from chatqa.config.profile import Locator, MobileConfig, Profile
 from chatqa.config.settings import Platform, Settings
 from chatqa.core.exceptions import InfrastructureError, UnsupportedOperation
 from chatqa.core.waits import poll_until
+from chatqa.drivers import healing
 from chatqa.drivers.base import Capability
 from chatqa.drivers.ui import UIChatDriver
 
@@ -103,9 +104,15 @@ class AppiumChatDriver(UIChatDriver):
 
     # ---------------- primitives ----------------
     def _find_all(self, key: str, parent: Any = None) -> list[Any]:
-        by, value = self._by(self.profile.locator(self.platform, key))
+        loc = self.profile.locator(self.platform, key)
         root = parent if parent is not None else self.driver
-        return list(root.find_elements(by, value))
+        found = list(root.find_elements(*self._by(loc)))
+        for backup in loc.fallbacks if not found else []:
+            found = list(root.find_elements(*self._by(backup)))
+            if found:
+                healing.record(str(self.platform), key, loc.value, backup.value)
+                break
+        return found
 
     def _text_of(self, element: Any) -> str:
         return str(element.text or element.get_attribute("label") or element.get_attribute("content-desc") or "")

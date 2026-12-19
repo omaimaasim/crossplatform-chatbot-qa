@@ -2,10 +2,10 @@
   "meta": {
     "profile": "mockbot",
     "platform": "web",
-    "generated_at": "2026-12-19T16:09:15+00:00"
+    "generated_at": "2026-12-19T16:52:15+00:00"
   },
   "totals": {
-    "passed": 126,
+    "passed": 137,
     "failed": 0,
     "skipped": 34,
     "pass_rate": 1.0
@@ -62,7 +62,7 @@
       "skipped": 2
     },
     "performance": {
-      "passed": 1,
+      "passed": 2,
       "failed": 0,
       "skipped": 2
     },
@@ -85,13 +85,30 @@
       "passed": 3,
       "failed": 0,
       "skipped": 0
+    },
+    "uncategorised": {
+      "passed": 10,
+      "failed": 0,
+      "skipped": 0
     }
   },
   "by_platform": {
     "web": {
+      "passed": 137,
+      "failed": 0,
+      "skipped": 34
+    }
+  },
+  "by_evidence": {
+    "confirmed": {
       "passed": 126,
       "failed": 0,
       "skipped": 34
+    },
+    "best_practice": {
+      "passed": 11,
+      "failed": 0,
+      "skipped": 0
     }
   },
   "latency_ms": {
@@ -103,5 +120,14 @@
     "p99": 0.0
   },
   "intent_accuracy": null,
-  "security_findings": []
+  "security_findings": [],
+  "trend": [
+    {
+      "run_at": "2026-12-19T16:52:15+00:00",
+      "passed": 137,
+      "failed": 0,
+      "pass_rate": 1.0
+    }
+  ],
+  "flaky": []
 }

@@ -10,6 +10,7 @@ from playwright.sync_api import Page
 
 from chatqa.config.profile import Locator, Profile
 from chatqa.config.settings import Platform
+from chatqa.drivers import healing
 from chatqa.drivers.base import Capability
 from chatqa.drivers.ui import UIChatDriver
 
@@ -50,7 +51,17 @@ class WebChatDriver(UIChatDriver):
 
     # ---- primitives ----
     def selector(self, key: str) -> str:
-        return to_playwright_selector(self.profile.locator(self.platform, key))
+        """The main locator, or the first backup that matches when the main one finds nothing."""
+        loc = self.profile.locator(self.platform, key)
+        primary = to_playwright_selector(loc)
+        if not loc.fallbacks or self.page.locator(primary).count():
+            return primary
+        for backup in loc.fallbacks:
+            candidate = to_playwright_selector(backup)
+            if self.page.locator(candidate).count():
+                healing.record(str(self.platform), key, primary, candidate)
+                return candidate
+        return primary
 
     def locator(self, key: str) -> PwLocator:
         """Expose a Playwright locator for web-only UI tests."""

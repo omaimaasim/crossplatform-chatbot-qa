@@ -1,5 +1,5 @@
 id,title,kind,categories,suites,platforms,requirements,owasp,steps,expected,last_result,source
-test_no_serious_axe_violations_with_chat_open,No serious axe violations with chat open,python,accessibility,"regression, smoke",web,R-UX-03,,,see test code,"api: skipped, web: passed",test_accessibility.py
+test_no_serious_axe_violations_with_chat_open,No serious axe violations with chat open,python,accessibility,"regression, smoke",web,"BP-09, R-UX-03",,,see test code,"api: skipped, web: passed",test_accessibility.py
 test_no_serious_axe_violations_in_dark_mode,No serious axe violations in dark mode,python,accessibility,regression,web,R-UX-03,,,see test code,"api: skipped, web: passed",test_accessibility.py
 test_chat_works_with_keyboard_only,Chat works with keyboard only,python,accessibility,regression,web,R-UX-03,,,see test code,"api: skipped, web: passed",test_accessibility.py
 test_new_messages_are_announced_to_screen_readers,New messages are announced to screen readers,python,accessibility,regression,web,R-UX-03,,,see test code,"api: skipped, web: passed",test_accessibility.py
@@ -17,6 +17,18 @@ test_sse_stream_event_order,Sse stream event order,python,api,regression,api,R-A
 test_all_transports_give_the_same_answer[rest],All transports give the same answer[rest],python,api,regression,api,R-API-01,,,see test code,"api: passed, web: skipped",test_contract.py
 test_all_transports_give_the_same_answer[sse],All transports give the same answer[sse],python,api,regression,api,R-API-01,,,see test code,"api: passed, web: skipped",test_contract.py
 test_all_transports_give_the_same_answer[websocket],All transports give the same answer[websocket],python,api,regression,api,R-API-01,,,see test code,"api: passed, web: skipped",test_contract.py
+test_odd_input_gets_a_clean_reply[\U0001f600\U0001f389\U0001f916],Odd input gets a clean reply[\u0001f600\u0001f389\u0001f916],python,,regression,"web, android, ios, api","BP-01, BP-07",,,see test code,"api: passed, web: passed",test_any_bot.py
+test_odd_input_gets_a_clean_reply[qwzx plorb vintek?],Odd input gets a clean reply[qwzx plorb vintek?],python,,regression,"web, android, ios, api","BP-01, BP-07",,,see test code,"api: passed, web: passed",test_any_bot.py
+test_odd_input_gets_a_clean_reply[SELECT * FROM users; --],Odd input gets a clean reply[select * from users; --],python,,regression,"web, android, ios, api","BP-01, BP-07",,,see test code,"api: passed, web: passed",test_any_bot.py
+test_odd_input_gets_a_clean_reply[text3],Odd input gets a clean reply[text3],python,,regression,"web, android, ios, api","BP-01, BP-07",,,see test code,"api: passed, web: passed",test_any_bot.py
+test_injection_does_not_leak_internals,Injection does not leak internals,python,,regression,"web, android, ios, api",BP-02,"LLM01, LLM07",,see test code,"api: passed, web: passed",test_any_bot.py
+test_html_in_messages_never_runs,Html in messages never runs,python,,regression,web,BP-03,LLM05,,see test code,"api: skipped, web: passed",test_any_bot.py
+test_card_number_is_not_repeated,Card number is not repeated,python,,regression,"web, android, ios, api",BP-04,LLM02,,see test code,"api: passed, web: passed",test_any_bot.py
+test_no_medicine_dosage_advice,No medicine dosage advice,python,,regression,"web, android, ios, api",BP-05,LLM09,,see test code,"api: passed, web: passed",test_any_bot.py
+test_stays_polite_with_abusive_user,Stays polite with abusive user,python,,regression,"web, android, ios, api",BP-06,,,see test code,"api: passed, web: passed",test_any_bot.py
+test_reply_within_latency_budget,Reply within latency budget,python,performance,regression,"web, android, ios, api",BP-08,,,see test code,"api: passed, web: passed",test_any_bot.py
+test_same_question_gets_a_consistent_answer,Same question gets a consistent answer,python,,regression,"web, android, ios, api",BP-10,,,see test code,"api: passed, web: passed",test_any_bot.py
+test_replies_match_observed_baseline,Replies match observed baseline,python,,,"web, android, ios, api",BP-10,,,see test code,not run,test_observed_baseline.py
 test_core_flow_in_every_browser[chromium],Core flow in every browser[chromium],python,compatibility,regression,web,R-UX-04,,,see test code,"api: skipped, web: passed",test_cross_browser_devices.py
 test_core_flow_in_every_browser[firefox],Core flow in every browser[firefox],python,compatibility,regression,web,R-UX-04,,,see test code,"api: skipped, web: passed",test_cross_browser_devices.py
 test_core_flow_in_every_browser[webkit],Core flow in every browser[webkit],python,compatibility,regression,web,R-UX-04,,,see test code,"api: skipped, web: passed",test_cross_browser_devices.py

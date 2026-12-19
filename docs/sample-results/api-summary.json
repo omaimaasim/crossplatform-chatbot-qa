@@ -2,12 +2,12 @@
   "meta": {
     "profile": "mockbot",
     "platform": "api",
-    "generated_at": "2026-12-19T16:11:22+00:00"
+    "generated_at": "2026-12-19T16:54:30+00:00"
   },
   "totals": {
-    "passed": 115,
+    "passed": 125,
     "failed": 0,
-    "skipped": 45,
+    "skipped": 46,
     "pass_rate": 1.0
   },
   "by_category": {
@@ -62,7 +62,7 @@
       "skipped": 1
     },
     "performance": {
-      "passed": 2,
+      "passed": 3,
       "failed": 0,
       "skipped": 1
     },
@@ -85,23 +85,49 @@
       "passed": 0,
       "failed": 0,
       "skipped": 3
+    },
+    "uncategorised": {
+      "passed": 9,
+      "failed": 0,
+      "skipped": 1
     }
   },
   "by_platform": {
     "api": {
+      "passed": 125,
+      "failed": 0,
+      "skipped": 46
+    }
+  },
+  "by_evidence": {
+    "confirmed": {
       "passed": 115,
       "failed": 0,
       "skipped": 45
+    },
+    "best_practice": {
+      "passed": 10,
+      "failed": 0,
+      "skipped": 1
     }
   },
   "latency_ms": {
     "count": 20,
-    "avg": 309.1,
-    "p50": 309.4,
-    "p90": 310.1,
-    "p95": 310.3,
-    "p99": 310.8
+    "avg": 308.0,
+    "p50": 307.9,
+    "p90": 309.0,
+    "p95": 309.1,
+    "p99": 309.7
   },
   "intent_accuracy": 1.0,
-  "security_findings": []
+  "security_findings": [],
+  "trend": [
+    {
+      "run_at": "2026-12-19T16:54:30+00:00",
+      "passed": 125,
+      "failed": 0,
+      "pass_rate": 1.0
+    }
+  ],
+  "flaky": []
 }

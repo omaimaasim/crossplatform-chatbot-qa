@@ -14,6 +14,7 @@ from typing import Any
 import pytest
 
 from chatqa.reporting.dashboard import CATEGORIES
+from chatqa.testing import evidence_of
 
 ALL_PLATFORMS = ["web", "android", "ios", "api"]
 
@@ -51,6 +52,7 @@ def _record(item: pytest.Item) -> dict[str, Any]:
         "platforms": list(platforms.args) if platforms else ALL_PLATFORMS,
         "requirements": sorted({str(a) for m in item.iter_markers("requirement") for a in m.args}),
         "owasp": sorted({str(a) for m in item.iter_markers("owasp") for a in m.args}),
+        "evidence": evidence_of(item),
         "description": (lt.test.description if lt is not None else ""),
         "steps": steps,
         "expected": expected,

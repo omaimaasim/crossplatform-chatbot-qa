@@ -102,7 +102,7 @@ def platform(pytestconfig: pytest.Config) -> Platform:
 @pytest.fixture(scope="session")
 def profile(settings: Settings, platform: Platform) -> Profile:
     prof = load_profile(settings.profile, settings)
-    if prof.is_placeholder:
+    if prof.is_placeholder and prof.status != "discovered":
         pytest.exit(f"Profile '{prof.name}' is still a placeholder: fill in and confirm its details first "
                     f"({prof.root / 'profile.yaml'}).", returncode=4)
     if platform not in prof.platforms:
@@ -114,6 +114,13 @@ def _port_open(host: str, port: int) -> bool:
     with socket.socket() as s:
         s.settimeout(0.3)
         return s.connect_ex((host, port)) == 0
+
+
+@pytest.fixture(autouse=True)
+def _discovered_profile_guard(request: pytest.FixtureRequest, profile: Profile) -> None:
+    """A profile found by `chatqa discover` runs only the best-practice checks until a person confirms it."""
+    if profile.is_placeholder and not request.node.get_closest_marker("best_practice"):
+        pytest.skip("profile was found by `chatqa discover` and is not confirmed yet: only best-practice checks run")
 
 
 @pytest.fixture(scope="session", autouse=True)

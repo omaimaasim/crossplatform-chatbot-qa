@@ -10,6 +10,7 @@ import pytest
 from chatqa.config.settings import Settings
 from chatqa.core.logging import get_logger
 from chatqa.reporting.dashboard import CATEGORIES, write_reports
+from chatqa.testing import evidence_of
 
 log = get_logger("collector")
 
@@ -44,6 +45,7 @@ class ResultCollector:
                 + ([props["testrail_id"]] if props.get("testrail_id") else []),
                 "requirements": sorted({str(a) for m in item.iter_markers("requirement") for a in m.args}),
                 "owasp": sorted({str(a) for m in item.iter_markers("owasp") for a in m.args}),
+                "evidence": evidence_of(item),
                 "latencies_ms": props.get("latencies_ms", []),
                 "intent_checks": props.get("intent_checks", []),
                 "transcript": props.get("transcript", ""),

@@ -78,6 +78,8 @@ markers = [
     "analytics: analytics events",
     "platforms(*names): platforms a test supports (web, android, ios, api)",
     "needs_judge: needs an LLM API key",
+    "best_practice: checks that need no facts about the bot (work on any chatbot)",
+    "evidence(kind): what the verdict rests on: confirmed | best_practice | observed",
 ]
 
 [tool.ruff]
