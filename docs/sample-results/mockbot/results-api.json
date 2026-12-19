@@ -585,8 +585,8 @@
     "message": ""
   },
   {
-    "nodeid": "tests/best_practice/test_any_bot.py::test_odd_input_gets_a_clean_reply[text3]",
-    "name": "test_odd_input_gets_a_clean_reply[text3]",
+    "nodeid": "tests/best_practice/test_any_bot.py::test_odd_input_gets_a_clean_reply[very long message]",
+    "name": "test_odd_input_gets_a_clean_reply[very long message]",
     "outcome": "passed",
     "phase": "call",
     "duration_s": 0.562,

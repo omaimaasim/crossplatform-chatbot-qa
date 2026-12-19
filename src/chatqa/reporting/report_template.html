@@ -121,6 +121,8 @@ tr.detail pre { white-space: pre-wrap; margin: 4px 0; font: 12.5px/1.45 ui-monos
 .defect .t { font-weight: 600; }
 .defect .m { color: var(--text-2); font-size: 13px; }
 .list { margin: 0; padding-left: 18px; } .list li { margin: 4px 0; }
+.hero .intro { max-width: 860px; font-size: 16px; line-height: 1.55; margin: 4px 0 16px; opacity: .95; }
+.hero .meta { background: rgba(255,255,255,.1); border: 1px solid rgba(255,255,255,.18); border-radius: 12px; padding: 10px 14px; }
 .home { color: #fff; opacity: .9; text-decoration: none; font-size: 14px; }
 .home:hover { opacity: 1; text-decoration: underline; }
 .verdict .rec { font-size: 16px; margin: 0 0 10px; }
@@ -152,6 +154,7 @@ details summary { cursor: pointer; color: var(--text-2); font-size: 13px; margin
 <header class="hero"><div class="wrap">
   <div class="top"><div class="eyebrow"><a class="home" id="home" href="#" hidden>← All reports</a> <span id="eyebrow">Test Summary Report</span></div><button class="theme" id="theme" type="button">Dark mode</button></div>
   <h1 id="title"></h1>
+  <p class="intro" id="intro" hidden></p>
   <div class="meta" id="meta"></div>
 </div></header>
 <nav class="toc" aria-label="Sections"><div class="wrap">
@@ -217,7 +220,9 @@ const $ = id => document.getElementById(id);
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const pct = (a, b) => b ? Math.round(1000 * a / b) / 10 : 0;
 const C = D.context || {};
-const OUT = {passed: ["p-pass", "✓ Passed"], failed: ["p-fail", "✗ Failed"], skipped: ["p-skip", "– Skipped"]};
+const OUT = {passed: ["p-pass", "✓ Passed"], failed: ["p-fail", "✗ Failed"], skipped: ["p-skip", "– Skipped"],
+             inconclusive: ["p-warn", "? Inconclusive"]};
+const shown = t => (D.context.inconclusive || []).includes(t.id) && t.outcome === "failed" ? "inconclusive" : t.outcome;
 const REQ = {PASSING: ["p-pass", "✓ Passing"], FAILING: ["p-fail", "✗ Failing"], SKIPPED: ["p-skip", "– Skipped"],
              "NOT RUN": ["p-skip", "○ Not run"], "NOT COVERED": ["p-warn", "! No test"], "OUT OF SCOPE": ["p-info", "⛔ Not testable from chat"]};
 const EV = {confirmed: "Confirmed", best_practice: "Best practice", observed: "Observed"};
@@ -245,6 +250,7 @@ const T = D.tests, G = D.gate;
 const platforms = Object.keys(D.platforms);
 $("title").textContent = C.title || "Chatbot QA - Test Summary Report";
 document.title = $("title").textContent;
+if (C.intro) { $("intro").hidden = false; $("intro").textContent = C.intro; }
 if (D.home) { $("home").hidden = false; $("home").href = D.home; $("eyebrow").textContent = "· Test Summary Report"; }
 const meta = [["Bot", C.bot], ["Scope", C.release], ["Environment", C.environment], ["Platforms", platforms.map(p => p.toUpperCase()).join(" · ")],
               ["Prepared by", C.prepared_by], ["Generated", D.generated_at]];
@@ -263,7 +269,7 @@ const summaryPoints = [
   ...(C.highlights || [])];
 const md = s => esc(s).replace(/\*\*(.+?)\*\*/g, "<b>$1</b>").replace(/`([^`]+)`/g, "<code>$1</code>");
 const keyFindings = C.key_findings ? C.key_findings.map(md) : summaryPoints;
-$("summary").innerHTML = `<div class="badge-big ${vcls}"><div class="label">Release recommendation</div><div class="value">${G.verdict}</div></div>
+$("summary").innerHTML = `<div class="badge-big ${vcls}"><div class="label">${esc(C.verdict_label || "Release recommendation")}</div><div class="value">${G.verdict}</div></div>
   <div>${C.recommendation ? `<p class="rec"><b>${md(C.recommendation)}</b></p>` : ""}<p class="why">Gate result: ${G.verdict}, because ${esc(G.why)} (see Release gate).</p>
   <h4>Key findings</h4><ul>${keyFindings.map(p => `<li>${p}</li>`).join("")}</ul></div>`;
 
@@ -287,7 +293,7 @@ const kpis = [
   ["Unique test cases", cov.tests ?? new Set(T.map(t => t.id + t.variant)).size, T.length > G.executed ? `${T.length} runs, ${T.length - G.executed} not applicable here` : `${T.length} runs, all applicable`],
   ["Findings", (C.defects || []).length, `${(C.defects || []).filter(d => d.status === "Fixed").length} fixed · ${(C.defects || []).filter(d => d.status !== "Fixed").length} open`],
 ];
-$("kpis").innerHTML = kpis.map(([k, v, d]) => `<div class="kpi"><div class="k">${k}</div><div class="v">${v}</div><div class="d">${d}</div></div>`).join("");
+$("kpis").innerHTML = (C.kpis || kpis).map(([k, v, d]) => `<div class="kpi"><div class="k">${k}</div><div class="v">${v}</div><div class="d">${d}</div></div>`).join("");
 
 // ---------- gate ----------
 $("gateTable").innerHTML = `<tr><th>Criterion</th><th>Target</th><th>Actual</th><th>Result</th><th>Type</th></tr>` +
@@ -365,6 +371,11 @@ $("latency").innerHTML = platforms.map(p => {
   return `<div class="card"><h3>${p.toUpperCase()}</h3><p class="sub">${L.count} timed replies · average ${Math.round(L.avg)} ms${D.platforms[p].intent_accuracy != null ? ` · intent accuracy ${Math.round(D.platforms[p].intent_accuracy * 100)}%` : ""}</p><div class="lat">${rows}</div></div>`;
 }).join("");
 
+// ---------- drop sections that would only say "nothing here" ----------
+const drop = id => { const s = $(id); if (s) s.remove(); const a = document.querySelector(`nav.toc a[href="#${id}"]`); if (a) a.remove(); };
+if (!platforms.some(p => D.platforms[p].latency.count)) drop("performance");
+if (!reqs.length) drop("traceability");
+
 // ---------- defects ----------
 $("defectList").innerHTML = (C.defects || []).map(d => `<div class="defect sev-${esc(d.severity)}">
   <div class="t">${esc(d.id)} · ${esc(d.title)} ${pill(d.status === "Fixed" ? ["p-pass", "✓ Fixed & re-tested"] : d.type === "Observation" ? ["p-warn", "Open · for review"] : ["p-fail", esc(d.status)])} <span class="pill p-skip">${esc(d.severity)}</span> <span class="pill p-info">${esc(d.type || "")}</span></div>
@@ -376,6 +387,7 @@ $("outScope").innerHTML = `<tr><th>Area</th><th>Why not</th><th>Plan</th></tr>` 
 const skips = T.filter(t => t.outcome === "skipped").reduce((m, t) => { const r = t.message.replace(/\(current: [^)]*\)/, "").trim(); m[r] = (m[r] || 0) + 1; return m; }, {});
 $("skipTable").innerHTML = `<tr><th>Reason</th><th class="num">Tests</th></tr>` + Object.entries(skips).sort((a, b) => b[1] - a[1]).map(([r, n]) =>
   `<tr><td>${esc(r)}</td><td class="num">${n}</td></tr>`).join("") + (Object.keys(skips).length ? "" : "<tr><td colspan=2>None: every test applied and ran.</td></tr>");
+if (!Object.keys(skips).length) { const g = $("skipTable").closest(".grid2"); $("skipTable").closest(".card").remove(); g.style.gridTemplateColumns = "1fr"; }
 $("risks").innerHTML = (C.risks || []).map(r => `<li>${esc(r)}</li>`).join("");
 $("next").innerHTML = (C.next_steps || []).map(r => `<li>${esc(r)}</li>`).join("");
 
@@ -392,7 +404,7 @@ function drawLog() {
   $("logN").textContent = `${rows.length} of ${T.length}`;
   $("logTable").innerHTML = `<tr><th>Test</th><th>Area</th><th>Platform</th><th>Result</th><th class="num">Time</th><th>Evidence</th><th>Requirements</th></tr>` +
     rows.map((t, i) => `<tr class="row" data-i="${T.indexOf(t)}"><td><b>${esc(t.title)}</b>${t.variant ? ` <span class="tag">${esc(t.variant)}</span>` : ""}<br><span class="tag">${esc(t.id)}</span></td>
-      <td>${esc(areaName(t.area))}</td><td>${t.platform.toUpperCase()}</td><td>${pill(OUT[t.outcome])}</td><td class="num">${t.duration.toFixed(1)} s</td>
+      <td>${esc(areaName(t.area))}</td><td>${t.platform.toUpperCase()}</td><td>${pill(OUT[shown(t)])}</td><td class="num">${t.duration.toFixed(1)} s</td>
       <td>${EV[t.evidence] || esc(t.evidence)}</td><td>${t.requirements.map(r => `<span class="tag">${esc(r)}</span>`).join("")}${t.owasp.map(r => `<span class="tag">${esc(r)}</span>`).join("")}</td></tr>`).join("");
 }
 $("logTable").onclick = e => {
