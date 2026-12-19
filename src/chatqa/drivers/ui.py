@@ -58,6 +58,16 @@ class UIChatDriver(ChatbotDriver):
             raise LookupError(f"element '{key}' not found")
         return found[0]
 
+    def _is_enabled(self, element: Any) -> bool:  # drivers override; default: assume usable
+        return True
+
+    def _ready_timeout(self) -> int:
+        return self.profile.waits.ready_timeout_ms or self._timeout(None) * 4
+
+    def _ready(self, key: str) -> bool:
+        """Visible AND enabled: many bots disable the input while they load."""
+        return self._has(key) and any(self._is_displayed(e) and self._is_enabled(e) for e in self._find_all(key))
+
     def _visible(self, key: str) -> bool:
         if not self._has(key):
             return False
@@ -70,7 +80,7 @@ class UIChatDriver(ChatbotDriver):
     def open_chat(self) -> None:
         if self._has("launcher") and not self._visible("input"):
             self._click(self._first("launcher"))
-        poll_until(lambda: self._visible("input"), self._timeout(None), message="chat input to appear")
+        poll_until(lambda: self._ready("input"), self._ready_timeout(), message="the chat input to be ready")
         self._settle()
 
     def close_chat(self) -> None:
@@ -89,6 +99,8 @@ class UIChatDriver(ChatbotDriver):
         return self.bot_message_texts()
 
     def send_message(self, text: str) -> None:
+        # some bots disable the input while they are busy: wait until it can take the next message
+        poll_until(lambda: self._ready("input"), self._ready_timeout(), message="the chat input to be ready")
         self._bot_count_before = self.bot_message_count()
         field = self._first("input")
         self._type(field, text)
@@ -152,12 +164,30 @@ class UIChatDriver(ChatbotDriver):
         if final and final[-1] is True:
             poll_until(lambda: not self.is_typing_indicator_visible(), timeout, waits.poll_ms,
                        message="typing indicator to disappear", exc_type=BotReplyTimeout)
+        busy = {b.strip() for b in waits.busy_text}
+
+        def placeholder() -> bool:
+            texts = [self._text_of(e).strip() for e in self._find_all("bot_message")[before:]]
+            return bool(texts) and texts[-1] in busy
+
+        if placeholder():  # a "…" bubble: wait for the real text, then for it to settle
+            poll_until(lambda: not placeholder(), timeout, waits.poll_ms,
+                       message="the bot to replace its typing placeholder", exc_type=BotReplyTimeout)
+            wait_until_stable(snapshot, waits.stable_ms, timeout, waits.poll_ms,
+                              message="the bot reply to finish", exc_type=BotReplyTimeout)
         latency_ms = self._now_ms() - self._sent_at_ms - waits.stable_ms  # remove the stability window
         return BotTurn(user_text="", messages=self._read_messages(before), latency_ms=max(latency_ms, first_token_ms),
                        first_token_ms=first_token_ms)
 
     def ask(self, text: str, timeout_ms: int | None = None) -> BotTurn:
+        waits = self.profile.waits
+        deadline = self._now_ms() + self._timeout(timeout_ms) * 4
         turn = super().ask(text, timeout_ms)
+        # the bot is still starting up (it said so): wait, then ask again, within a bounded time
+        while (waits.not_ready_contains and self._now_ms() < deadline
+               and any(m.lower() in turn.text.lower() for m in waits.not_ready_contains)):
+            self._sleep_ms(waits.not_ready_retry_ms)
+            turn = super().ask(text, timeout_ms)
         turn.user_text = text
         return turn
 

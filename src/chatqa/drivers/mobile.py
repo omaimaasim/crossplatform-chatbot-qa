@@ -124,6 +124,9 @@ class AppiumChatDriver(UIChatDriver):
         element.clear()
         element.send_keys(text)
 
+    def _is_enabled(self, element: Any) -> bool:
+        return bool(element.is_enabled())
+
     def _is_displayed(self, element: Any) -> bool:
         try:
             return bool(element.is_displayed())

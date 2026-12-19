@@ -16,6 +16,7 @@ answers are never invented: they stay empty until the bot owner confirms them.
 
 from __future__ import annotations
 
+import contextlib
 import json
 import re
 import time
@@ -44,6 +45,9 @@ def clean_reply(text: str) -> str:
     """Drop timestamps and feedback icons so replies can be compared across runs."""
     return re.sub(r"\s+", " ", _NOISE.sub(" ", text)).strip()
 
+
+BUSY = re.compile(r"^\s*(…+|\.{2,}|typing\W*|thinking\W*)\s*$", re.I)
+NOT_READY = re.compile(r"\b(still loading|loading|starting up|warming up|please wait)\b", re.I)
 
 HANDOFF_WORDS = re.compile(r"\b(agent|human|representative|transfer|connect you|live chat|someone)\b", re.I)
 
@@ -75,7 +79,7 @@ __cq.matches = (s, el) => { try { const q = s.by === 'testid' ? `[data-testid="$
 _JS_FIND_CONTROLS = r"""
 () => {
   const vis = [...document.querySelectorAll('textarea, input[type=text], input:not([type]), [contenteditable=true]')]
-    .filter(__cq.visible);
+    .filter(el => __cq.visible(el) && !el.disabled && !el.readOnly);
   const score = el => /message|type|ask|chat|question/i.test(
     (el.placeholder || '') + (el.getAttribute('aria-label') || '') + (el.name || '') + (el.id || '')) ? 2 : 1;
   vis.sort((a, b) => score(b) - score(a));
@@ -114,7 +118,7 @@ _JS_WATCH = r"""
   __cq.obs && __cq.obs.disconnect();
   __cq.obs = new MutationObserver(ms => ms.forEach(m => {
     m.addedNodes.forEach(n => n.nodeType === 1 && __cq.added.push(n));
-    m.removedNodes.forEach(n => n.nodeType === 1 && __cq.removed.push(n)); }));
+    m.removedNodes.forEach(n => n.nodeType === 1 && __cq.removed.push(n) && (n.__cqParent = m.target)); }));
   __cq.obs.observe(document.body, {childList: true, subtree: true}); }
 """
 
@@ -145,7 +149,9 @@ _JS_ANALYSE = r"""
   if (parent) out.messages_list = __cq.sel(parent, true);
   const qr = bots.flatMap(b => [...b.querySelectorAll('button')]).filter(__cq.visible)[0];
   if (qr) out.quick_reply = __cq.sel(qr, false);
-  const gone = __cq.removed.find(n => !n.isConnected && __cq.added.includes(n) && !text(n).includes(probe));
+  // a typing indicator appears and disappears INSIDE the chat area while the bot replies
+  const gone = parent && __cq.removed.find(n => !n.isConnected && __cq.added.includes(n) && !text(n).includes(probe)
+    && n.__cqParent && n.__cqParent.isConnected && (parent.contains(n.__cqParent) || n.__cqParent.contains(parent)));
   if (gone) out.typing_indicator = __cq.sel(gone, false);
   return out;
 }
@@ -160,6 +166,7 @@ class Discovery:
     network: list[dict[str, Any]] = field(default_factory=list)
     endpoints: dict[str, str] = field(default_factory=dict)
     auth_headers: list[str] = field(default_factory=list)
+    not_ready: str = ""  # what the bot says while it is still starting up
     baseline: list[dict[str, Any]] = field(default_factory=list)
     kb_pages: list[dict[str, str]] = field(default_factory=list)
     problems: list[str] = field(default_factory=list)
@@ -170,9 +177,10 @@ def _wait_for_reply(page: Any, timeout_s: float = 20, stable_s: float = 1.5) -> 
     deadline, last, since = time.monotonic() + timeout_s, "", time.monotonic()
     while time.monotonic() < deadline:
         now = page.evaluate(_JS_TEXT_NOW)
+        last_line = now.strip().splitlines()[-1] if now.strip() else ""
         if now != last:
             last, since = now, time.monotonic()
-        elif now and time.monotonic() - since >= stable_s:
+        elif now and not BUSY.match(last_line) and time.monotonic() - since >= stable_s:
             break
         time.sleep(0.25)
     return str(last)
@@ -196,8 +204,11 @@ class Discoverer:
             browser = pw.chromium.launch(headless=self.headless)
             page = browser.new_page()
             self._listen(page)
-            page.goto(self.d.url, wait_until="networkidle")
+            page.goto(self.d.url, wait_until="domcontentloaded", timeout=60000)
+            with contextlib.suppress(Exception):  # some sites never go quiet (streamed downloads, polling)
+                page.wait_for_load_state("networkidle", timeout=15000)
             page.evaluate(_JS_HELPERS)
+            self._wait_until_ready(page)
             if self._find_chat(page):
                 self._probe(page)
                 if ask_baseline and "bot_message" in self.d.locators:
@@ -233,6 +244,15 @@ class Discoverer:
         page.on("websocket", lambda ws: self.d.network.append(
             {"method": "WS", "url": ws.url, "type": "websocket", "carries_probe": False, "same_site": True}))
 
+    def _wait_until_ready(self, page: Any, timeout_s: float = 90) -> None:
+        """Wait for an enabled chat input (or a launcher): apps that load a model or runtime need time."""
+        deadline = time.monotonic() + timeout_s
+        while time.monotonic() < deadline:
+            if self._controls(page)["input"] or page.evaluate(_JS_FIND_LAUNCHER):
+                return
+            page.wait_for_timeout(2000)
+            page.evaluate(_JS_HELPERS)
+
     def _controls(self, page: Any) -> dict[str, Any]:
         return dict(page.evaluate(_JS_FIND_CONTROLS))
 
@@ -260,7 +280,16 @@ class Discoverer:
             self.d.problems.append("No send button found: tests will need one (or confirm that Enter sends).")
         return True
 
-    def _send(self, page: Any, text: str) -> str:
+    def _send(self, page: Any, text: str, retries: int = 15) -> str:
+        """Send and wait; if the bot says it is still loading, wait and send again."""
+        reply = self._send_once(page, text)
+        while retries and NOT_READY.search(reply):
+            self.d.not_ready = self.d.not_ready or NOT_READY.search(reply).group(0)  # type: ignore[union-attr]
+            page.wait_for_timeout(4000)
+            reply, retries = self._send_once(page, text), retries - 1
+        return reply
+
+    def _send_once(self, page: Any, text: str) -> str:
         page.evaluate(_JS_WATCH)
         field_ = page.locator(_css(self.d.locators["input"])).first
         field_.fill(text)
@@ -362,6 +391,7 @@ def write(d: Discovery, root: Path, name: str) -> list[Path]:
             "name": name, "description": f"Discovered from {d.url}. Review discovered/discovery-report.md.",
             "status": "discovered", "is_placeholder": True, "platforms": ["web"],
             "web": {"url": d.url, "open_chat": "launcher" in d.locators},
+            **({"waits": {"reply_timeout_ms": 60000, "not_ready_contains": [d.not_ready]}} if d.not_ready else {}),
         }, sort_keys=False), encoding="utf-8")
         written.append(profile_file)
     loc_file = root / "locators" / "web.yaml"
@@ -410,6 +440,9 @@ def to_markdown(d: Discovery, name: str) -> str:
     yes = {True: "✅ yes", False: "❌ not seen"}
     lines = [f"# Discovery report: `{name}`", "", f"Site: {d.url}", "",
              "Everything below was **found automatically** and needs a person to confirm it.", ""]
+    if d.not_ready:
+        lines += [f"> The bot answered **\"{d.not_ready}\"** while starting up, so discovery waited and asked again. "
+                  "`waits.not_ready_contains` in profile.yaml makes the tests do the same.", ""]
     if d.problems:
         lines += ["## ⚠️ Problems", "", *[f"- {p}" for p in d.problems], ""]
     lines += ["## Locators", "", "| Element | How to find it | Confidence |", "|---|---|---|"]

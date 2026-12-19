@@ -1,0 +1,48 @@
+{
+  "endpoints": {},
+  "auth_headers_seen": [],
+  "requests": [
+    {
+      "method": "GET",
+      "url": "https://huggingfaceswarms-pybot.hf.space/tree.json",
+      "type": "fetch",
+      "carries_probe": false,
+      "same_site": true
+    },
+    {
+      "method": "GET",
+      "url": "https://huggingfaceswarms-pybot.hf.space/pybot_web.py",
+      "type": "fetch",
+      "carries_probe": false,
+      "same_site": true
+    },
+    {
+      "method": "GET",
+      "url": "https://cdn.jsdelivr.net/pyodide/v314.0.7/full/pyodide-lock.json",
+      "type": "fetch",
+      "carries_probe": false,
+      "same_site": false
+    },
+    {
+      "method": "GET",
+      "url": "https://cdn.jsdelivr.net/pyodide/v314.0.7/full/python_stdlib.zip",
+      "type": "fetch",
+      "carries_probe": false,
+      "same_site": false
+    },
+    {
+      "method": "GET",
+      "url": "https://cdn.jsdelivr.net/pyodide/v314.0.7/full/pyodide.asm.wasm",
+      "type": "fetch",
+      "carries_probe": false,
+      "same_site": false
+    },
+    {
+      "method": "GET",
+      "url": "https://huggingfaceswarms-pybot.hf.space/pybot-24cbc0439e07-c4076a39.zip",
+      "type": "fetch",
+      "carries_probe": false,
+      "same_site": true
+    }
+  ]
+}

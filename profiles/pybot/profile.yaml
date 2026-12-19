@@ -1,0 +1,14 @@
+name: pybot
+description: Discovered from https://huggingfaceswarms-pybot.hf.space/. Review discovered/discovery-report.md.
+status: discovered
+is_placeholder: true
+platforms:
+- web
+web:
+  url: https://huggingfaceswarms-pybot.hf.space/
+  open_chat: false
+waits:
+  reply_timeout_ms: 60000
+  ready_timeout_ms: 180000   # PyBot downloads ~22 MB and starts Python in the browser first
+  not_ready_contains:
+  - still loading

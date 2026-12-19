@@ -93,6 +93,12 @@ class Waits(_Strict):
     reply_timeout_ms: int = 15000
     stable_ms: int = 600  # reply text unchanged for this long = finished streaming
     poll_ms: int = 100
+    # a bubble whose whole text is one of these is a "still typing" placeholder, not the reply
+    busy_text: list[str] = Field(default_factory=lambda: ["…", "...", "..", "typing…", "typing...", "thinking…"])
+    # the bot says this while it is still starting up (e.g. loading a model): wait and send again
+    not_ready_contains: list[str] = Field(default_factory=list)
+    not_ready_retry_ms: int = 4000
+    ready_timeout_ms: int | None = None  # how long the input may stay disabled (default: 4 x reply_timeout_ms)
 
 
 class Thresholds(_Strict):

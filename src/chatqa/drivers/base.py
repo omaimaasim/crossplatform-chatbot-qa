@@ -123,3 +123,7 @@ class ChatbotDriver(ABC):
     @staticmethod
     def _now_ms() -> float:
         return time.monotonic() * 1000
+
+    @staticmethod
+    def _sleep_ms(ms: float) -> None:
+        time.sleep(ms / 1000)

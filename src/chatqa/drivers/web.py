@@ -80,6 +80,9 @@ class WebChatDriver(UIChatDriver):
     def _type(self, element: Any, text: str) -> None:
         element.fill(text)
 
+    def _is_enabled(self, element: Any) -> bool:
+        return bool(element.is_enabled())
+
     def _is_displayed(self, element: Any) -> bool:
         return bool(element.is_visible())
 
