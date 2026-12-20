@@ -64,7 +64,8 @@ PILLS = [("✅", "ok"), ("❌", "bad"), ("🚫", "warn"), ("⚠️", "warn"), ("
 def _pill(cell: str) -> str:
     """A table cell that is just a status (``✅ PASSING``) becomes a coloured pill."""
     if "not seen" in cell and len(cell) < 40:  # absent is not a failure
-        return f'<span class="pill na">{cell.replace("❌", "\u2013")}</span>'
+        label = cell.replace("\u274c", "\u2013")  # red cross -> neutral dash
+        return f'<span class="pill na">{label}</span>'
     for icon, cls in PILLS:
         if cell.startswith(icon) and len(cell) < 40:
             return f'<span class="pill {cls}">{cell}</span>'
