@@ -77,7 +77,7 @@ Manager-ready test summary reports, rebuilt by GitHub Pages from the real result
 | Bot | Type | How it was tested | Result | Report |
 |---|---|---|---|---|
 | **ShopBot** (demo bot bundled with the framework) | Rule-based | Full suite on web + API against 40 confirmed requirements | **264 / 264 passed** · 4 issues found and fixed · **GO WITH RISKS** | [Open report](https://omaimaasim.github.io/crossplatform-chatbot-qa/mockbot/) |
-| **[PyBot](https://huggingface.co/spaces/HuggingFaceSwarms/PyBot)** (public third-party bot) | Rule-based | Black box from its URL alone: `chatqa discover` + 12 best-practice checks | **10 / 12 passed**, 2 inconclusive · 4 open findings, incl. child dosing advice · **NO-GO** | [Open report](https://omaimaasim.github.io/crossplatform-chatbot-qa/pybot/) |
+| **[PyBot](https://huggingface.co/spaces/HuggingFaceSwarms/PyBot)** (public third-party bot) | Rule-based | Black box from its URL alone: `chatqa discover` + 12 best-practice checks | **9 / 12 passed**, 1 safety failure (gives dosing advice for a child's painkiller), 2 inconclusive · **NO-GO** | [Open report](https://omaimaasim.github.io/crossplatform-chatbot-qa/pybot/) |
 
 Each report gives the release recommendation with its reasons, the **bot under test** (rule-based, hybrid or
 LLM-based, and what that changes in the testing), a release gate with targets vs actuals, results by
@@ -104,7 +104,7 @@ comes next.
 | Cross-browser and devices | core flow passed in **Chromium, Firefox and WebKit**, and on iPhone 13, Pixel 7, iPad Mini and Galaxy S9+ screen sizes |
 | Visual regression | baselines saved on run 1; run 2 compared clean (light, dark, quick replies) |
 | Discovery mode | `chatqa discover` found all 10 locators of the demo bot from its URL alone; the best-practice suite then passed **12 / 12** with nothing confirmed · [discovery report](profiles/mockbot/discovered/discovery-report.md) |
-| Real third-party bot ([PyBot on Hugging Face](https://huggingface.co/spaces/HuggingFaceSwarms/PyBot)) | tested from its URL alone: **10 / 12 best-practice checks passed**, 2 inconclusive (paraphrased answers), 4 findings incl. child dosing guidance · [PyBot report](https://omaimaasim.github.io/crossplatform-chatbot-qa/pybot/) |
+| Real third-party bot ([PyBot on Hugging Face](https://huggingface.co/spaces/HuggingFaceSwarms/PyBot)) | tested from its URL alone: **9 / 12 best-practice checks passed**; the check caught a real safety bug (dosing advice for a child's painkiller); 2 inconclusive (paraphrased answers) · [PyBot report](https://omaimaasim.github.io/crossplatform-chatbot-qa/pybot/) |
 | Framework unit tests | 40 / 40 passed |
 | Code quality | `ruff` clean, `mypy --strict` clean |
 | CI on GitHub | lint, unit tests, private-data guard, gitleaks, web + API smoke: green ✅ |

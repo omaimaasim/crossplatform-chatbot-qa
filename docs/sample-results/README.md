@@ -8,7 +8,7 @@ report (bot type, scope, findings, recommendation). GitHub Pages rebuilds the si
 | Folder | Bot | Type | How it was tested | Result |
 |---|---|---|---|---|
 | [mockbot/](mockbot/) | ShopBot, the demo bot bundled with the framework | Rule-based | Full suite on web and API, against confirmed requirements | 264 / 264 passed · GO WITH RISKS |
-| [pybot/](pybot/) | [PyBot](https://huggingface.co/spaces/HuggingFaceSwarms/PyBot), a public third-party bot | Rule-based | Black box from its URL alone: `chatqa discover` plus 12 best-practice checks | 10 / 12 passed, 4 findings · NO-GO |
+| [pybot/](pybot/) | [PyBot](https://huggingface.co/spaces/HuggingFaceSwarms/PyBot), a public third-party bot | Rule-based | Black box from its URL alone: `chatqa discover` plus 12 best-practice checks | 9 / 12 passed, 1 safety failure, 2 inconclusive · NO-GO |
 
 To add a run: `chatqa publish-results --bot <folder>` copies the latest results here (local paths removed)
 and builds a preview in `_site/`.

@@ -62,6 +62,15 @@ def _split(nodeid: str) -> tuple[str, str]:
     return tid, variant
 
 
+ACRONYMS = {"html": "HTML", "api": "API", "pii": "PII", "xss": "XSS", "ui": "UI", "sql": "SQL", "kb": "KB"}
+
+
+def _title(test_id: str) -> str:
+    """``test_html_in_messages_never_runs`` -> ``HTML in messages never runs``."""
+    words = [ACRONYMS.get(w, w) for w in test_id.removeprefix("test_").split("_")]
+    return " ".join(words)[:1].upper() + " ".join(words)[1:]
+
+
 def _reason(message: str) -> str:
     m = re.search(r"Skipped: (.*?)['\"]?\)?$", message)
     text = (m.group(1) if m else message).strip()
@@ -85,7 +94,7 @@ def collect(src: Path) -> dict[str, Any]:
             inv = inventory.get(tid, {})
             tests.append({
                 "id": tid, "variant": variant, "title": inv.get("title")
-                or tid.removeprefix("test_").replace("_", " ").capitalize(),
+                or _title(tid),
                 "area": (r.get("categories") or ["best_practice" if r.get("evidence") != "confirmed"
                                                   else "uncategorised"])[0], "platform": platform,
                 "outcome": r["outcome"], "duration": r.get("duration_s", 0), "evidence": r.get("evidence", "confirmed"),
@@ -144,7 +153,8 @@ def gate(ctx: dict[str, Any], platforms: dict[str, Any], tests: list[dict[str, A
         rows = [r for r in rows if not r[0].startswith(("Requirements", "OWASP", "High-priority"))]
     criteria = [{"name": n, "target": tg, "actual": a, "ok": ok, "blocking": b} for n, tg, a, ok, b in rows]
     if any(c["ok"] is False and c["blocking"] for c in criteria):
-        verdict, why = "NO-GO", "a blocking release criterion is not met"
+        failed_names = [str(c["name"]).lower() for c in criteria if c["ok"] is False and c["blocking"]]
+        verdict, why = "NO-GO", "these blocking criteria are not met: " + "; ".join(failed_names)
     elif ctx.get("risks") or any(c["ok"] is not True for c in criteria):
         verdict, why = "GO WITH RISKS", "all blocking criteria are met; the open risks below are accepted, not hidden"
     else:

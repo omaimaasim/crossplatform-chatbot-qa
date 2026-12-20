@@ -1,6 +1,6 @@
 # Discovery report: `pybot`
 
-Site: https://huggingfaceswarms-pybot.hf.space/
+Site: [huggingfaceswarms-pybot.hf.space](https://huggingfaceswarms-pybot.hf.space/)
 
 Everything below was **found automatically**. Reviewed by QA: 2 wrong guesses corrected and marked.
 
@@ -23,9 +23,9 @@ Everything below was **found automatically**. Reviewed by QA: 2 wrong guesses co
 |---|---|
 | file upload | ❌ not seen |
 | restart button | ✅ yes |
-| typing indicator | ❌ not seen (a chart on the page was wrongly picked at first; removed on review) |
+| typing indicator | – not seen *(corrected on review: a chart was picked by mistake)* |
 | quick replies | ❌ not seen |
-| human handoff | ❌ no: it repeats the request back but cannot pass you to a person (corrected on review) |
+| human handoff | – no *(corrected on review: it only repeats the request back)* |
 | streaming | ❌ not seen |
 
 ## Network
@@ -48,7 +48,7 @@ Everything below was **found automatically**. Reviewed by QA: 2 wrong guesses co
 
 - No FAQ / help / policy pages found.
 
-## Next steps
+## Next steps (for the tester)
 
 1. Check `locators/web.yaml` (the low-confidence ones first).
 2. Run `chatqa doctor --profile pybot` to see what is still missing and what it unlocks.

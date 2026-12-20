@@ -33,7 +33,7 @@ main.wrap{padding-top:24px;padding-bottom:60px}
 .ok{background:rgba(10,172,35,.12);color:var(--good)}.bad{background:rgba(220,60,61,.12);color:var(--bad)}
 .warn{background:rgba(251,179,21,.16);color:var(--warn)}.na{background:var(--surface-2);color:var(--text-2)}
 th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--border);vertical-align:top;
-overflow-wrap:anywhere}
+overflow-wrap:break-word}
 th{background:var(--surface-2);color:var(--text-2);font-size:12.5px;text-transform:uppercase;letter-spacing:.04em}
 code{font:13px ui-monospace,Menlo,monospace;background:var(--surface-2);border-radius:5px;padding:1px 5px}
 pre{background:var(--surface-2);border-radius:10px;padding:12px;overflow:auto}
@@ -63,6 +63,8 @@ PILLS = [("✅", "ok"), ("❌", "bad"), ("🚫", "warn"), ("⚠️", "warn"), ("
 
 def _pill(cell: str) -> str:
     """A table cell that is just a status (``✅ PASSING``) becomes a coloured pill."""
+    if "not seen" in cell and len(cell) < 40:  # absent is not a failure
+        return f'<span class="pill na">{cell.replace("❌", "\u2013")}</span>'
     for icon, cls in PILLS:
         if cell.startswith(icon) and len(cell) < 40:
             return f'<span class="pill {cls}">{cell}</span>'
