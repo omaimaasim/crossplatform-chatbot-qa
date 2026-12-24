@@ -18,7 +18,7 @@ from pathlib import Path
 
 from chatqa.config.settings import PROJECT_ROOT
 
-BLOCKED_PATH = re.compile(r"(^|/)(private/|\.env$|\.env\.(?!example$))")
+BLOCKED_PATH = re.compile(r"(^|/)(private/|\.auth/|\.env$|\.env\.(?!example$))")
 
 
 def forbidden_words(root: Path = PROJECT_ROOT) -> list[str]:

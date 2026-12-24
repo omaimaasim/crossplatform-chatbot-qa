@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-from typing import Any
+from typing import Any, TypeVar
 
 from chatqa.config.profile import Profile
 from chatqa.core.models import BotTurn
@@ -21,13 +21,17 @@ EVALUATORS: dict[str, Evaluator] = {
     )
 }
 
+T = TypeVar("T", Evaluator, type[Evaluator])
+
 # keys inside ``expect:`` that tune evaluators rather than being checks themselves
 OPTION_KEYS = {"similarity_threshold", "case_sensitive", "grounded_method", "kb_top_k"}
 
 
-def register(evaluator: Evaluator) -> None:
-    """Plug in a custom evaluator (e.g. from a private profile's conftest)."""
-    EVALUATORS[evaluator.name] = evaluator
+def register(evaluator: T) -> T:
+    """Plug in a custom evaluator: ``@register`` above the class, or ``register(MyCheck())``."""
+    instance = evaluator() if isinstance(evaluator, type) else evaluator
+    EVALUATORS[instance.name] = instance
+    return evaluator
 
 
 def evaluate(turn: BotTurn, expect: dict[str, Any], profile: Profile) -> list[EvalResult]:
@@ -43,6 +47,8 @@ def evaluate(turn: BotTurn, expect: dict[str, Any], profile: Profile) -> list[Ev
         results.append(evaluator.evaluate(ctx, expected))
     if turn.error and "no_error" not in expect and "status_code" not in expect:
         results.append(EvalResult("no_error", False, f"bot/transport error: {turn.error}"))
+    elif turn.error is None and not (turn.text.strip() or turn.quick_replies or turn.carousel):
+        results.append(EvalResult("reply", False, "the bot sent an empty reply"))
     return results
 
 

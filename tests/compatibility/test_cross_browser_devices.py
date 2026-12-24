@@ -6,9 +6,9 @@ from __future__ import annotations
 from collections.abc import Iterator
 
 import pytest
-from playwright.sync_api import Browser, Error, Playwright
+from playwright.sync_api import Browser, Error, Page, Playwright
 
-from chatqa.drivers.web import WebChatDriver
+from chatqa.drivers.web import WebChatDriver, context_options
 from chatqa.evaluators.registry import assert_passed, check
 from chatqa.testing import require
 
@@ -32,7 +32,7 @@ def any_browser(request: pytest.FixtureRequest, playwright_instance: Playwright,
 @pytest.mark.regression
 @pytest.mark.requirement("R-UX-04")
 def test_core_flow_in_every_browser(any_browser: Browser, profile, expectations) -> None:
-    page = any_browser.new_page()
+    page = any_browser.new_page(**context_options(profile))
     try:
         drv = WebChatDriver(profile, page)
         drv.open_chat()
@@ -49,7 +49,7 @@ def test_chat_fits_mobile_and_tablet_screens(browser: Browser, playwright_instan
                                              expectations, device: str) -> None:
     descriptor = dict(playwright_instance.devices[device])
     descriptor.pop("default_browser_type", None)
-    context = browser.new_context(**descriptor)
+    context = browser.new_context(**descriptor, **context_options(profile))
     try:
         page = context.new_page()
         drv = WebChatDriver(profile, page)
@@ -62,3 +62,20 @@ def test_chat_fits_mobile_and_tablet_screens(browser: Browser, playwright_instan
         assert turn.text
     finally:
         context.close()
+
+
+@pytest.mark.regression
+@pytest.mark.requirement("R-UX-04")
+def test_chat_works_inside_an_iframe(page: Page, profile) -> None:
+    """Many real widgets live in an iframe: embed the demo bot in a host page and talk to it there."""
+    if not profile.mock_server.autostart:
+        pytest.skip("embeds the bundled demo bot only; a real bot's iframe is set with web.frame")
+    host = f'<h1>Shop</h1><iframe id="chat-frame" src="{profile.web.url}" width="900" height="700"></iframe>'
+    page.route("**/host.html", lambda route: route.fulfill(body=host, content_type="text/html"))
+    embedded = profile.model_copy(update={"web": profile.web.model_copy(update={"frame": "#chat-frame"}),
+                                          "root": profile.root, "locators": profile.locators})
+    drv = WebChatDriver(embedded, page, url=profile.web.url.rstrip("/") + "/host.html")
+    drv.open_chat()
+    turn = drv.ask("What are your store hours?")
+    assert_passed(check(turn, profile, contains="9 AM"))
+    assert drv.evaluate("location.pathname") != "/host.html", "scripts must run inside the iframe"

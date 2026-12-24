@@ -29,6 +29,9 @@ class Locator(_Strict):
     value: str
     # tried in order when the main locator finds nothing; a warning is recorded so it can be fixed
     fallbacks: list[Locator] = Field(default_factory=list)
+    # web only: the iframe this element is in. Default: ``web.frame``. "" = the page itself, e.g. a launcher
+    # button that sits outside the chat's iframe.
+    frame: str | None = None
 
 
 Locator.model_rebuild()
@@ -37,6 +40,10 @@ Locator.model_rebuild()
 class WebConfig(_Strict):
     url: str = ""
     open_chat: bool = True  # click the launcher before the test starts
+    frame: str = ""  # CSS selector of the iframe the chat lives in ("outer >>> inner" when nested)
+    # a site behind a login: `chatqa login --profile <name>` saves the signed-in session to this file
+    storage_state: str = ""  # relative to the profile folder, e.g. .auth/state.json (git-ignored)
+    basic_auth_env: dict[str, str] = Field(default_factory=dict)  # {username: ENV_VAR, password: ENV_VAR}
     browsers: list[str] = Field(default_factory=lambda: ["chromium"])
     viewport: dict[str, int] = Field(default_factory=lambda: {"width": 1280, "height": 800})
 

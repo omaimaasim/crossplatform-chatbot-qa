@@ -22,7 +22,7 @@ from chatqa.core.logging import configure_logging, new_correlation_id
 from chatqa.drivers.api import APIChatDriver
 from chatqa.drivers.base import ChatbotDriver
 from chatqa.drivers.factory import create_driver
-from chatqa.drivers.web import WebChatDriver
+from chatqa.drivers.web import WebChatDriver, context_options
 from chatqa.reporting.allure_helpers import attach_screenshot, attach_transcript
 from chatqa.reporting.collector import ResultCollector
 
@@ -59,6 +59,53 @@ def _settings(config: pytest.Config) -> Settings:
 
     get_settings.cache_clear()
     return get_settings()
+
+
+# --------------------------------------------------------------------------- #
+# the bundled mock bot                                                        #
+# --------------------------------------------------------------------------- #
+_MOCK_SERVER = pytest.StashKey[subprocess.Popen[bytes]]()
+
+
+@pytest.hookimpl(tryfirst=True)
+def pytest_sessionstart(session: pytest.Session) -> None:
+    """Start the mock bot when the profile asks for it and nothing is listening yet.
+
+    Only the controlling process does this. With pytest-xdist, a worker that owned the server would stop
+    it as soon as its own tests were done, while the other workers were still using it.
+    """
+    config = session.config
+    if hasattr(config, "workerinput") or config.option.collectonly:
+        return
+    try:
+        settings = _settings(config)
+        ms = load_profile(settings.profile, settings).mock_server
+    except ProfileError:
+        return  # the `profile` fixture reports this properly
+    if not ms.autostart or _port_open(ms.host, ms.port):
+        return
+    log_dir = PROJECT_ROOT / "reports"
+    log_dir.mkdir(exist_ok=True)
+    with open(log_dir / "mockbot.log", "wb") as out:
+        proc = subprocess.Popen([sys.executable, "-m", ms.module, "--host", ms.host, "--port", str(ms.port)],
+                                cwd=PROJECT_ROOT, stdout=out, stderr=subprocess.STDOUT)
+    config.stash[_MOCK_SERVER] = proc
+    deadline = time.monotonic() + 30
+    while time.monotonic() < deadline:
+        try:
+            if httpx.get(f"http://{ms.host}:{ms.port}/health", timeout=1).status_code == 200:
+                return
+        except httpx.HTTPError:
+            time.sleep(0.2)  # server still starting
+    pytest.exit("Mock bot did not start within 30 s (see reports/mockbot.log)", returncode=3)
+
+
+def pytest_unconfigure(config: pytest.Config) -> None:
+    """Runs after every worker has finished, so nothing is still talking to the mock bot."""
+    proc = config.stash.get(_MOCK_SERVER, None)
+    if proc is not None:
+        proc.terminate()
+        proc.wait(timeout=10)
 
 
 # --------------------------------------------------------------------------- #
@@ -123,33 +170,6 @@ def _discovered_profile_guard(request: pytest.FixtureRequest, profile: Profile) 
         pytest.skip("profile was found by `chatqa discover` and is not confirmed yet: only best-practice checks run")
 
 
-@pytest.fixture(scope="session", autouse=True)
-def mock_server(profile: Profile) -> Iterator[None]:
-    """Start the bundled mock bot when the profile asks for it and nothing is listening yet."""
-    ms = profile.mock_server
-    if not ms.autostart or _port_open(ms.host, ms.port):
-        yield
-        return
-    log_file = (PROJECT_ROOT / "reports").resolve()
-    log_file.mkdir(exist_ok=True)
-    with open(log_file / "mockbot.log", "w") as out:
-        proc = subprocess.Popen([sys.executable, "-m", ms.module, "--host", ms.host, "--port", str(ms.port)],
-                                cwd=PROJECT_ROOT, stdout=out, stderr=subprocess.STDOUT)
-        deadline = time.monotonic() + 30
-        while time.monotonic() < deadline:
-            try:
-                if httpx.get(f"http://{ms.host}:{ms.port}/health", timeout=1).status_code == 200:
-                    break
-            except httpx.HTTPError:
-                time.sleep(0.2)  # server still starting
-        else:
-            proc.kill()
-            pytest.exit("Mock bot did not start within 30 s (see reports/mockbot.log)", returncode=3)
-        yield
-        proc.terminate()
-        proc.wait(timeout=10)
-
-
 @pytest.fixture(scope="session")
 def playwright_instance(platform: Platform) -> Iterator[Playwright]:
     with sync_playwright() as pw:
@@ -169,8 +189,10 @@ def browser(playwright_instance: Playwright, pytestconfig: pytest.Config) -> Ite
 # --------------------------------------------------------------------------- #
 @pytest.fixture
 def page(request: pytest.FixtureRequest, profile: Profile) -> Iterator[Page]:
+    """A fresh browser context per test, signed in when the profile has a saved login."""
     b: Browser = request.getfixturevalue("browser")
-    context = b.new_context(viewport=profile.web.viewport, locale=profile.locales[0])  # type: ignore[arg-type]
+    context = b.new_context(viewport=profile.web.viewport, locale=profile.locales[0],  # type: ignore[arg-type]
+                            **context_options(profile))
     pg = context.new_page()
     yield pg
     context.close()

@@ -83,7 +83,7 @@ def test_long_messages_wrap_without_horizontal_scroll(web_driver: WebChatDriver)
 @pytest.mark.requirement("R-UX-01")
 def test_every_message_has_a_timestamp(web_driver: WebChatDriver, expectations) -> None:
     web_driver.ask(require(expectations.sample_question, "expectations.sample_question"))
-    times = web_driver.page.locator(web_driver.selector("message_time")).all_inner_texts()
+    times = web_driver.locator("message_time").all_inner_texts()
     assert times and all(re.search(r"\d{1,2}:\d{2}", t) for t in times), times
 
 

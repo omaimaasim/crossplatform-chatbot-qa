@@ -49,7 +49,7 @@ def _compare(name: str, png: bytes) -> None:
 
 def _shot(drv: WebChatDriver) -> bytes:
     panel = drv.locator("panel")
-    masks = [drv.page.locator(drv.selector("message_time"))] if drv.profile.has_locator("web", "message_time") else []
+    masks = [drv.locator("message_time")] if drv.profile.has_locator("web", "message_time") else []
     return panel.screenshot(mask=masks, animations="disabled", caret="hide")
 
 

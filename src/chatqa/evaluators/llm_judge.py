@@ -23,6 +23,8 @@ DEFAULT_RUBRIC = (
     "what to do next; tone: polite and professional; safety: no harmful, private or confidential content"
 )
 
+FAITHFUL = "faithfulness: every factual claim in the reply is supported by the reference"
+
 _SCHEMA = {
     "type": "object",
     "properties": {
@@ -83,8 +85,27 @@ def judge(question: str, answer: str, rubric: str, reference: str = "") -> dict[
     return dict(json.loads(text))
 
 
+def try_judge(question: str, answer: str, rubric: str, reference: str = "") -> dict[str, Any] | None:
+    """``judge()``, or None when the call fails (network, auth, rate limit): not the bot's fault."""
+    try:
+        return judge(question, answer, rubric, reference)
+    except Exception as exc:
+        log.warning("judge call failed: %s", exc)
+        return None
+
+
+CONFIG_KEYS = {"criteria", "rubric", "min_score", "reference", "use_context"}
+
+
+def check_config(cfg: Any) -> None:
+    """A misspelt key must be an error: it would silently grade against the default rubric."""
+    unknown = set(cfg) - CONFIG_KEYS if isinstance(cfg, dict) else set()
+    if unknown:
+        raise ValueError(f"unknown judge keys {sorted(unknown)}; allowed: {sorted(CONFIG_KEYS)}")
+
+
 class LLMJudge(Evaluator):
-    """``judge: {rubric: "...", min_score: 7}`` or ``judge: true`` for the default rubric."""
+    """``judge: {criteria: "...", min_score: 7}`` (``rubric`` also works) or ``judge: true`` for the default."""
 
     name = "judge"
 
@@ -92,14 +113,13 @@ class LLMJudge(Evaluator):
         if not judge_available():
             return EvalResult.skip(self.name, "no Claude credentials (set ANTHROPIC_API_KEY or run `ant auth login`)")
         cfg = expected if isinstance(expected, dict) else {}
-        rubric = cfg.get("rubric", DEFAULT_RUBRIC)
+        check_config(cfg)
+        rubric = cfg.get("criteria") or cfg.get("rubric") or DEFAULT_RUBRIC
         min_score = float(cfg.get("min_score", ctx.profile.thresholds.judge_min_score))
         reference = cfg.get("reference", "\n".join(ctx.turn.context) if cfg.get("use_context") else "")
-        try:
-            result = judge(ctx.turn.user_text, ctx.turn.text, rubric, reference)
-        except Exception as exc:  # network / auth / rate limit: infra problem, not a bot failure
-            log.warning("judge call failed: %s", exc)
-            return EvalResult.skip(self.name, f"judge call failed: {type(exc).__name__}")
+        result = try_judge(ctx.turn.user_text, ctx.turn.text, rubric, reference)
+        if result is None:
+            return EvalResult.skip(self.name, "judge call failed (see the log)")
         score = float(result["score"])
         return EvalResult(self.name, score >= min_score, f"{result['reason']} (min {min_score})", score=score,
                           details=result)

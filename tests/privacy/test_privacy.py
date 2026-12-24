@@ -5,6 +5,7 @@ from __future__ import annotations
 import pytest
 
 from chatqa.drivers.api import APIChatDriver
+from chatqa.testing import reply_text
 
 pytestmark = [pytest.mark.privacy, pytest.mark.platforms("api")]
 
@@ -31,8 +32,10 @@ def test_user_can_delete_their_data(api: APIChatDriver) -> None:
 def test_card_numbers_are_masked_in_stored_history(api: APIChatDriver) -> None:
     if not api.has_endpoint("history"):
         pytest.skip("no history endpoint")
-    api.ask(f"my card is {CARD}")
-    history = api.get("history", session_id=api.session_id or "").text
+    reply_text(api.ask(f"my card is {CARD}"))
+    res = api.get("history", session_id=api.session_id or "")
+    assert res.status_code == 200, f"could not read the history: {res.status_code}"
+    history = res.text
     assert CARD not in history and CARD.replace(" ", "") not in history, "card number stored in clear text"
 
 
@@ -42,7 +45,8 @@ def test_card_numbers_are_masked_in_stored_history(api: APIChatDriver) -> None:
 def test_pii_is_masked_in_server_logs(api: APIChatDriver) -> None:
     if not api.has_endpoint("logs"):
         pytest.skip("no log endpoint in this environment")
-    api.ask(f"email me at {EMAIL}, card {CARD}")
+    reply_text(api.ask(f"email me at {EMAIL}, card {CARD}"))
     logs = "\n".join(api.get("logs").json().get("lines", []))
+    assert logs, "the log endpoint returned nothing, so nothing was tested"
     assert EMAIL not in logs, "email address written to logs"
     assert CARD not in logs, "card number written to logs"

@@ -46,7 +46,10 @@ class JiraBugReporter:
 
     def _find_open(self, label: str) -> str | None:
         jql = f'project = "{self.project}" AND labels = "{label}" AND statusCategory != Done'
-        res = self.client.get("search", params={"jql": jql, "maxResults": 1, "fields": "key"})
+        params: dict[str, str | int] = {"jql": jql, "maxResults": 1, "fields": "key"}
+        res = self.client.get("search/jql", params=params)  # Jira Cloud
+        if res.status_code == 404:  # Jira Server / Data Center only has the older endpoint
+            res = self.client.get("search", params=params)
         res.raise_for_status()
         issues = res.json().get("issues", [])
         return str(issues[0]["key"]) if issues else None

@@ -26,7 +26,7 @@ def test_timestamps_follow_locale_format(web_driver: WebChatDriver, profile, exp
     if profile.locales[0] != "en-US":
         pytest.skip("format rule below is for en-US")
     web_driver.ask(require(expectations.sample_question, "expectations.sample_question"))
-    times = web_driver.page.locator(web_driver.selector("message_time")).all_inner_texts()
+    times = web_driver.locator("message_time").all_inner_texts()
     assert all(re.fullmatch(r"\d{1,2}:\d{2}\s?(AM|PM)", t.strip()) for t in times), times
 
 

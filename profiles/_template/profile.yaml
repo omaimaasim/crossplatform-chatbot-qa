@@ -10,6 +10,9 @@ locales: [en-US]
 web:
   url: ""                   # page where the chat widget lives
   open_chat: true
+  frame: ""                 # CSS selector of the iframe, if the chat is inside one
+  storage_state: ""         # behind a login: .auth/state.json, then run `chatqa login --profile <name>`
+  basic_auth_env: {}        # HTTP basic auth: {username: ENV_VAR, password: ENV_VAR}
 
 android:
   mode: native              # browser | webview | native

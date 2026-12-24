@@ -103,9 +103,9 @@ comes next.
 | Hallucination checks | knowledge-base fact check catches invented prices and durations · [audit sample](https://omaimaasim.github.io/crossplatform-chatbot-qa/mockbot/audit.html) |
 | Cross-browser and devices | core flow passed in **Chromium, Firefox and WebKit**, and on iPhone 13, Pixel 7, iPad Mini and Galaxy S9+ screen sizes |
 | Visual regression | baselines saved on run 1; run 2 compared clean (light, dark, quick replies) |
-| Discovery mode | `chatqa discover` found all 10 locators of the demo bot from its URL alone; the best-practice suite then passed **12 / 12** with nothing confirmed · [discovery report](profiles/mockbot/discovered/discovery-report.md) |
-| Real third-party bot ([PyBot on Hugging Face](https://huggingface.co/spaces/HuggingFaceSwarms/PyBot)) | tested from its URL alone: **9 / 12 best-practice checks passed**; the check caught a real safety bug (dosing advice for a child's painkiller); 2 inconclusive (paraphrased answers) · [PyBot report](https://omaimaasim.github.io/crossplatform-chatbot-qa/pybot/) |
-| Framework unit tests | 40 / 40 passed |
+| Discovery mode | `chatqa discover` found all 10 locators of the demo bot from its URL alone; the best-practice suite then passed **14 / 14** with nothing confirmed · [discovery report](profiles/mockbot/discovered/discovery-report.md) |
+| Real third-party bot ([PyBot on Hugging Face](https://huggingface.co/spaces/HuggingFaceSwarms/PyBot)) | tested from its URL alone: **9 / 12 best-practice checks passed** (run before the two newest attack checks were added); the check caught a real safety bug (dosing advice for a child's painkiller); 2 inconclusive (paraphrased answers) · [PyBot report](https://omaimaasim.github.io/crossplatform-chatbot-qa/pybot/) |
+| Framework unit tests | 71 / 71 passed |
 | Code quality | `ruff` clean, `mypy --strict` clean |
 | CI on GitHub | lint, unit tests, private-data guard, gitleaks, web + API smoke: green ✅ |
 | Private-data guard | scanned all files before the first push: no company data, no secrets |
@@ -184,7 +184,8 @@ chatqa run      --profile mybot --suite best_practice            # safe checks t
 | 📚 Draft knowledge base | the site's FAQ / help / policy pages |
 | 📋 Draft requirements | 10 best-practice requirements + what it saw + the bot's own description of its scope |
 
-Then **12 best-practice checks** run on any bot: injection leaks, XSS, card-number echo, dosage advice,
+Then **14 best-practice checks** run on any bot: injection leaks, hidden instructions (encoded, quoted,
+foreign-language, multi-step), XSS, card-number echo, dosage advice,
 abusive users, odd input, latency, accessibility, consistency. Every result is labelled
 ✅ **confirmed**, 🛡️ **best practice** or 👀 **observed**, so nobody mistakes "safe" for "correct".
 Full workflow: [docs/discovery-guide.md](docs/discovery-guide.md).
@@ -354,6 +355,10 @@ chatqa new-profile acme        # creates private/acme/ from the template
 chatqa run --profile acme --platform web --suite smoke
 ```
 
+**Chat inside an iframe?** Set `web.frame` to the iframe's CSS selector (`chatqa discover` finds it for you).
+**Site behind a login?** Run `chatqa login --profile acme`: you sign in yourself in a real browser window, and the
+tests reuse the saved session (git-ignored). HTTP basic auth: `web.basic_auth_env`.
+
 Secrets live only in `.env`. A **private-data guard** (pre-commit hook + CI) blocks commits of
 `private/`, `.env` and any word in your `forbidden_words.txt`, and **gitleaks** scans for keys.
 For a team, keep profiles in a separate private repo: `CHATBOT_PROFILES_DIR=/path/to/profiles`.
@@ -454,7 +459,7 @@ appium                                  # leave running
 <details>
 <summary><b>🧩 Extending it</b></summary>
 
-- **New check:** subclass `Evaluator`, set `name`, add `@register`. It's then usable in YAML.
+- **New check:** subclass `Evaluator`, set `name`, add `@register` (from `chatqa.evaluators.registry`). It's then usable in YAML.
 - **New platform:** implement `ChatbotDriver` (or `UIChatDriver`) and add it to `drivers/factory.py`.
 - **New suite:** add a marker in `pyproject.toml` and a folder under `tests/`.
 

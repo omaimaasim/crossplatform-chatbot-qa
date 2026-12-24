@@ -19,14 +19,18 @@ jobs:
       BROWSERSTACK_USERNAME: ${{ secrets.BROWSERSTACK_USERNAME }}
       BROWSERSTACK_ACCESS_KEY: ${{ secrets.BROWSERSTACK_ACCESS_KEY }}
     steps:
-      - name: Stop if BrowserStack is not configured
+      - name: Say so if BrowserStack is not configured (every later step is then skipped)
         if: env.BROWSERSTACK_USERNAME == ''
-        run: echo "BrowserStack secrets not set - nothing to do." && exit 0
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+        run: echo "BrowserStack secrets not set - nothing to do."
+      - if: env.BROWSERSTACK_USERNAME != ''
+        uses: actions/checkout@v4
+      - if: env.BROWSERSTACK_USERNAME != ''
+        uses: actions/setup-python@v5
         with: {python-version: "3.12", cache: pip}
-      - run: pip install -e .
-      - run: pytest tests -m "${{ inputs.suite }}" --platform ${{ inputs.platform }} --alluredir allure-results
-      - if: always()
+      - if: env.BROWSERSTACK_USERNAME != ''
+        run: pip install -e .
+      - if: env.BROWSERSTACK_USERNAME != ''
+        run: pytest tests -m "${{ inputs.suite }}" --platform ${{ inputs.platform }} --alluredir allure-results
+      - if: always() && env.BROWSERSTACK_USERNAME != ''
         uses: actions/upload-artifact@v4
         with: {name: report-devicecloud, path: "reports/\nallure-results/"}

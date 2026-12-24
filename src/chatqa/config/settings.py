@@ -9,6 +9,7 @@ from enum import StrEnum
 from functools import lru_cache
 from pathlib import Path
 
+from dotenv import load_dotenv
 from pydantic import Field, SecretStr
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
@@ -64,4 +65,7 @@ class Settings(BaseSettings):
 
 @lru_cache(maxsize=1)
 def get_settings() -> Settings:
+    # profiles name environment variables for their own secrets (api.headers_from_env, web.basic_auth_env):
+    # put .env into the environment so those are found too. Real environment variables win.
+    load_dotenv(PROJECT_ROOT / ".env", override=False)
     return Settings()

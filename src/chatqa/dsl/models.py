@@ -6,6 +6,7 @@ from typing import Any
 
 from pydantic import BaseModel, ConfigDict, Field, model_validator
 
+from chatqa.evaluators.llm_judge import check_config
 from chatqa.evaluators.registry import EVALUATORS, OPTION_KEYS
 
 
@@ -32,6 +33,7 @@ class Step(_Strict):
         unknown = set(self.expect) - set(EVALUATORS) - OPTION_KEYS
         if unknown:
             raise ValueError(f"unknown expect keys {sorted(unknown)}; allowed: {sorted(set(EVALUATORS) | OPTION_KEYS)}")
+        check_config(self.expect.get("judge"))
         return self
 
 

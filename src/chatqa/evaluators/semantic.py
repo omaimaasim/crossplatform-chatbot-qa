@@ -20,6 +20,7 @@ from typing import Any, Protocol
 from chatqa.config.settings import get_settings
 from chatqa.core.logging import get_logger
 from chatqa.evaluators.base import EvalContext, EvalResult, Evaluator
+from chatqa.knowledge import contradiction
 
 log = get_logger("semantic")
 FASTEMBED_MODEL = "BAAI/bge-small-en-v1.5"
@@ -35,7 +36,7 @@ class SimilarityBackend(Protocol):
 
 
 def _tokens(text: str) -> list[str]:
-    words = re.findall(r"[a-z0-9$]+", text.lower())
+    words = re.findall(r"[\w$]+", text.lower())
     return [w.rstrip("s") if len(w) > 3 else w for w in words if w not in _STOP]
 
 
@@ -96,7 +97,10 @@ class SemanticMatch(Evaluator):
         backend = get_backend()
         threshold = float(ctx.options.get("similarity_threshold", ctx.profile.thresholds.semantic_similarity))
         candidates = self.as_list(expected)  # any of several reference answers may match
-        best = max(backend.similarity(ctx.turn.text, c) for c in candidates)
+        best, closest = max((backend.similarity(ctx.turn.text, c), c) for c in candidates)
+        opposite = contradiction(ctx.turn.text, closest)
+        if opposite:
+            return EvalResult(self.name, False, opposite, score=best, details={"backend": backend.name})
         return EvalResult(self.name, best >= threshold, f"similarity {best:.2f} vs threshold {threshold} "
                                                        f"({backend.name})", score=best,
                           details={"backend": backend.name})

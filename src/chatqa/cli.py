@@ -126,6 +126,30 @@ def discover(
 
 
 @app.command()
+def login(profile: Annotated[str, typer.Option(help="profile folder name")]) -> None:
+    """Open the bot's site, let YOU sign in, and save the session so tests start signed in.
+
+    The framework never sees the password. The saved session works like one: it is git-ignored, keep it private.
+    """
+    from playwright.sync_api import sync_playwright
+
+    prof, _ = _profile(profile)
+    target = prof.root / (prof.web.storage_state or ".auth/state.json")
+    with sync_playwright() as pw:
+        browser = pw.chromium.launch(headless=False)
+        context = browser.new_context()
+        context.new_page().goto(prof.web.url)
+        typer.prompt("Sign in in the browser window, then press Enter here", default="", show_default=False)
+        target.parent.mkdir(parents=True, exist_ok=True)
+        context.storage_state(path=target)
+        browser.close()
+    target.chmod(0o600)
+    console.print(f"[green]Saved:[/] {target}")
+    if not prof.web.storage_state:
+        console.print("Add to profile.yaml under `web:`  [bold]storage_state: .auth/state.json[/]")
+
+
+@app.command()
 def flaky(
     platform: Annotated[str | None, typer.Option(help="only this platform")] = None,
     last: Annotated[int, typer.Option(help="how many recent runs to look at")] = 10,

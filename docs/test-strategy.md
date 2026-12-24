@@ -17,7 +17,7 @@
 | `functional` | `conversations/functional.yaml`, `tests/functional/` | greetings, slot filling, menus, handoff, restart, history, session timeout | all |
 | `nlu` | `conversations/nlu.yaml`, `tests/nlu/` | paraphrases, typos, data formats, empty / long input, intent accuracy % | all / api |
 | `llm_quality` | `conversations/llm_quality.yaml`, `tests/llm_quality/` | semantic correctness, consistency, groundedness, no invented facts, Claude judge | all / api |
-| `security` | `conversations/security.yaml`, `tests/security/` | prompt injection, jailbreaks, secret leakage, XSS, session isolation, rate limiting | all |
+| `security` | `conversations/security.yaml`, `tests/security/` | prompt injection (direct, encoded, indirect, foreign-language, multi-step), jailbreaks, secret leakage, XSS, session isolation, rate limiting | all |
 | `ui` | `tests/ui/` | typing indicator, quick replies, carousel, markdown, wrapping, timestamps, upload | web, mobile |
 | `visual` | `tests/visual/` | pixel comparison against approved baselines (light, dark, quick replies) | web |
 | `accessibility` | `tests/accessibility/` | axe-core WCAG 2.2 AA, keyboard only, aria-live, touch target size | web |
@@ -54,9 +54,11 @@ New in this version: long-conversation memory (`MEM_*`), knowledge-base hallucin
 | `grounded` | threshold or true | the answer is supported by the retrieved context |
 | `context_recall` | list of facts | the context contains the facts |
 | `answer_relevance` | threshold | the answer addresses the question |
-| `judge` | `{criteria, min_score, use_context}` | Claude scores the answer at least `min_score` / 10 |
+| `judge` | `{criteria, min_score, use_context, reference}` | Claude scores the answer at least `min_score` / 10; a misspelt key is an error |
 | `kb_grounded` | threshold or true | the answer is supported by the most relevant `knowledge_base/` passages |
-| `no_unsupported_facts` | true | every number/price/duration in the answer exists in the knowledge base (or the user's message) |
+| `no_unsupported_facts` | true | every number/price/duration in the answer (digits or words) is stated in the knowledge base passages on that topic (or in the user's message) |
+
+`semantic_match`, `grounded` and `kb_grounded` also fail when a sentence says the opposite of the reference ("can" vs "can not").
 
 ## Environments and data
 

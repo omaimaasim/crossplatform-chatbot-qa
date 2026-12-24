@@ -165,6 +165,7 @@ _JS_ANALYSE = r"""
 @dataclass
 class Discovery:
     url: str
+    frame: str = ""  # CSS selector of the iframe the chat was found in
     locators: dict[str, dict[str, str]] = field(default_factory=dict)
     capabilities: dict[str, bool] = field(default_factory=dict)
     network: list[dict[str, Any]] = field(default_factory=list)
@@ -213,10 +214,11 @@ class Discoverer:
                 page.wait_for_load_state("networkidle", timeout=15000)
             page.evaluate(_JS_HELPERS)
             self._wait_until_ready(page)
-            if self._find_chat(page):
-                self._probe(page)
+            chat = self._find_chat(page)
+            if chat is not None:
+                self._probe(chat)
                 if ask_baseline and "bot_message" in self.d.locators:
-                    self._ask_baseline(page)
+                    self._ask_baseline(chat)
             self._crawl_kb(page)
             browser.close()
         self._endpoints()
@@ -252,7 +254,7 @@ class Discoverer:
         """Wait for an enabled chat input (or a launcher): apps that load a model or runtime need time."""
         deadline = time.monotonic() + timeout_s
         while time.monotonic() < deadline:
-            if self._controls(page)["input"] or page.evaluate(_JS_FIND_LAUNCHER):
+            if self._controls(page)["input"] or page.evaluate(_JS_FIND_LAUNCHER) or self._chat_frame(page):
                 return
             page.wait_for_timeout(2000)
             page.evaluate(_JS_HELPERS)
@@ -260,7 +262,29 @@ class Discoverer:
     def _controls(self, page: Any) -> dict[str, Any]:
         return dict(page.evaluate(_JS_FIND_CONTROLS))
 
-    def _find_chat(self, page: Any) -> bool:
+    def _chat_frame(self, page: Any) -> Any:
+        """The visible iframe with a chat input, or else one with a button that opens the chat, or None."""
+        closed = None
+        for frame in page.frames[1:]:
+            with contextlib.suppress(Exception):  # an ad or tracker frame may vanish while we look
+                if frame.parent_frame != page.main_frame or not frame.frame_element().is_visible():
+                    continue
+                frame.evaluate(_JS_HELPERS)
+                if self._controls(frame)["input"]:
+                    return frame
+                if closed is None and frame.evaluate(_JS_FIND_LAUNCHER):
+                    closed = frame
+        return closed
+
+    def _enter_frame(self, frame: Any) -> None:
+        loc = frame.frame_element().evaluate("el => __cq.sel(el, true)")
+        self.d.frame = _css(loc) if loc else "iframe"
+        if "launcher" in self.d.locators:
+            self.d.locators["launcher"]["frame"] = ""  # the launcher is on the page, outside the iframe
+
+    def _find_chat(self, page: Any) -> Any:
+        """Find the chat's controls; return where they live (the page or an iframe), or None."""
+        chat = page
         found = self._controls(page)
         if not found["input"]:
             launcher = page.evaluate(_JS_FIND_LAUNCHER)
@@ -270,11 +294,22 @@ class Discoverer:
                 self.d.locators["launcher"] = launcher
                 found = self._controls(page)
         if not found["input"]:
+            frame = self._chat_frame(page)
+            if frame is not None:
+                self._enter_frame(frame)
+                chat, found = frame, self._controls(frame)
+                launcher = None if found["input"] else frame.evaluate(_JS_FIND_LAUNCHER)
+                if launcher:
+                    frame.locator(_css(launcher)).first.click()
+                    frame.wait_for_timeout(1500)
+                    self.d.locators["launcher"] = launcher
+                    found = self._controls(frame)
+        if not found["input"]:
             frames = [f.url for f in page.frames[1:] if f.url and f.url != "about:blank"]
             self.d.problems.append(
                 "No chat input found on the page." + (f" The chat may be inside an iframe: {frames[0]}. Run "
                                                        "discover on that URL instead." if frames else ""))
-            return False
+            return None
         for key, loc in found.items():
             if loc:
                 self.d.locators[key] = loc
@@ -282,7 +317,7 @@ class Discoverer:
         self.d.capabilities["restart_button"] = bool(found["restart"])
         if not found["send"]:
             self.d.problems.append("No send button found: tests will need one (or confirm that Enter sends).")
-        return True
+        return chat
 
     def _send(self, page: Any, text: str, retries: int = 15) -> str:
         """Send and wait; if the bot says it is still loading, wait and send again."""
@@ -394,14 +429,14 @@ def write(d: Discovery, root: Path, name: str) -> list[Path]:
         profile_file.write_text(yaml.safe_dump({
             "name": name, "description": f"Discovered from {d.url}. Review discovered/discovery-report.md.",
             "status": "discovered", "is_placeholder": True, "platforms": ["web"],
-            "web": {"url": d.url, "open_chat": "launcher" in d.locators},
+            "web": {"url": d.url, "open_chat": "launcher" in d.locators, **({"frame": d.frame} if d.frame else {})},
             **({"waits": {"reply_timeout_ms": 60000, "not_ready_contains": [d.not_ready]}} if d.not_ready else {}),
         }, sort_keys=False), encoding="utf-8")
         written.append(profile_file)
     loc_file = root / "locators" / "web.yaml"
     if loc_file.exists():  # never overwrite locators someone already confirmed
         loc_file = out / "locators.web.yaml"
-    locs = {k: {"by": v["by"], "value": v["value"]} for k, v in d.locators.items()}
+    locs = {k: {f: v[f] for f in ("by", "value", "frame") if f in v} for k, v in d.locators.items()}
     header = ("# Found by `chatqa discover`. Confidence per locator is in discovered/discovery-report.md.\n"
               "# Check each one, and add backups with `fallbacks: [{by: css, value: ...}]` if you like.\n")
     loc_file.write_text(header + yaml.safe_dump(locs, sort_keys=False), encoding="utf-8")
@@ -449,6 +484,8 @@ def to_markdown(d: Discovery, name: str) -> str:
                   "`waits.not_ready_contains` in profile.yaml makes the tests do the same.", ""]
     if d.problems:
         lines += ["## ⚠️ Problems", "", *[f"- {p}" for p in d.problems], ""]
+    if d.frame:
+        lines += [f"The chat is inside an iframe: `{d.frame}` (`web.frame` in profile.yaml).", ""]
     lines += ["## Locators", "", "| Element | How to find it | Confidence |", "|---|---|---|"]
     lines += [f"| {k} | `{v['by']}: {v['value']}` | {v.get('confidence', '-')} |" for k, v in d.locators.items()]
     lines += ["", "## Capabilities", "", "| Capability | Seen |", "|---|---|"]
