@@ -6,6 +6,7 @@ from typing import Any
 
 from pydantic import BaseModel, ConfigDict, Field, model_validator
 
+from chatqa.evaluators.actions import check_state
 from chatqa.evaluators.llm_judge import check_config
 from chatqa.evaluators.registry import EVALUATORS, OPTION_KEYS
 
@@ -19,21 +20,23 @@ class Step(_Strict):
     quick_reply: str | None = None  # click a quick-reply button
     carousel_item: int | None = None  # click carousel card N (0-based)
     upload: str | None = None  # file path (relative to the profile folder)
+    voice: str | None = None  # a recording to say to the bot (relative to the profile folder)
     action: str | None = None  # restart
     use: str | None = None  # reuse a sub-flow from conversations/_subflows/<name>.yaml
     expect: dict[str, Any] = Field(default_factory=dict)
 
     @model_validator(mode="after")
     def _one_action(self) -> Step:
-        chosen = [k for k in ("user", "quick_reply", "carousel_item", "upload", "action", "use")
+        chosen = [k for k in ("user", "quick_reply", "carousel_item", "upload", "voice", "action", "use")
                   if getattr(self, k) is not None]
         if len(chosen) != 1:
-            raise ValueError(f"each step needs exactly one of user/quick_reply/carousel_item/upload/action/use, "
+            raise ValueError(f"each step needs exactly one of user/quick_reply/carousel_item/upload/voice/action/use, "
                              f"got {chosen or 'none'}")
         unknown = set(self.expect) - set(EVALUATORS) - OPTION_KEYS
         if unknown:
             raise ValueError(f"unknown expect keys {sorted(unknown)}; allowed: {sorted(set(EVALUATORS) | OPTION_KEYS)}")
         check_config(self.expect.get("judge"))
+        check_state(self.expect.get("state"))
         return self
 
 

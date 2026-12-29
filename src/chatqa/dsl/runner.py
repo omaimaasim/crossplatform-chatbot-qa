@@ -4,12 +4,15 @@ from __future__ import annotations
 
 from dataclasses import dataclass, field
 
+from chatqa.core.exceptions import UnsupportedOperation
 from chatqa.core.models import BotTurn, Transcript
-from chatqa.drivers.base import ChatbotDriver
+from chatqa.drivers.base import Capability, ChatbotDriver
 from chatqa.dsl.loader import LoadedTest
 from chatqa.dsl.models import Step
 from chatqa.evaluators.base import EvalResult
 from chatqa.evaluators.registry import evaluate
+
+NEEDS = {"carousel_count": Capability.CAROUSEL, "quick_replies_include": Capability.QUICK_REPLIES}
 
 
 @dataclass
@@ -59,7 +62,7 @@ class ConversationResult:
             for s in run.steps:
                 for e in s.evals:
                     if not e.passed:
-                        said = s.step.user or s.step.quick_reply or s.step.action or s.step.upload
+                        said = s.step.user or s.step.quick_reply or s.step.action or s.step.upload or s.step.voice
                         lines.append(f"  step '{said}': {e}")
                         if s.turn is not None:
                             lines.append(f"    bot said: {s.turn.text[:300]!r}")
@@ -84,12 +87,21 @@ class ConversationRunner:
         try:
             for step in loaded.steps:
                 turn = self._execute(step)
-                evals = evaluate(turn, step.expect, self.driver.profile) if turn is not None else []
+                evals = self._evaluate(step, turn) if turn is not None else []
                 result.steps.append(StepResult(step, turn, evals))
+        except UnsupportedOperation:
+            raise  # this platform can't do the step: the test is skipped with the reason, not failed
         except Exception as exc:  # a timeout or missing element fails the run with a readable reason
             result.error = f"{type(exc).__name__}: {exc}"
         result.transcript = Transcript(self.driver.transcript.entries[start:])
         return result
+
+    def _evaluate(self, step: Step, turn: BotTurn) -> list[EvalResult]:
+        """Checks for things this platform cannot show (e.g. cards on WhatsApp) are skipped, not failed."""
+        hidden = [k for k in step.expect if k in NEEDS and not self.driver.supports(NEEDS[k])]
+        shown = {k: v for k, v in step.expect.items() if k not in hidden}
+        return [*evaluate(turn, shown, self.driver.profile, self.driver.read_state),
+                *(EvalResult.skip(k, f"{self.driver.platform} here has no {NEEDS[k]}") for k in hidden)]
 
     def _execute(self, step: Step) -> BotTurn | None:
         d = self.driver
@@ -103,6 +115,8 @@ class ConversationRunner:
             return d._record(d.wait_for_bot_reply())
         if step.upload is not None:
             return d.upload_file(d.profile.root / step.upload)
+        if step.voice is not None:
+            return d.send_voice(d.profile.root / step.voice)
         if step.action == "restart":
             d.restart_conversation()
             return None

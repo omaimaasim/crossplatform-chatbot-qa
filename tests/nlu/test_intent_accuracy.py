@@ -36,7 +36,7 @@ def test_intent_accuracy_meets_threshold(api: APIChatDriver, profile, request) -
 @pytest.mark.platforms("api")
 @pytest.mark.requirement("R-API-01")
 def test_empty_message_is_rejected_by_backend(api: APIChatDriver) -> None:
-    res = api.client.post(api.endpoint("chat"), json={"session_id": api.session_id, "message": ""})
+    res = api.client.post(api.endpoint("chat"), json=api._payload(""))
     assert 400 <= res.status_code < 500, f"empty message should be a 4xx, got {res.status_code}"
 
 

@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 from abc import ABC, abstractmethod
+from collections.abc import Callable
 from dataclasses import dataclass, field
 from typing import Any
 
@@ -34,6 +35,7 @@ class EvalContext:
     turn: BotTurn
     profile: Profile
     options: dict[str, Any] = field(default_factory=dict)  # e.g. similarity_threshold, rubric
+    read_state: Callable[[str], Any] | None = None  # GETs a JSON path from the bot's backend
 
 
 class Evaluator(ABC):

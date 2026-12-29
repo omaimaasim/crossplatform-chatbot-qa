@@ -1,0 +1,12 @@
+tests:
+  - id: VOICE_001
+    title: Understands a spoken booking request
+    requirements: [T-06]
+    tags: [functional, regression]
+    platforms: [api]
+    steps:
+      - voice: fixtures/book_table.wav   # a recording; the demo bot reads the words from a tag inside it
+        expect:
+          heard: "Book a table for 4 on Friday at 7pm"
+          max_word_error_rate: 0.2
+          contains: "for 4 on Friday"

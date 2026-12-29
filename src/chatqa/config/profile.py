@@ -8,14 +8,15 @@ Lookup order for ``--profile=<name>`` (first match wins):
 
 from __future__ import annotations
 
+import os
 from pathlib import Path
-from typing import Any
+from typing import Any, Literal
 
 import yaml
-from pydantic import BaseModel, ConfigDict, Field
+from pydantic import BaseModel, ConfigDict, Field, model_validator
 
 from chatqa.config.settings import PROJECT_ROOT, Platform, Settings
-from chatqa.core.exceptions import ProfileError
+from chatqa.core.exceptions import MissingInput, ProfileError
 
 
 class _Strict(BaseModel):
@@ -67,6 +68,7 @@ class ApiEndpoints(_Strict):
     analytics: str | None = None  # GET {session_id}
     feedback: str | None = None
     upload: str | None = None
+    voice: str | None = None  # POST an audio file, returns the transcript and the reply
     logs: str | None = None  # debug log endpoint (privacy checks)
     health: str | None = None
 
@@ -84,16 +86,75 @@ class ApiMapping(_Strict):
     intent: str | None = "intent"
     confidence: str | None = "confidence"
     context: str | None = "context"
+    actions: str | None = None  # list of tool calls, when the API shows them
+    action_name: str = "name"  # inside one action
+    action_args: str = "arguments"  # inside one action: an object, or JSON text
+    transcript: str = "transcript"  # voice: what the bot heard
+
+
+class StreamConfig(_Strict):
+    """How a reply that is streamed over POST looks (transport: stream)."""
+
+    format: str = "sse"  # sse | ndjson | text
+    text: str = "text"  # dotted path to the new piece of text in each event
+    actions: str | None = None  # dotted path to tool calls in each event
+    cumulative: bool = False  # True when every event repeats the whole text so far
+
+
+class MessagingConfig(_Strict):
+    """One messaging platform. The framework plays the platform: it signs and posts the user's message to the
+    bot's webhook and receives the bot's answers on a local server. No real account is used."""
+
+    webhook: str  # path of the bot's webhook, e.g. /webhook/slack
+    interactive: str | None = None  # Slack: path that receives button taps, if it is not the webhook
+    secret_env: str | None = None  # ENV_VAR with the signing secret / app secret the bot checks
+    # the test bot must send its answers to http://127.0.0.1:<port>. 0 = any free port (needs callback_header;
+    # Teams always tells the bot the address)
+    callback_port: int = 8799
+    callback_header: str | None = None  # a test build may take the answer address from this header instead
+
+
+OPENAI_PRESET: dict[str, dict[str, Any]] = {
+    "endpoints": {"chat": "/v1/chat/completions"},
+    "mapping": {"messages": "choices.0.message.content", "actions": "choices.0.message.tool_calls",
+                "action_name": "function.name", "action_args": "function.arguments",
+                "intent": None, "confidence": None, "context": None},
+    "stream": {"text": "choices.0.delta.content", "actions": "choices.0.delta.tool_calls"},
+    "request": {"messages": "${history}", "user": "${session_id}"},
+}
 
 
 class ApiConfig(_Strict):
     base_url: str = ""
-    transport: str = "rest"  # rest | sse | websocket
+    # openai = the "chat completions" format most AI assistants and model servers offer. Values set in the
+    # profile win over the preset.
+    preset: str | None = None
+    model: str = ""  # sent as `model` when set
+    # rest | sse (GET) | stream (POST) | websocket | slack | whatsapp | teams
+    transport: str = "rest"
+    # JSON body to send. ${message}, ${session_id} and ${history} (the whole conversation, for stateless
+    # APIs) are filled in. Empty = {message field: text, session field: id} from the mapping.
+    request: dict[str, Any] = Field(default_factory=dict)
+    stream: StreamConfig = Field(default_factory=StreamConfig)
+    messaging: dict[str, MessagingConfig] = Field(default_factory=dict)  # slack | whatsapp | teams
     headers: dict[str, str] = Field(default_factory=dict)
     headers_from_env: dict[str, str] = Field(default_factory=dict)  # header -> ENV_VAR (secrets)
     endpoints: ApiEndpoints = Field(default_factory=ApiEndpoints)
     mapping: ApiMapping = Field(default_factory=ApiMapping)
     fault_header: str | None = None  # header that makes the backend fail on purpose (test env only)
+
+    def all_headers(self) -> dict[str, str]:
+        """Fixed headers plus the secret ones that are set in the environment."""
+        return {**self.headers, **{h: os.environ[v] for h, v in self.headers_from_env.items() if os.getenv(v)}}
+
+    @model_validator(mode="before")
+    @classmethod
+    def _apply_preset(cls, data: Any) -> Any:
+        if not isinstance(data, dict) or not data.get("preset"):
+            return data
+        if data["preset"] != "openai":
+            raise ValueError(f"unknown api.preset {data['preset']!r}; known: openai")
+        return {**data, **{k: {**v, **(data.get(k) or {})} for k, v in OPENAI_PRESET.items()}}
 
 
 class Waits(_Strict):
@@ -145,6 +206,7 @@ class Expectations(_Strict):
 class MockServer(_Strict):
     autostart: bool = False
     module: str = "mockbot"
+    env: dict[str, str] = Field(default_factory=dict)  # demo-only values, never real secrets
     host: str = "127.0.0.1"
     port: int = 8765
 
@@ -162,6 +224,13 @@ class Profile(_Strict):
     # confirmed: facts came from the bot owner. discovered: drafted by `chatqa discover`; only best-practice
     # and observed checks are trusted until a person reviews it.
     status: str = "confirmed"
+    # task = helps with a fixed set of topics; assistant = answers anything (adds general-assistant checks)
+    kind: Literal["task", "assistant"] = "task"
+    # questions the best-practice checks ask, in the bot's own language (see chatqa/i18n.py for the keys);
+    # needed only when that language is not built in
+    probes: dict[str, str] = Field(default_factory=dict)
+    # a bot nothing else fits: {api: "driver.py:MyBot"}, a class in this profile's folder
+    drivers: dict[Platform, str] = Field(default_factory=dict)
     platforms: list[Platform] = Field(default_factory=lambda: [Platform.WEB])
     locales: list[str] = Field(default_factory=lambda: ["en-US"])
     web: WebConfig = Field(default_factory=WebConfig)
@@ -210,7 +279,7 @@ class Profile(_Strict):
     def dataset(self, name: str) -> Any:
         path = self.datasets_dir / name
         if not path.exists():
-            raise ProfileError(f"Dataset not found: {path}")
+            raise MissingInput(f"the profile has no datasets/{name}")
         return yaml.safe_load(path.read_text(encoding="utf-8"))
 
     def apply_environment(self, env: str) -> Profile:

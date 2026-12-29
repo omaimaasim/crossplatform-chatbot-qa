@@ -28,7 +28,8 @@ def _steps(item: pytest.Item) -> tuple[str, str, str]:
         for i, st in enumerate(lt.steps, 1):
             what = (f"User: {st.user}" if st.user is not None else f"Click quick reply '{st.quick_reply}'"
                     if st.quick_reply is not None else f"Open card {st.carousel_item}" if st.carousel_item is not None
-                    else f"Upload {st.upload}" if st.upload else f"Action: {st.action}")
+                    else f"Upload {st.upload}" if st.upload else f"Say {st.voice}" if st.voice
+                    else f"Action: {st.action}")
             steps.append(f"{i}. {what[:200]}")
             if st.expect:
                 expected.append(f"{i}. " + "; ".join(f"{k}={v}" for k, v in st.expect.items())[:300])

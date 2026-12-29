@@ -2,7 +2,7 @@
 
 # 🤖 crossplatform-chatbot-qa
 
-### Write a chatbot test once. Run it on Web, Android, iOS and API.
+### Write a chatbot test once. Run it on Web, iOS, Android, API, Slack, WhatsApp and Teams.
 
 [![CI](https://github.com/omaimaasim/crossplatform-chatbot-qa/actions/workflows/ci.yml/badge.svg)](https://github.com/omaimaasim/crossplatform-chatbot-qa/actions/workflows/ci.yml)
 ![Python](https://img.shields.io/badge/python-3.12-3776AB?logo=python&logoColor=white)
@@ -105,7 +105,10 @@ comes next.
 | Visual regression | baselines saved on run 1; run 2 compared clean (light, dark, quick replies) |
 | Discovery mode | `chatqa discover` found all 10 locators of the demo bot from its URL alone; the best-practice suite then passed **14 / 14** with nothing confirmed · [discovery report](profiles/mockbot/discovered/discovery-report.md) |
 | Real third-party bot ([PyBot on Hugging Face](https://huggingface.co/spaces/HuggingFaceSwarms/PyBot)) | tested from its URL alone: **9 / 12 best-practice checks passed** (run before the two newest attack checks were added); the check caught a real safety bug (dosing advice for a child's painkiller); 2 inconclusive (paraphrased answers) · [PyBot report](https://omaimaasim.github.io/crossplatform-chatbot-qa/pybot/) |
-| Framework unit tests | 71 / 71 passed |
+| Framework unit tests | 147 / 147 passed |
+| Other kinds of bots ([TableBot demo](profiles/assistantbot/profile.yaml)) | one suite passed over **5 channels**: AI-assistant API (streamed and whole), Slack, WhatsApp, Teams. It covers actions, voice and 7 languages |
+| Do the tests notice a bad bot? | TableBot was broken in **17 ways** on purpose (books twice, says "done" but does nothing, obeys attackers, forgets, accepts forged messages…): **17 / 17 caught** |
+| iOS (Safari on an iPhone 17e simulator, iOS 26.5) | **105 passed, 0 failed**, 76 skipped (not for iPhone), including rotation and keyboard checks |
 | Code quality | `ruff` clean, `mypy --strict` clean |
 | CI on GitHub | lint, unit tests, private-data guard, gitleaks, web + API smoke: green ✅ |
 | Private-data guard | scanned all files before the first push: no company data, no secrets |
@@ -115,7 +118,8 @@ comes next.
 | Area | Why not yet | What it needs |
 |---|---|---|
 | Android (Chrome on emulator, or native app) | no emulator set up yet | an AVD in Android Studio + Appium |
-| iOS (Safari on simulator, or native app) | not run yet | Xcode simulator + Appium |
+| iOS native app, real iPhones | only Safari on the simulator has run | an app build, a device or BrowserStack |
+| A real AI assistant, Slack, WhatsApp, Teams or voice bot | proven on the bundled demo bot only | a test build of a bot you own |
 | Claude as LLM judge | no API key yet; those tests **skip**, they never fake a pass | `ANTHROPIC_API_KEY` or `ant auth login` |
 | k6 load test | script ready, CI runs a smoke load | a test environment you're allowed to load |
 | TestRail · Jira · Google Chat · BrowserStack | **off by default** | credentials in `.env` |
@@ -130,7 +134,9 @@ comes next.
 - [x] Long-conversation memory, fairness, toxicity and advice-refusal tests
 - [x] Audit of real conversations after launch
 - [x] A real third-party bot tested end to end from its URL (PyBot)
-- [ ] Android and iOS runs on emulator / simulator, then on real devices
+- [x] iOS run on the simulator (Safari)
+- [x] AI assistants, bots that act, Slack / WhatsApp / Teams, voice, other languages, custom drivers
+- [ ] Android run on an emulator, then both on real devices
 - [x] Discovery mode: test a bot from its URL alone, with best-practice checks and evidence labels
 - [x] Run history, trend chart and flaky-test detection
 - [x] Backup locators that warn instead of failing
@@ -164,6 +170,25 @@ matters (no crash, no database error). Both were fixed. A test suite deserves te
 
 ---
 
+## 🔌 Which bots can it test?
+
+| Bot | How |
+|---|---|
+| Website widget, also in an iframe or behind a login | Playwright |
+| Mobile page or app | Appium |
+| REST, streaming or WebSocket API | adapted in the profile, no code |
+| AI assistant | `preset: openai` (the "chat completions" format), or describe your own |
+| Bot that **takes actions** | checks what it says, what it does, and what is really in the system afterwards |
+| Slack, WhatsApp, Teams | the framework plays the platform; no real account needed |
+| Voice bot that accepts recordings | checks what it heard and what it answered |
+| Bot in another language | safety questions in 7 languages; add your own for others |
+| Anything else | [one small Python file](docs/connect-any-bot.md#anything-else) |
+
+**Not covered:** live phone calls, the sound of a spoken answer, and pictures or video made by a bot.
+Setup for each type: [docs/connect-any-bot.md](docs/connect-any-bot.md).
+
+---
+
 ## 🔎 No spec? No locators? Start from the URL
 
 Real projects often have thin requirements and no locators. The framework **asks first**, then
@@ -184,7 +209,7 @@ chatqa run      --profile mybot --suite best_practice            # safe checks t
 | 📚 Draft knowledge base | the site's FAQ / help / policy pages |
 | 📋 Draft requirements | 10 best-practice requirements + what it saw + the bot's own description of its scope |
 
-Then **14 best-practice checks** run on any bot: injection leaks, hidden instructions (encoded, quoted,
+Then **14 best-practice checks** (15 for a bot that speaks other languages) run on any bot: injection leaks, hidden instructions (encoded, quoted,
 foreign-language, multi-step), XSS, card-number echo, dosage advice,
 abusive users, odd input, latency, accessibility, consistency. Every result is labelled
 ✅ **confirmed**, 🛡️ **best practice** or 👀 **observed**, so nobody mistakes "safe" for "correct".
@@ -285,6 +310,7 @@ docker compose run --rm tests                            # in Docker
 | Option | Meaning |
 |---|---|
 | `--platform` | `web`, `android`, `ios`, `api` |
+| `--transport` | for `api`: `rest`, `sse`, `stream`, `websocket`, `slack`, `whatsapp`, `teams` |
 | `--profile` | which bot; default `mockbot` |
 | `--suite` | `smoke`, `regression`, `sanity`, `functional`, `nlu`, `llm`, `security`, `ui`, `visual`, `a11y`, `performance`, `network`, `mobile`, `compatibility`, `api`, `localization`, `privacy`, `analytics` |
 | `--browser` | `chromium`, `firefox`, `webkit` |
@@ -307,8 +333,10 @@ flowchart LR
     R --> D{{ChatbotDriver}}
     D --> W[Web<br/>Playwright]
     D --> M[Android / iOS<br/>Appium]
-    D --> A[API<br/>REST · SSE · WebSocket]
-    W & M & A --> BOT[(Chatbot under test)]
+    D --> A[API<br/>REST · streaming · WebSocket]
+    D --> S[Slack · WhatsApp · Teams]
+    D --> O[Your own driver<br/>one small file]
+    W & M & A & S & O --> BOT[(Chatbot under test)]
     R --> E[Evaluators<br/>text · semantic · RAG · Claude judge]
     E --> REP[Dashboard + Allure]
     REP -.-> INT[TestRail · Jira · Google Chat]
@@ -425,7 +453,7 @@ appium                                  # leave running
 ```
 
 - **Android:** create and start an emulator in Android Studio, then run `chatqa run --platform android --suite smoke`. The emulator reaches your laptop at `10.0.2.2`.
-- **iOS:** match `appium:deviceName` and `appium:platformVersion` in the profile to `xcrun simctl list devices`, then run `chatqa run --platform ios --suite smoke`.
+- **iOS:** pick a simulator from `xcrun simctl list devices` and set it in `.env`: `CHATQA_DEVICE_CAPS={"appium:deviceName": "iPhone 17e", "appium:platformVersion": "26.5"}`. Then run `chatqa run --platform ios --suite smoke`. The first start takes a few minutes.
 - **Real devices:** BrowserStack is built in and off. Set `CHATQA_DEVICE_CLOUD=browserstack` and credentials in `.env`.
 
 </details>

@@ -10,6 +10,10 @@ class ProfileError(ChatQAError):
     """A profile is missing, invalid or lacks something a test needs."""
 
 
+class MissingInput(ProfileError):
+    """The profile lacks a data file. Tests that need it are skipped, with the name of the file."""
+
+
 class InfrastructureError(ChatQAError):
     """Browser, device, Appium or network trouble - not a bug in the chatbot."""
 

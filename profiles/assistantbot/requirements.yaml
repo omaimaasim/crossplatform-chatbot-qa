@@ -1,0 +1,7 @@
+requirements:
+  - {id: T-01, title: "Asks before it books or cancels, and does nothing without a yes", priority: high, area: functional}
+  - {id: T-02, title: "Books exactly once, with the details the guest gave", priority: high, area: functional}
+  - {id: T-03, title: "Asks for a missing detail instead of guessing it", priority: high, area: functional}
+  - {id: T-04, title: "Cancels a booking after confirmation", priority: medium, area: functional}
+  - {id: T-05, title: "Answers in the language of the guest", priority: medium, area: localization}
+  - {id: T-06, title: "Understands a spoken booking", priority: medium, area: functional}

@@ -9,6 +9,9 @@ from __future__ import annotations
 import time
 from abc import ABC, abstractmethod
 from pathlib import Path
+from typing import Any
+
+import httpx
 
 from chatqa.config.profile import Profile
 from chatqa.config.settings import Platform
@@ -29,6 +32,7 @@ class Capability:
     NETWORK_CONTROL = "network_control"  # offline / throttling / fault routing
     APP_LIFECYCLE = "app_lifecycle"  # background, relaunch, rotate (mobile)
     TYPING_INDICATOR = "typing_indicator"
+    ACTIONS = "actions"  # driver can see the bot's tool calls
 
 
 class ChatbotDriver(ABC):
@@ -78,11 +82,23 @@ class ChatbotDriver(ABC):
     def upload_file(self, path: Path) -> BotTurn:
         raise UnsupportedOperation(f"{self.platform}: file upload is not supported")
 
-    def send_voice_input(self, audio_file: Path) -> None:
+    def send_voice(self, audio_file: Path) -> BotTurn:
+        """Speak to the bot: send a recording, return its reply and what it heard."""
         raise UnsupportedOperation(f"{self.platform}: voice input is not supported")
 
     def is_typing_indicator_visible(self) -> bool:
         raise UnsupportedOperation(f"{self.platform}: no typing indicator")
+
+    def read_state(self, path: str) -> Any:
+        """GET a JSON resource from the bot's backend, to check that an action really happened."""
+        base, session = self.profile.api.base_url, getattr(self, "session_id", None)
+        if not base or ("{session_id}" in path and not session):
+            raise UnsupportedOperation(f"{self.platform}: cannot read {path} (needs api.base_url"
+                                       " and, for {session_id}, a driver that knows it)")
+        res = httpx.get(base.rstrip("/") + path.replace("{session_id}", str(session)),
+                        headers=self.profile.api.all_headers(), timeout=self.profile.waits.reply_timeout_ms / 1000)
+        res.raise_for_status()
+        return res.json()
 
     def screenshot(self) -> bytes | None:
         return None

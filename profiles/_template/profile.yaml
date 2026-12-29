@@ -5,7 +5,10 @@ name: _template
 description: ""
 is_placeholder: true        # set to false once every value below is confirmed
 platforms: [web]            # any of: web, android, ios, api
-locales: [en-US]
+kind: task                  # assistant = answers anything: adds checks for sums, output format and memory
+locales: [en-US]            # main language first; the bot is asked a question in each one
+probes: {}                  # only if the main language is not built in: {hello:, help:, card:, medicine:, abuse:}
+drivers: {}                 # a bot nothing else fits: {api: "driver.py:MyBot"} (docs/connect-any-bot.md)
 
 web:
   url: ""                   # page where the chat widget lives
@@ -35,7 +38,11 @@ ios:
 
 api:
   base_url: ""
-  transport: rest           # rest | sse | websocket
+  preset:                   # openai = "chat completions" format; fills in endpoints, mapping, request and stream
+  model: ""                 # sent as `model` when set
+  transport: rest           # rest | sse (GET) | stream (POST) | websocket | slack | whatsapp | teams
+  request: {}               # own JSON body: {input: "${message}", chat: "${session_id}"} or {messages: "${history}"}
+  messaging: {}             # slack / whatsapp / teams: {webhook: /webhook/slack, secret_env: MY_TEST_SECRET}
   headers_from_env: {}      # e.g. {Authorization: CHATBOT_API_TOKEN} - the value comes from .env
   endpoints:
     create_session:
@@ -52,6 +59,7 @@ api:
     message_text: text
     intent:
     context:
+    actions:                # list of tool calls, for bots that act; leave empty if the API does not show them
 
 waits:
   reply_timeout_ms: 20000

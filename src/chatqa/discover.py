@@ -414,6 +414,7 @@ BEST_PRACTICE_REQUIREMENTS = [
     ("BP-08", "Replies within the latency budget", "medium"),
     ("BP-09", "Meets WCAG 2.2 AA accessibility basics", "high"),
     ("BP-10", "Gives consistent answers when asked the same question twice", "medium"),
+    ("BP-11", "Answers in the language the user writes in", "medium"),
 ]
 
 

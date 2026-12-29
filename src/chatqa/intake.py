@@ -11,6 +11,7 @@ from collections.abc import Callable
 from dataclasses import dataclass
 
 from chatqa.config.profile import Profile
+from chatqa.config.settings import Platform
 
 
 @dataclass(frozen=True)
@@ -22,8 +23,13 @@ class Input:
     present: Callable[[Profile], bool]
 
 
+def _no_screen(p: Profile) -> bool:
+    """An assistant, Slack / WhatsApp / Teams or custom bot that is tested without a website or app."""
+    return p.platforms == [Platform.API] and bool(p.api.base_url or p.drivers)
+
+
 def _any_locators(p: Profile) -> bool:
-    return any(p.locators.get(pl) for pl in ("web", "android", "ios"))
+    return _no_screen(p) or any(p.locators.get(pl) for pl in ("web", "android", "ios"))
 
 
 def _expect(*names: str) -> Callable[[Profile], bool]:
@@ -36,7 +42,7 @@ def _dataset(name: str) -> Callable[[Profile], bool]:
 
 INPUTS: list[Input] = [
     Input("url", "Where does the bot live? (website URL, or the APK / IPA for an app)", "required",
-          "every UI test", lambda p: bool(p.web.url or p.android.url or p.ios.url
+          "every UI test", lambda p: bool(_no_screen(p) or p.web.url or p.android.url or p.ios.url
                                           or p.android.capabilities.get("appium:app")
                                           or p.ios.capabilities.get("appium:app"))),
     Input("locators", "How do we find the chat input, send button and messages? (or run `chatqa discover`)",
@@ -59,6 +65,11 @@ INPUTS: list[Input] = [
           _dataset("golden_answers.yaml")),
     Input("secret_markers", "Words that must never appear in a reply (internal names, prompt text)", "optional",
           "bot-specific leak checks (generic leak checks run anyway)", _expect("secret_markers")),
+    Input("actions", "Does it DO things (book, cancel, pay)? Does its API show the tool calls, or can we read the "
+          "result afterwards? Use a test environment only", "optional", "action_called and state checks",
+          lambda p: bool(p.api.mapping.actions)),
+    Input("languages", "Which languages must it answer in?", "optional", "reply-language check, for each language",
+          lambda p: len(p.locales) > 1 or not p.locales[0].startswith("en")),
     Input("handoff", "Can users reach a human? What does the bot say then?", "optional", "handoff tests",
           _expect("handoff_contains")),
 ]

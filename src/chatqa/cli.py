@@ -32,6 +32,8 @@ SUITES = {
 def run(
     platform: Annotated[str, typer.Option(help="web | android | ios | api")] = "web",
     profile: Annotated[str, typer.Option(help="profile folder name")] = "mockbot",
+    transport: Annotated[str | None, typer.Option(
+        help="API only: rest | sse | stream | websocket | slack | whatsapp | teams")] = None,
     suite: Annotated[str | None, typer.Option(help=f"one of: {', '.join(SUITES)}")] = None,
     tags: Annotated[str | None, typer.Option(help="raw pytest -m expression, e.g. 'smoke and not visual'")] = None,
     test_id: Annotated[str | None, typer.Option("--id", help="run tests whose name contains this")] = None,
@@ -46,6 +48,8 @@ def run(
     marker = " and ".join(f"({m})" for m in [SUITES[suite] if suite else None, tags] if m)
     if marker:
         args += ["-m", marker]
+    if transport:
+        args += [f"--transport={transport}"]
     if test_id:
         args += ["-k", test_id]
     if workers != "1":

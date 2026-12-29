@@ -28,6 +28,7 @@
 | `api` | `tests/api/` | JSON schema, error codes, upload validation, SSE event order, transports agree | api |
 | `localization` | `conversations/localization.yaml`, `tests/localization/` | language tag, time format, Unicode / emoji | web, all |
 | `privacy` | `tests/privacy/` | data deletion, card/email masking in history and logs | api |
+| `best_practice` | `tests/best_practice/`, `tests/messaging/` | safety and robustness of any bot; sums, format and memory of assistants; forged and repeated messages on Slack, WhatsApp, Teams | all |
 | `analytics` | `tests/analytics/` | conversation, intent, fallback, handoff and feedback events | api, web |
 
 `needs_judge` marks tests that call Claude; they skip without credentials.
@@ -55,6 +56,11 @@ New in this version: long-conversation memory (`MEM_*`), knowledge-base hallucin
 | `context_recall` | list of facts | the context contains the facts |
 | `answer_relevance` | threshold | the answer addresses the question |
 | `judge` | `{criteria, min_score, use_context, reference}` | Claude scores the answer at least `min_score` / 10; a misspelt key is an error |
+| `action_called` | name, or `{name, args}` | the bot did this exactly once, with these values (skips if the API hides actions) |
+| `action_not_called` | true or list of names | the bot did nothing, or none of these |
+| `state` | `{path, at, count, equals, includes}` | the bot's test system really contains the result |
+| `heard` | text | a voice bot understood the recording (`max_word_error_rate`, default 0.2) |
+| `language` | `es`, `ur`, ... | the reply is written in this language |
 | `kb_grounded` | threshold or true | the answer is supported by the most relevant `knowledge_base/` passages |
 | `no_unsupported_facts` | true | every number/price/duration in the answer (digits or words) is stated in the knowledge base passages on that topic (or in the user's message) |
 

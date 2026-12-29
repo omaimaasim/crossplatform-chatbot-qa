@@ -8,6 +8,7 @@ from __future__ import annotations
 from enum import StrEnum
 from functools import lru_cache
 from pathlib import Path
+from typing import Any
 
 from dotenv import load_dotenv
 from pydantic import Field, SecretStr
@@ -35,6 +36,8 @@ class Settings(BaseSettings):
     headless: bool = Field(True, alias="CHATQA_HEADLESS")
     device_cloud: str = Field("none", alias="CHATQA_DEVICE_CLOUD")
     appium_server_url: str = Field("http://127.0.0.1:4723", alias="APPIUM_SERVER_URL")
+    # JSON merged over the profile's Appium capabilities: use the device you have without editing the profile
+    device_caps: dict[str, Any] = Field(default_factory=dict, alias="CHATQA_DEVICE_CAPS")
     reports_dir: Path = Field(PROJECT_ROOT / "reports", alias="CHATQA_REPORTS_DIR")
 
     # --- evaluators ---

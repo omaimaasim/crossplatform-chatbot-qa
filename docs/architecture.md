@@ -11,7 +11,9 @@ flowchart TB
     DRV --> UI[UIChatDriver<br/>shared reply detection]
     UI --> WEB[WebChatDriver - Playwright]
     UI --> MOB[AppiumChatDriver - Appium]
-    DRV --> API[APIChatDriver - httpx REST / SSE / WebSocket]
+    DRV --> API[APIChatDriver - httpx REST / SSE / POST stream / WebSocket / voice]
+    DRV --> MSG[MessagingDriver - Slack / WhatsApp / Teams]
+    DRV --> OWN[SimpleChatDriver - your own file]
     CF --> PROF[Profile loader<br/>private/ > profiles/]
     CF --> COL[ResultCollector] --> DASH[summary.html / results.json]
     COL --> INT[TestRail / Jira / Google Chat]
@@ -83,6 +85,10 @@ name wins over a public one. `environments:` in a profile overrides URLs per `CH
 multi-intent replies, quick replies, carousel, handoff, rate limiting, session timeout, PII masking,
 analytics events, uploads, SSE and WebSocket, and fault injection (`X-Mock-Fault: 500|503|slow`).
 Its chat widget has stable `data-testid` attributes, so it is a realistic, reproducible target.
+
+`mockbot/assistant.py` is a second demo bot (TableBot): it takes actions, streams, speaks seven languages and answers
+over Slack, WhatsApp, Teams and voice. The `X-Demo-Bug` header breaks it in 17 ways, and
+`framework_tests/test_any_bot_type.py` proves that a real test catches each one.
 
 ## Discovery, evidence and history
 

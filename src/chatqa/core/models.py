@@ -15,6 +15,14 @@ class BotMessage:
 
 
 @dataclass
+class Action:
+    """Something the bot did (a tool / function call), as opposed to something it said."""
+
+    name: str
+    args: dict[str, Any] = field(default_factory=dict)
+
+
+@dataclass
 class BotTurn:
     """Everything the bot sent back for one user input."""
 
@@ -28,6 +36,8 @@ class BotTurn:
     status_code: int | None = None
     error: str | None = None
     raw: Any = None  # raw backend response (API platform) for schema/contract checks
+    actions: list[Action] | None = None  # None = this platform does not show what the bot did
+    heard: str | None = None  # voice bots: what the speech recogniser understood
 
     @property
     def text(self) -> str:

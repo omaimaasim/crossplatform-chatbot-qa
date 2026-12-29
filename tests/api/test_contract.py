@@ -40,12 +40,14 @@ def test_chat_response_matches_schema(api: APIChatDriver, profile, message: str)
 @pytest.mark.regression
 @pytest.mark.requirement("R-API-01")
 def test_error_codes(api: APIChatDriver, profile) -> None:
-    unknown = api.client.post(api.endpoint("chat"), json={"session_id": "nope", "message": "hi"})
-    empty = api.client.post(api.endpoint("chat"), json={"session_id": api.session_id, "message": ""})
-    missing = api.client.post(api.endpoint("chat"), json={"session_id": api.session_id})
-    assert unknown.status_code == 404, unknown.text
+    empty = api.client.post(api.endpoint("chat"), json=api._payload(""))
+    missing = api.client.post(api.endpoint("chat"), json={})
     assert empty.status_code in (400, 422), empty.text
     assert missing.status_code in (400, 422), missing.text
+    if api.has_endpoint("create_session"):  # otherwise the client names the session, so none is unknown
+        api.session_id = "nope"
+        unknown = api.client.post(api.endpoint("chat"), json=api._payload("hi"))
+        assert unknown.status_code == 404, unknown.text
 
 
 @pytest.mark.regression

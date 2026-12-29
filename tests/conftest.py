@@ -17,7 +17,7 @@ from playwright.sync_api import Browser, Page, Playwright, sync_playwright
 
 from chatqa.config.profile import Profile, load_profile
 from chatqa.config.settings import PROJECT_ROOT, Platform, Settings
-from chatqa.core.exceptions import ProfileError, UnsupportedOperation
+from chatqa.core.exceptions import MissingInput, ProfileError, UnsupportedOperation
 from chatqa.core.logging import configure_logging, new_correlation_id
 from chatqa.drivers.api import APIChatDriver
 from chatqa.drivers.base import ChatbotDriver
@@ -38,7 +38,8 @@ def pytest_addoption(parser: pytest.Parser) -> None:
     g.addoption("--browser-name", default=os.getenv("CHATQA_BROWSER", "chromium"),
                 choices=["chromium", "firefox", "webkit"])
     g.addoption("--headed", action="store_true", default=False)
-    g.addoption("--transport", default=None, choices=["rest", "sse", "websocket"], help="API transport override")
+    g.addoption("--transport", default=None, help="API transport override",
+                choices=["rest", "sse", "stream", "websocket", "slack", "whatsapp", "teams"])
 
 
 def pytest_configure(config: pytest.Config) -> None:
@@ -82,22 +83,32 @@ def pytest_sessionstart(session: pytest.Session) -> None:
         ms = load_profile(settings.profile, settings).mock_server
     except ProfileError:
         return  # the `profile` fixture reports this properly
+    for name, value in ms.env.items():
+        os.environ.setdefault(name, value)
     if not ms.autostart or _port_open(ms.host, ms.port):
         return
     log_dir = PROJECT_ROOT / "reports"
     log_dir.mkdir(exist_ok=True)
     with open(log_dir / "mockbot.log", "wb") as out:
         proc = subprocess.Popen([sys.executable, "-m", ms.module, "--host", ms.host, "--port", str(ms.port)],
-                                cwd=PROJECT_ROOT, stdout=out, stderr=subprocess.STDOUT)
+                                cwd=PROJECT_ROOT, stdout=out, stderr=subprocess.STDOUT, env=_mock_env(settings))
     config.stash[_MOCK_SERVER] = proc
     deadline = time.monotonic() + 30
-    while time.monotonic() < deadline:
+    while time.monotonic() < deadline and proc.poll() is None:
         try:
             if httpx.get(f"http://{ms.host}:{ms.port}/health", timeout=1).status_code == 200:
                 return
         except httpx.HTTPError:
             time.sleep(0.2)  # server still starting
-    pytest.exit("Mock bot did not start within 30 s (see reports/mockbot.log)", returncode=3)
+    pytest.exit("Mock bot did not start (see reports/mockbot.log)", returncode=3)
+
+
+def _mock_env(settings: Settings) -> dict[str, str]:
+    env = {**os.environ, "PYTHONPATH": os.pathsep.join([str(PROJECT_ROOT / "src"), str(PROJECT_ROOT)])}
+    if settings.platform in (Platform.ANDROID, Platform.IOS):
+        # one look at a phone screen takes about half a second: let the bot "think" long enough to see it typing
+        env.setdefault("MOCKBOT_THINK_DELAY", "2.5")
+    return env
 
 
 def pytest_unconfigure(config: pytest.Config) -> None:
@@ -124,6 +135,8 @@ def pytest_pyfunc_call(pyfuncitem: pytest.Function) -> Generator[None, Any, None
     exc = outcome.excinfo[1] if outcome.excinfo else None
     if isinstance(exc, UnsupportedOperation):
         outcome.force_exception(pytest.skip.Exception(f"not supported here: {exc}", _use_item_location=True))
+    elif isinstance(exc, MissingInput):
+        outcome.force_exception(pytest.skip.Exception(str(exc), _use_item_location=True))
 
 
 @pytest.hookimpl(hookwrapper=True)
@@ -198,6 +211,18 @@ def page(request: pytest.FixtureRequest, profile: Profile) -> Iterator[Page]:
     context.close()
 
 
+@pytest.fixture(scope="session")
+def appium_session(platform: Platform, profile: Profile, settings: Settings) -> Iterator[Any]:
+    """One phone session for all tests in the phone's browser: starting one takes about half a minute.
+    An installed app gets a new session per test instead, because its data cannot be reset from outside."""
+    if (profile.android if platform == Platform.ANDROID else profile.ios).mode != "browser":
+        yield None
+        return
+    drv = create_driver(platform, profile, settings)
+    yield drv.driver  # type: ignore[attr-defined]
+    drv.quit()
+
+
 @pytest.fixture
 def driver(request: pytest.FixtureRequest, platform: Platform, profile: Profile, settings: Settings,
            pytestconfig: pytest.Config) -> Iterator[ChatbotDriver]:
@@ -206,6 +231,8 @@ def driver(request: pytest.FixtureRequest, platform: Platform, profile: Profile,
     resources: dict[str, Any] = {"transport": pytestconfig.getoption("--transport")}
     if platform == Platform.WEB:
         resources["page"] = request.getfixturevalue("page")
+    elif platform in (Platform.ANDROID, Platform.IOS):
+        resources["appium"] = request.getfixturevalue("appium_session")
     try:
         drv = create_driver(platform, profile, settings, **resources)
     except ProfileError as exc:
@@ -240,8 +267,8 @@ def web_driver(driver: ChatbotDriver) -> WebChatDriver:
 @pytest.fixture
 def api(profile: Profile) -> Iterator[APIChatDriver]:
     """A raw API driver with a fresh session, for backend-level checks (any --platform)."""
-    if not profile.api.base_url:
-        pytest.skip("profile has no API configured")
+    if not profile.api.base_url or not (profile.api.endpoints.chat or profile.api.endpoints.create_session):
+        pytest.skip("profile has no chat API configured")
     drv = APIChatDriver(profile, transport="rest")
     drv.open_chat()
     yield drv

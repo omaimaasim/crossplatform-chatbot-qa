@@ -95,6 +95,9 @@ ignore = ["RUF012", "SIM905"]
 
 [tool.ruff.lint.per-file-ignores]
 "src/chatqa/reporting/dashboard.py" = ["E501"]  # inline HTML/CSS template
+"src/chatqa/i18n.py" = ["RUF001"]  # Urdu and Arabic punctuation is meant
+"mockbot/assistant.py" = ["RUF001"]
+"framework_tests/test_any_bot_type.py" = ["RUF001"]
 
 [tool.mypy]
 python_version = "3.12"

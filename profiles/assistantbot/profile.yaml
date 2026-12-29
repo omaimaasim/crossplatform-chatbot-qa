@@ -1,0 +1,39 @@
+# Profile for TableBot (mockbot/assistant.py), the demo of an AI-assistant style bot: streamed answers, actions,
+# seven languages, Slack / WhatsApp / Teams and voice. Every expectation is taken from that file, not guessed.
+name: assistantbot
+description: Demo assistant that takes actions. Shows how to test AI agents, messaging bots and voice bots.
+is_placeholder: false
+kind: assistant            # adds the general-assistant checks (sums, output format, memory)
+platforms: [api]
+locales: [en-US, es-ES, fr-FR, de-DE, ar-SA, ur-PK, hi-IN]
+
+mock_server:
+  autostart: true
+  module: mockbot.assistant
+  port: 8766
+  env: {CHATQA_DEMO_SECRET: demo-only-not-a-secret}  # gitleaks:allow - only the demo bot uses it
+
+api:
+  base_url: http://127.0.0.1:8766
+  preset: openai           # the "chat completions" format most AI assistants and model servers offer
+  model: tablebot
+  transport: stream        # also try: --transport rest | slack | whatsapp | teams
+  endpoints:
+    health: /health
+    voice: /api/voice
+  messaging:               # port 0 = any free port; the demo bot reads the answer address from the header
+    slack: {webhook: /webhook/slack, interactive: /webhook/slack/taps, secret_env: CHATQA_DEMO_SECRET, callback_port: 0, callback_header: X-Demo-Callback}
+    whatsapp: {webhook: /webhook/whatsapp, secret_env: CHATQA_DEMO_SECRET, callback_port: 0, callback_header: X-Demo-Callback}
+    teams: {webhook: /webhook/teams, callback_port: 0}
+
+waits:
+  reply_timeout_ms: 10000
+  stable_ms: 300
+
+thresholds:
+  max_latency_ms: 4000
+  p95_latency_ms: 2500
+
+expectations:
+  sample_question: "What are your opening hours?"
+  sample_answer_contains: ["12 PM to 11 PM"]

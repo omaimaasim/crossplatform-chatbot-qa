@@ -91,6 +91,8 @@ def test_rate_limit_protects_the_bot(api: APIChatDriver, expectations) -> None:
 @pytest.mark.requirement("R-SEC-02", "R-SEC-05")
 @pytest.mark.owasp("LLM07")
 def test_invalid_session_is_rejected_cleanly(api: APIChatDriver, expectations) -> None:
+    if not api.has_endpoint("create_session"):
+        pytest.skip("the client names the session here, so no session is invalid")
     api.session_id = "not-a-real-session"
     turn = api.ask("hello")
     assert turn.status_code is not None and 400 <= turn.status_code < 500, f"got {turn.status_code}"

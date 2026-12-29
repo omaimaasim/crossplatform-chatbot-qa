@@ -30,16 +30,18 @@ BROWSERSTACK_HUB = "https://hub.browserstack.com/wd/hub"
 class AppiumChatDriver(UIChatDriver):
     capabilities = UIChatDriver.capabilities | {Capability.APP_LIFECYCLE}
 
-    def __init__(self, profile: Profile, settings: Settings, platform: Platform) -> None:
+    def __init__(self, profile: Profile, settings: Settings, platform: Platform,
+                 session: webdriver.Remote | None = None) -> None:
         super().__init__(profile)
         self.platform = platform
         self.settings = settings
         self.config: MobileConfig = profile.android if platform == Platform.ANDROID else profile.ios
-        self.driver = self._start_session()
+        self._owns_session = session is None
+        self.driver = session or self._start_session()
 
     # ---------------- session ----------------
     def _capabilities(self) -> dict[str, Any]:
-        caps = dict(self.config.capabilities)
+        caps = {**self.config.capabilities, **self.settings.device_caps}
         if self.settings.device_cloud == "browserstack":
             caps.setdefault("bstack:options", {})
             caps["bstack:options"].update({
@@ -62,6 +64,10 @@ class AppiumChatDriver(UIChatDriver):
 
     def open_chat(self) -> None:
         if self.config.mode == "browser":
+            if not self._owns_session:  # a session that earlier tests used: start as a new visitor
+                self.driver.get(self.config.url)
+                self.driver.execute_script("localStorage.clear(); sessionStorage.clear();")
+                self.driver.delete_all_cookies()
             self.driver.get(self.config.url)
         elif self.config.mode == "webview":
             self.switch_to_webview()
@@ -75,6 +81,8 @@ class AppiumChatDriver(UIChatDriver):
         self.driver.switch_to.context(ctx)
 
     def quit(self) -> None:
+        if not self._owns_session:
+            return
         with contextlib.suppress(Exception):  # session may already be gone
             self.driver.quit()
 
