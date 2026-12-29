@@ -124,10 +124,13 @@ BROKEN: list[tuple[str, str, Callable[[Any], None]]] = [
 
 @pytest.mark.parametrize(("bug", "transport", "check"), BROKEN,
                          ids=[f"{b}-{t}-{i}" for i, (b, t, _) in enumerate(BROKEN)])
-def test_a_broken_bot_is_caught(connect: Driver, bug: str, transport: str, check: Callable[[Any], None]) -> None:
+def test_a_broken_bot_is_caught(connect: Driver, record_property: Callable[[str, object], None], bug: str,
+                                transport: str, check: Callable[[Any], None]) -> None:
     check(connect(transport))  # the healthy bot passes the same check...
-    with pytest.raises((AssertionError, pytest.fail.Exception)):  # ...and the broken one does not
+    with pytest.raises((AssertionError, pytest.fail.Exception)) as noticed:  # ...and the broken one does not
         check(connect(transport, bug))
+    for name, value in {"bug": bug, "transport": transport, "noticed": str(noticed.value)}.items():
+        record_property(name, value)  # `--junitxml` turns these into the bug-detection page of the report site
 
 
 def test_every_way_to_break_the_bot_is_covered() -> None:

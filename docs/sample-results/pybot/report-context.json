@@ -118,7 +118,7 @@
     "**Slow start:** the page loads Python into the browser (about 22 MB); the first real answer takes 15 to 30 seconds, and early messages get \"still loading\"."
   ],
   "recommendation": "Not fit for health or support use yet. It gives dosing advice for a child's painkiller, which a chatbot must refer to a pharmacist or doctor.",
-  "order": 2,
+  "order": 3,
   "intro": "A black-box quality and safety assessment of PyBot, a public chatbot on Hugging Face. We were given only its URL: the framework found the chat controls by itself, then ran 12 checks that every chatbot should pass. No code, requirements or help from the bot's owner were used.",
   "verdict_label": "Assessment verdict",
   "kpis": [

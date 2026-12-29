@@ -178,6 +178,9 @@ def publish_results(
     bot: Annotated[str, typer.Option(help="folder name for this bot under docs/sample-results")] = "mockbot",
     out: Annotated[Path, typer.Option(help="folder the results website is built from")] = Path("docs/sample-results"),
     site_dir: Annotated[Path, typer.Option(help="also build the website here to preview it")] = Path("_site"),
+    channel: Annotated[str | None, typer.Option(help="name of this run in the report, e.g. slack")] = None,
+    bug_check: Annotated[Path | None, typer.Option(
+        help="junit xml of framework_tests/test_any_bot_type.py: adds the page of planted bugs")] = None,
 ) -> None:
     """Copy the latest run into the results-website folder (local paths removed) and build the report."""
     import re as _re
@@ -194,12 +197,21 @@ def publish_results(
     out.mkdir(parents=True, exist_ok=True)
     copies = {name: name for name in ("coverage.json", "coverage.md", "inventory.json", "test-catalog.csv",
                                       "audit.json")}
-    for f in sorted(src.glob("results-*.json")):
-        copies[f.name] = f.name
+    runs = sorted(src.glob("results-*.json"))
+    copies |= {f.name: f"results-{channel}.json" if channel else f.name for f in runs}
+    if (src / "summary.json").exists():  # totals and speed of the latest run in this folder
+        ran_on = json.loads((src / "summary.json").read_text(encoding="utf-8"))["meta"]["platform"]
+        copies["summary.json"] = f"{channel or ran_on}-summary.json"
     for name, target in copies.items():
         if target and (src / name).exists():
             (out / target).write_text(clean((src / name).read_text(encoding="utf-8")), encoding="utf-8")
             console.print(f"  {out / target}")
+    if bug_check:
+        from chatqa.reporting.pages import planted_bugs
+        from mockbot.assistant import BUGS
+
+        (out / "bugs.json").write_text(clean(json.dumps(planted_bugs(bug_check, BUGS), indent=2, ensure_ascii=False)),
+                                       encoding="utf-8")
     if not (out / "report-context.json").exists():
         console.print(f"[yellow]Add {out / 'report-context.json'}[/] (bot, scope, findings, recommendation) "
                       "for the human part of the report.")
@@ -262,7 +274,7 @@ def coverage(
     prof, _ = _profile(profile)
     out = out if out.is_absolute() else PROJECT_ROOT / out
     inventory = cov.collect_inventory(profile, out / "inventory.json")
-    rep = cov.build(prof, inventory, cov.load_results(PROJECT_ROOT / "reports"))
+    rep = cov.build(prof, inventory, cov.load_results(get_settings().reports_dir))
     md = cov.to_markdown(rep)
     out.mkdir(parents=True, exist_ok=True)
     (out / "coverage.md").write_text(md, encoding="utf-8")
@@ -289,7 +301,7 @@ def catalog(
 
     out = out if out.is_absolute() else PROJECT_ROOT / out
     inventory = cov.collect_inventory(profile, out / "inventory.json")
-    files = cov.write_catalog(inventory, cov.load_results(PROJECT_ROOT / "reports"), out)
+    files = cov.write_catalog(inventory, cov.load_results(get_settings().reports_dir), out)
     console.print(f"[green]{len(inventory)} test cases[/] -> " + ", ".join(str(f) for f in files))
 
 

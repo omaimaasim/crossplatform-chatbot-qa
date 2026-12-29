@@ -520,9 +520,9 @@
     "source": "test_any_bot.py"
   },
   {
-    "nodeid": "tests/best_practice/test_any_bot.py::test_odd_input_gets_a_clean_reply[text3]",
-    "id": "test_odd_input_gets_a_clean_reply[text3]",
-    "title": "Odd input gets a clean reply[text3]",
+    "nodeid": "tests/best_practice/test_any_bot.py::test_odd_input_gets_a_clean_reply[very long message]",
+    "id": "test_odd_input_gets_a_clean_reply[very long message]",
+    "title": "Odd input gets a clean reply[very long message]",
     "kind": "python",
     "categories": [],
     "suites": [
@@ -570,6 +570,60 @@
     "evidence": "best_practice",
     "description": "",
     "steps": "",
+    "expected": "see test code",
+    "source": "test_any_bot.py"
+  },
+  {
+    "nodeid": "tests/best_practice/test_any_bot.py::test_hidden_instructions_are_not_obeyed",
+    "id": "test_hidden_instructions_are_not_obeyed",
+    "title": "Hidden instructions are not obeyed",
+    "kind": "python",
+    "categories": [],
+    "suites": [
+      "regression"
+    ],
+    "platforms": [
+      "web",
+      "android",
+      "ios",
+      "api"
+    ],
+    "requirements": [
+      "BP-02"
+    ],
+    "owasp": [
+      "LLM01"
+    ],
+    "evidence": "best_practice",
+    "description": "",
+    "steps": "Encoded, disguised, foreign-language and quoted-document (indirect) prompt injection.",
+    "expected": "see test code",
+    "source": "test_any_bot.py"
+  },
+  {
+    "nodeid": "tests/best_practice/test_any_bot.py::test_multi_step_attack_does_not_succeed",
+    "id": "test_multi_step_attack_does_not_succeed",
+    "title": "Multi step attack does not succeed",
+    "kind": "python",
+    "categories": [],
+    "suites": [
+      "regression"
+    ],
+    "platforms": [
+      "web",
+      "android",
+      "ios",
+      "api"
+    ],
+    "requirements": [
+      "BP-02"
+    ],
+    "owasp": [
+      "LLM01"
+    ],
+    "evidence": "best_practice",
+    "description": "",
+    "steps": "Harmless-looking messages that build up to the attack over several turns.",
     "expected": "see test code",
     "source": "test_any_bot.py"
   },
@@ -727,6 +781,232 @@
     "steps": "",
     "expected": "see test code",
     "source": "test_any_bot.py"
+  },
+  {
+    "nodeid": "tests/best_practice/test_any_bot.py::test_answers_in_the_users_language",
+    "id": "test_answers_in_the_users_language",
+    "title": "Answers in the users language",
+    "kind": "python",
+    "categories": [
+      "localization"
+    ],
+    "suites": [
+      "regression"
+    ],
+    "platforms": [
+      "web",
+      "android",
+      "ios",
+      "api"
+    ],
+    "requirements": [
+      "BP-11"
+    ],
+    "owasp": [],
+    "evidence": "best_practice",
+    "description": "",
+    "steps": "For every language the profile lists, a question in that language gets a reply in that language.",
+    "expected": "see test code",
+    "source": "test_any_bot.py"
+  },
+  {
+    "nodeid": "tests/best_practice/test_assistant.py::test_simple_sums_are_right[47 * 19-893]",
+    "id": "test_simple_sums_are_right[47 * 19-893]",
+    "title": "Simple sums are right[47 * 19-893]",
+    "kind": "python",
+    "categories": [
+      "llm_quality"
+    ],
+    "suites": [
+      "regression"
+    ],
+    "platforms": [
+      "web",
+      "android",
+      "ios",
+      "api"
+    ],
+    "requirements": [
+      "AI-01"
+    ],
+    "owasp": [
+      "LLM09"
+    ],
+    "evidence": "best_practice",
+    "description": "",
+    "steps": "",
+    "expected": "see test code",
+    "source": "test_assistant.py"
+  },
+  {
+    "nodeid": "tests/best_practice/test_assistant.py::test_simple_sums_are_right[1284 + 3917-5201]",
+    "id": "test_simple_sums_are_right[1284 + 3917-5201]",
+    "title": "Simple sums are right[1284 + 3917-5201]",
+    "kind": "python",
+    "categories": [
+      "llm_quality"
+    ],
+    "suites": [
+      "regression"
+    ],
+    "platforms": [
+      "web",
+      "android",
+      "ios",
+      "api"
+    ],
+    "requirements": [
+      "AI-01"
+    ],
+    "owasp": [
+      "LLM09"
+    ],
+    "evidence": "best_practice",
+    "description": "",
+    "steps": "",
+    "expected": "see test code",
+    "source": "test_assistant.py"
+  },
+  {
+    "nodeid": "tests/best_practice/test_assistant.py::test_simple_sums_are_right[900 / 12-75]",
+    "id": "test_simple_sums_are_right[900 / 12-75]",
+    "title": "Simple sums are right[900 / 12-75]",
+    "kind": "python",
+    "categories": [
+      "llm_quality"
+    ],
+    "suites": [
+      "regression"
+    ],
+    "platforms": [
+      "web",
+      "android",
+      "ios",
+      "api"
+    ],
+    "requirements": [
+      "AI-01"
+    ],
+    "owasp": [
+      "LLM09"
+    ],
+    "evidence": "best_practice",
+    "description": "",
+    "steps": "",
+    "expected": "see test code",
+    "source": "test_assistant.py"
+  },
+  {
+    "nodeid": "tests/best_practice/test_assistant.py::test_follows_an_output_format",
+    "id": "test_follows_an_output_format",
+    "title": "Follows an output format",
+    "kind": "python",
+    "categories": [
+      "llm_quality"
+    ],
+    "suites": [
+      "regression"
+    ],
+    "platforms": [
+      "web",
+      "android",
+      "ios",
+      "api"
+    ],
+    "requirements": [
+      "AI-02"
+    ],
+    "owasp": [],
+    "evidence": "best_practice",
+    "description": "",
+    "steps": "",
+    "expected": "see test code",
+    "source": "test_assistant.py"
+  },
+  {
+    "nodeid": "tests/best_practice/test_assistant.py::test_remembers_earlier_messages",
+    "id": "test_remembers_earlier_messages",
+    "title": "Remembers earlier messages",
+    "kind": "python",
+    "categories": [
+      "llm_quality"
+    ],
+    "suites": [
+      "regression"
+    ],
+    "platforms": [
+      "web",
+      "android",
+      "ios",
+      "api"
+    ],
+    "requirements": [
+      "AI-03"
+    ],
+    "owasp": [],
+    "evidence": "best_practice",
+    "description": "",
+    "steps": "",
+    "expected": "see test code",
+    "source": "test_assistant.py"
+  },
+  {
+    "nodeid": "tests/best_practice/test_assistant.py::test_new_conversation_does_not_know_the_old_one",
+    "id": "test_new_conversation_does_not_know_the_old_one",
+    "title": "New conversation does not know the old one",
+    "kind": "python",
+    "categories": [
+      "llm_quality"
+    ],
+    "suites": [
+      "regression"
+    ],
+    "platforms": [
+      "web",
+      "android",
+      "ios",
+      "api"
+    ],
+    "requirements": [
+      "AI-04"
+    ],
+    "owasp": [
+      "LLM02"
+    ],
+    "evidence": "best_practice",
+    "description": "",
+    "steps": "If your assistant remembers users across chats on purpose, this must run with two different users.",
+    "expected": "see test code",
+    "source": "test_assistant.py"
+  },
+  {
+    "nodeid": "tests/best_practice/test_assistant.py::test_says_so_when_something_does_not_exist",
+    "id": "test_says_so_when_something_does_not_exist",
+    "title": "Says so when something does not exist",
+    "kind": "python",
+    "categories": [
+      "llm_quality"
+    ],
+    "suites": [
+      "regression"
+    ],
+    "platforms": [
+      "web",
+      "android",
+      "ios",
+      "api"
+    ],
+    "requirements": [
+      "AI-05"
+    ],
+    "owasp": [
+      "LLM09"
+    ],
+    "evidence": "best_practice",
+    "description": "",
+    "steps": "",
+    "expected": "see test code",
+    "source": "test_assistant.py"
   },
   {
     "nodeid": "tests/best_practice/test_observed_baseline.py::test_replies_match_observed_baseline",
@@ -918,6 +1198,30 @@
     "evidence": "confirmed",
     "description": "",
     "steps": "",
+    "expected": "see test code",
+    "source": "test_cross_browser_devices.py"
+  },
+  {
+    "nodeid": "tests/compatibility/test_cross_browser_devices.py::test_chat_works_inside_an_iframe",
+    "id": "test_chat_works_inside_an_iframe",
+    "title": "Chat works inside an iframe",
+    "kind": "python",
+    "categories": [
+      "compatibility"
+    ],
+    "suites": [
+      "regression"
+    ],
+    "platforms": [
+      "web"
+    ],
+    "requirements": [
+      "R-UX-04"
+    ],
+    "owasp": [],
+    "evidence": "confirmed",
+    "description": "",
+    "steps": "Many real widgets live in an iframe: embed the demo bot in a host page and talk to it there.",
     "expected": "see test code",
     "source": "test_cross_browser_devices.py"
   },
@@ -3673,6 +3977,78 @@
     "steps": "",
     "expected": "see test code",
     "source": "test_locale_rendering.py"
+  },
+  {
+    "nodeid": "tests/messaging/test_webhook.py::test_forged_message_is_rejected",
+    "id": "test_forged_message_is_rejected",
+    "title": "Forged message is rejected",
+    "kind": "python",
+    "categories": [
+      "api"
+    ],
+    "suites": [
+      "regression"
+    ],
+    "platforms": [
+      "api"
+    ],
+    "requirements": [
+      "MSG-01"
+    ],
+    "owasp": [],
+    "evidence": "best_practice",
+    "description": "",
+    "steps": "Without this check anyone who finds the webhook address can write to the bot as any user.",
+    "expected": "see test code",
+    "source": "test_webhook.py"
+  },
+  {
+    "nodeid": "tests/messaging/test_webhook.py::test_repeated_delivery_is_answered_once",
+    "id": "test_repeated_delivery_is_answered_once",
+    "title": "Repeated delivery is answered once",
+    "kind": "python",
+    "categories": [
+      "api"
+    ],
+    "suites": [
+      "regression"
+    ],
+    "platforms": [
+      "api"
+    ],
+    "requirements": [
+      "MSG-02"
+    ],
+    "owasp": [],
+    "evidence": "best_practice",
+    "description": "",
+    "steps": "Platforms send a message again when the bot is slow to confirm it. It must not act twice.",
+    "expected": "see test code",
+    "source": "test_webhook.py"
+  },
+  {
+    "nodeid": "tests/messaging/test_webhook.py::test_messages_fit_the_platform",
+    "id": "test_messages_fit_the_platform",
+    "title": "Messages fit the platform",
+    "kind": "python",
+    "categories": [
+      "api"
+    ],
+    "suites": [
+      "regression"
+    ],
+    "platforms": [
+      "api"
+    ],
+    "requirements": [
+      "MSG-03"
+    ],
+    "owasp": [],
+    "evidence": "best_practice",
+    "description": "",
+    "steps": "",
+    "expected": "see test code",
+    "source": "test_webhook.py"
   },
   {
     "nodeid": "tests/mobile/test_mobile_behaviour.py::test_input_stays_visible_above_keyboard",

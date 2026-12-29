@@ -60,7 +60,7 @@ def load_results(reports_dir: Path) -> dict[str, dict[str, str]]:
     status: dict[str, dict[str, str]] = defaultdict(dict)
     for f in sorted(reports_dir.glob("results-*.json")):
         for r in json.loads(f.read_text(encoding="utf-8")):
-            status[r["nodeid"]][r.get("platform", f.stem.removeprefix("results-"))] = r["outcome"]
+            status[r["nodeid"]][f.stem.removeprefix("results-")] = r["outcome"]
     return status
 
 

@@ -10,7 +10,7 @@ from chatqa.config.settings import Settings
 from chatqa.discover import Discovery, clean_reply, write
 from chatqa.drivers import healing
 from chatqa.intake import check
-from chatqa.reporting import history, site
+from chatqa.reporting import history, pages, site
 
 
 def test_clean_reply_drops_times_and_icons() -> None:
@@ -117,6 +117,22 @@ def test_site_has_landing_page_and_readable_supporting_pages(tmp_path: Path) -> 
     assert '<span class="pill ok">✅ PASSING</span>' in coverage and "<b>R-1</b>" in coverage
     audit = (out / "beta" / "audit.html").read_text()
     assert "Possible hallucination: $10 is not in the knowledge base" in audit
+
+
+def test_planted_bugs_page_says_caught_or_missed(tmp_path: Path) -> None:
+    def case(bug: str, channel: str, extra: str = "") -> str:
+        props = {"bug": bug, "transport": channel, "noticed": "said 5&#10;  assert 4 == 5"}
+        inner = "".join(f'<property name="{k}" value="{v}"/>' for k, v in props.items())
+        return f"<testcase><properties>{inner}</properties>{extra}</testcase>"
+
+    junit = tmp_path / "bugs.xml"
+    junit.write_text("<testsuites><testsuite>" + case("bad_math", "slack") + case("bad_math", "rest")
+                     + case("forgets", "rest", "<failure/>") + "</testsuite></testsuites>")
+    bugs = pages.planted_bugs(junit, {"bad_math": "gets sums wrong", "forgets": "forgets", "never_run": "x"})
+    assert [(b["bug"], b["channels"], b["noticed"]) for b in bugs] == [
+        ("bad_math", ["slack", "rest"], "said 5"), ("forgets", [], ""), ("never_run", [], "")]
+    page = pages.bugs_page(bugs, {"slack": "Slack"})
+    assert "<b>1 of 3</b>" in page and page.count("MISSED") == 2 and "Slack, rest" in page
 
 
 def test_gate_says_not_tested_instead_of_zero_failures() -> None:

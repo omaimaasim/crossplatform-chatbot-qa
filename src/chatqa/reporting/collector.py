@@ -16,7 +16,11 @@ log = get_logger("collector")
 
 
 class ResultCollector:
-    def __init__(self, settings: Settings, platform: str, profile: str) -> None:
+    """Each result travels on the test report, because with pytest-xdist the tests run in worker processes
+    and only the main process (``main=True``) sees them all."""
+
+    def __init__(self, settings: Settings, platform: str, profile: str, main: bool = True) -> None:
+        self.main = main
         self.settings = settings
         self.platform = platform
         self.profile = profile
@@ -32,7 +36,7 @@ class ResultCollector:
             return
         if report.when == "call" or report.skipped or report.failed:
             props = dict(item.user_properties)
-            self.results.append({
+            report.chatqa = {
                 "nodeid": item.nodeid,
                 "name": item.name,
                 "outcome": "skipped" if report.skipped else ("failed" if report.failed else "passed"),
@@ -50,10 +54,21 @@ class ResultCollector:
                 "intent_checks": props.get("intent_checks", []),
                 "transcript": props.get("transcript", ""),
                 "message": str(report.longrepr)[-2000:] if report.failed or report.skipped else "",
-            })
+            }
+
+    def pytest_runtest_logreport(self, report: pytest.TestReport) -> None:
+        result = getattr(report, "chatqa", None)
+        if result is None and report.failed:  # a worker process crashed: xdist reports it without our details
+            result = {"nodeid": report.nodeid, "name": report.nodeid.split("::")[-1], "outcome": "failed",
+                      "phase": report.when, "duration_s": 0, "platform": self.platform, "categories": [], "tags": [],
+                      "testrail_ids": [], "requirements": [], "owasp": [], "evidence": "confirmed",
+                      "latencies_ms": [], "intent_checks": [], "transcript": "",
+                      "message": str(report.longrepr)[-2000:]}
+        if result is not None:
+            self.results.append(result)
 
     def pytest_sessionfinish(self, session: pytest.Session) -> None:
-        if not self.results:
+        if not self.main or not self.results:
             return
         meta = {"profile": self.profile, "platform": self.platform}
         summary = write_reports(self.results, meta, self.settings.reports_dir)

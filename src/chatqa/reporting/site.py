@@ -8,6 +8,7 @@ Inputs (all in ``--src``; ``chatqa publish-results`` copies and cleans them from
 * ``<platform>-summary.json``  totals and latency per platform
 * ``coverage.json``            requirements traceability and OWASP LLM Top 10 coverage
 * ``inventory.json``           test titles, steps and expected results
+* ``bugs.json``                bugs planted in the demo bot and what the tests said about each
 * ``report-context.json``      the human part: bot, release, defects, scope, risks, next steps, gate targets
 
 Only the standard library is used, so the Pages workflow needs no installs.
@@ -39,6 +40,8 @@ APPENDIX = [
      "Every requirement, the tests that prove it and their result; OWASP LLM Top 10 coverage."),
     ("discovery-report.md", "discovery.html", "Discovery report",
      "What the framework learned about the bot from its URL: locators, replies, network calls, drafts."),
+    ("bugs.json", "bugs.html", "Do the tests catch a bad bot?",
+     "The demo bot was broken on purpose, one bug at a time, to prove that the tests notice."),
     ("audit.json", "audit.html", "Production conversation audit",
      "The checks re-run on real (here: sample) conversations after launch, and the replies they flagged."),
     ("test-catalog.csv", "test-catalog.csv", "Test catalog (CSV)",
@@ -84,7 +87,8 @@ def collect(src: Path) -> dict[str, Any]:
     coverage = _load(src / "coverage.json", {})
     platforms: dict[str, Any] = {}
     tests: list[dict[str, Any]] = []
-    for f in sorted(src.glob("results-*.json")):
+    order = [f"results-{p}.json" for p in ctx.get("platform_names", {})]  # the report's own order, then the rest
+    for f in sorted(src.glob("results-*.json"), key=lambda f: (order.index(f.name) if f.name in order else 99, f.name)):
         platform = f.stem.removeprefix("results-")
         summary = _load(src / f"{platform}-summary.json", {})
         platforms[platform] = {"totals": summary.get("totals", {}), "latency": summary.get("latency_ms", {}),
@@ -176,8 +180,9 @@ def build_report(src: Path, out: Path, home: str = "") -> dict[str, Any]:
         if source.endswith(".md"):
             body = pages.markdown(f.read_text(encoding="utf-8"))
             (out / target).write_text(pages.page(f"{title} - {name}", about, body), encoding="utf-8")
-        elif source == "audit.json":
-            body = pages.audit_page(_load(f, {}))
+        elif source in ("audit.json", "bugs.json"):
+            names = data["context"].get("platform_names", {})
+            body = pages.audit_page(_load(f, {})) if source == "audit.json" else pages.bugs_page(_load(f, []), names)
             (out / target).write_text(pages.page(f"{title} - {name}", about, body), encoding="utf-8")
         else:
             shutil.copy2(f, out / target)

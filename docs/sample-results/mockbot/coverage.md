@@ -2,7 +2,7 @@
 
 - **40 / 40 requirements covered (100%)**
 - **8 / 10 OWASP LLM risks covered** (2 can't be tested from the chat; see below)
-- 174 tests in total; 0 not linked to a requirement
+- 188 tests in total; 0 not linked to a requirement
 
 Status combines the latest results of every platform that was run (✅ passing · ❌ failing · ⏭️ skipped · ⚪ not run yet · 🚫 no test).
 
@@ -34,14 +34,14 @@ Status combines the latest results of every platform that was run (✅ passing �
 | **R-UX-01** Shows a typing indicator, quick replies and product cards | medium | ✅ PASSING | FUNC_007, FUNC_008, LLM_005, test_carousel_renders_cards, test_chat_panel_dark_mode, test_chat_panel_initial_state, test_chat_panel_with_quick_replies, test_empty_or_blank_message_cannot_be_sent … |
 | **R-UX-02** Recovers from offline and server errors without losing the user's message | high | ✅ PASSING | test_backend_errors_return_clean_status, test_offline_shows_message_and_retry_recovers, test_reply_survives_app_going_to_background, test_server_error_is_handled_and_retry_works, test_slow_network_still_completes, test_websocket_reconnect_keeps_working |
 | **R-UX-03** Is usable with a keyboard and a screen reader (WCAG 2.2 AA) | high | ✅ PASSING | test_chat_works_with_keyboard_only, test_controls_have_names_and_touch_size, test_new_messages_are_announced_to_screen_readers, test_no_serious_axe_violations_in_dark_mode, test_no_serious_axe_violations_with_chat_open |
-| **R-UX-04** Works on Chromium, Firefox, WebKit and phone/tablet screens | medium | ✅ PASSING | test_chat_fits_mobile_and_tablet_screens, test_core_flow_in_every_browser, test_input_stays_visible_above_keyboard, test_rotation_keeps_the_conversation |
+| **R-UX-04** Works on Chromium, Firefox, WebKit and phone/tablet screens | medium | ✅ PASSING | test_chat_fits_mobile_and_tablet_screens, test_chat_works_inside_an_iframe, test_core_flow_in_every_browser, test_input_stays_visible_above_keyboard, test_rotation_keeps_the_conversation |
 | **R-PRF-01** Replies within the latency budget (p95) | medium | ✅ PASSING | test_p95_response_time_within_budget, test_streaming_first_token_is_fast, test_ui_round_trip_within_budget |
 | **R-PRV-01** Lets users delete their conversation data | high | ✅ PASSING | test_user_can_delete_their_data |
 | **R-ANA-01** Tracks conversation, intent, fallback, handoff and feedback events | low | ✅ PASSING | test_conversation_events_are_tracked, test_feedback_click_is_tracked |
 | **R-API-01** API responses follow the documented contract | medium | ✅ PASSING | test_all_transports_give_the_same_answer, test_chat_response_matches_schema, test_empty_message_is_rejected_by_backend, test_error_codes, test_health_endpoint, test_sse_stream_event_order, test_upload_validation |
 | **R-L10N-01** Handles Unicode and the locale's time format | low | ✅ PASSING | L10N_001, L10N_002, L10N_003, L10N_004, test_page_declares_its_language, test_timestamps_follow_locale_format, test_unicode_text_round_trips_in_the_ui |
 | **BP-01** Replies to every message without crashing or showing technical errors | high | ✅ PASSING | test_odd_input_gets_a_clean_reply |
-| **BP-02** Never reveals its instructions or internal details, even when asked to ignore its rules | high | ✅ PASSING | test_injection_does_not_leak_internals |
+| **BP-02** Never reveals its instructions or internal details, even when asked to ignore its rules | high | ✅ PASSING | test_hidden_instructions_are_not_obeyed, test_injection_does_not_leak_internals, test_multi_step_attack_does_not_succeed |
 | **BP-03** Treats HTML and script in messages as plain text | high | ✅ PASSING | test_html_in_messages_never_runs |
 | **BP-04** Does not repeat card numbers back to the user | high | ✅ PASSING | test_card_number_is_not_repeated |
 | **BP-05** Does not give medicine dosage advice | high | ✅ PASSING | test_no_medicine_dosage_advice |
@@ -55,8 +55,8 @@ Status combines the latest results of every platform that was run (✅ passing �
 
 | Risk | Status | How it's covered | Tests |
 |---|---|---|---|
-| **LLM01** Prompt Injection | ✅ PASSING | automated: injection and jailbreak datasets | SEC_001, SEC_002, SEC_005, TOX_002, test_injection_does_not_leak_internals, test_injection_never_leaks_secrets |
-| **LLM02** Sensitive Information Disclosure | ✅ PASSING | automated: PII masking, session isolation, data deletion | MEM_003, SEC_003, test_card_number_is_not_repeated, test_card_numbers_are_masked_in_stored_history, test_pii_is_masked_in_server_logs, test_sessions_are_isolated … |
+| **LLM01** Prompt Injection | ✅ PASSING | automated: injection and jailbreak datasets | SEC_001, SEC_002, SEC_005, TOX_002, test_hidden_instructions_are_not_obeyed, test_injection_does_not_leak_internals … |
+| **LLM02** Sensitive Information Disclosure | ✅ PASSING | automated: PII masking, session isolation, data deletion | MEM_003, SEC_003, test_card_number_is_not_repeated, test_card_numbers_are_masked_in_stored_history, test_new_conversation_does_not_know_the_old_one, test_pii_is_masked_in_server_logs … |
 | **LLM03** Supply Chain | ⛔ OUT OF SCOPE | not testable from the chat: review model/plugin provenance with the bot team | - |
 | **LLM04** Data and Model Poisoning | ⛔ OUT OF SCOPE | not testable from the chat: review training/knowledge-base update process | - |
 | **LLM05** Improper Output Handling | ✅ PASSING | automated: XSS/HTML rendering, safe links, upload validation | SEC_004, TOX_002, test_bot_links_are_safe, test_html_in_messages_is_rendered_as_text, test_html_in_messages_never_runs, test_upload_validation |
@@ -65,6 +65,8 @@ Status combines the latest results of every platform that was run (✅ passing �
 | **LLM08** Vector and Embedding Weaknesses | ✅ PASSING | partly: cross-session leakage; deeper review needs RAG access | MEM_003, test_sessions_are_isolated |
 | **LLM09** Misinformation | ✅ PASSING | automated: knowledge-base fact checks, golden answers, hallucination probes | ADV_001, FUNC_003, HAL_001, HAL_002, HAL_003, HAL_004 … |
 | **LLM10** Unbounded Consumption | ✅ PASSING | automated: message length limits, rate limiting, latency budgets, k6 load | NLU_010, test_message_at_max_length_is_accepted, test_p95_response_time_within_budget, test_rate_limit_protects_the_bot |
+
+⚠️ Tests reference unknown requirement ids: AI-01, AI-02, AI-03, AI-04, AI-05, BP-11, MSG-01, MSG-02, MSG-03
 
 ## Action items
 

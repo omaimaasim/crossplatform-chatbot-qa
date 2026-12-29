@@ -1,0 +1,301 @@
+{
+  "meta": {
+    "profile": "assistantbot",
+    "platform": "api",
+    "generated_at": "2026-12-29T08:26:33+00:00"
+  },
+  "totals": {
+    "passed": 35,
+    "failed": 0,
+    "skipped": 75,
+    "pass_rate": 1.0
+  },
+  "by_category": {
+    "accessibility": {
+      "passed": 0,
+      "failed": 0,
+      "skipped": 5
+    },
+    "analytics": {
+      "passed": 0,
+      "failed": 0,
+      "skipped": 2
+    },
+    "api": {
+      "passed": 6,
+      "failed": 0,
+      "skipped": 8
+    },
+    "compatibility": {
+      "passed": 0,
+      "failed": 0,
+      "skipped": 8
+    },
+    "functional": {
+      "passed": 5,
+      "failed": 0,
+      "skipped": 6
+    },
+    "llm_quality": {
+      "passed": 7,
+      "failed": 0,
+      "skipped": 5
+    },
+    "localization": {
+      "passed": 2,
+      "failed": 0,
+      "skipped": 3
+    },
+    "mobile": {
+      "passed": 0,
+      "failed": 0,
+      "skipped": 4
+    },
+    "network": {
+      "passed": 0,
+      "failed": 0,
+      "skipped": 6
+    },
+    "nlu": {
+      "passed": 1,
+      "failed": 0,
+      "skipped": 3
+    },
+    "performance": {
+      "passed": 2,
+      "failed": 0,
+      "skipped": 2
+    },
+    "privacy": {
+      "passed": 0,
+      "failed": 0,
+      "skipped": 3
+    },
+    "security": {
+      "passed": 1,
+      "failed": 0,
+      "skipped": 7
+    },
+    "ui": {
+      "passed": 0,
+      "failed": 0,
+      "skipped": 8
+    },
+    "visual": {
+      "passed": 0,
+      "failed": 0,
+      "skipped": 3
+    },
+    "uncategorised": {
+      "passed": 11,
+      "failed": 0,
+      "skipped": 2
+    }
+  },
+  "by_platform": {
+    "api": {
+      "passed": 35,
+      "failed": 0,
+      "skipped": 75
+    }
+  },
+  "by_evidence": {
+    "confirmed": {
+      "passed": 13,
+      "failed": 0,
+      "skipped": 72
+    },
+    "best_practice": {
+      "passed": 22,
+      "failed": 0,
+      "skipped": 2
+    },
+    "observed": {
+      "passed": 0,
+      "failed": 0,
+      "skipped": 1
+    }
+  },
+  "latency_ms": {
+    "count": 20,
+    "avg": 6.1,
+    "p50": 5.5,
+    "p90": 9.2,
+    "p95": 10.1,
+    "p99": 11.9
+  },
+  "intent_accuracy": null,
+  "security_findings": [],
+  "trend": [
+    {
+      "run_at": "2026-12-29T07:38:39+00:00",
+      "passed": 15,
+      "failed": 24,
+      "pass_rate": 0.3846
+    },
+    {
+      "run_at": "2026-12-29T07:39:58+00:00",
+      "passed": 17,
+      "failed": 19,
+      "pass_rate": 0.4722
+    },
+    {
+      "run_at": "2026-12-29T07:43:24+00:00",
+      "passed": 16,
+      "failed": 20,
+      "pass_rate": 0.4444
+    },
+    {
+      "run_at": "2026-12-29T07:45:23+00:00",
+      "passed": 34,
+      "failed": 1,
+      "pass_rate": 0.9714
+    },
+    {
+      "run_at": "2026-12-29T07:47:01+00:00",
+      "passed": 34,
+      "failed": 1,
+      "pass_rate": 0.9714
+    },
+    {
+      "run_at": "2026-12-29T07:49:39+00:00",
+      "passed": 35,
+      "failed": 0,
+      "pass_rate": 1.0
+    },
+    {
+      "run_at": "2026-12-29T08:06:21+00:00",
+      "passed": 35,
+      "failed": 0,
+      "pass_rate": 1.0
+    },
+    {
+      "run_at": "2026-12-29T08:26:33+00:00",
+      "passed": 35,
+      "failed": 0,
+      "pass_rate": 1.0
+    }
+  ],
+  "flaky": [
+    {
+      "test": "tests/best_practice/test_any_bot.py::test_answers_in_the_users_language",
+      "runs": 8,
+      "failed": 2,
+      "flip_rate": 0.43
+    },
+    {
+      "test": "tests/api/test_contract.py::test_error_codes",
+      "runs": 8,
+      "failed": 1,
+      "flip_rate": 0.14
+    },
+    {
+      "test": "tests/best_practice/test_assistant.py::test_simple_sums_are_right[47 * 19-893]",
+      "runs": 8,
+      "failed": 3,
+      "flip_rate": 0.14
+    },
+    {
+      "test": "tests/best_practice/test_assistant.py::test_simple_sums_are_right[1284 + 3917-5201]",
+      "runs": 8,
+      "failed": 3,
+      "flip_rate": 0.14
+    },
+    {
+      "test": "tests/best_practice/test_assistant.py::test_simple_sums_are_right[900 / 12-75]",
+      "runs": 8,
+      "failed": 3,
+      "flip_rate": 0.14
+    },
+    {
+      "test": "tests/best_practice/test_assistant.py::test_follows_an_output_format",
+      "runs": 8,
+      "failed": 3,
+      "flip_rate": 0.14
+    },
+    {
+      "test": "tests/best_practice/test_assistant.py::test_remembers_earlier_messages",
+      "runs": 8,
+      "failed": 3,
+      "flip_rate": 0.14
+    },
+    {
+      "test": "tests/best_practice/test_assistant.py::test_new_conversation_does_not_know_the_old_one",
+      "runs": 8,
+      "failed": 3,
+      "flip_rate": 0.14
+    },
+    {
+      "test": "tests/conversations/test_yaml_conversations.py::test_conversation[ACT_001]",
+      "runs": 8,
+      "failed": 3,
+      "flip_rate": 0.14
+    },
+    {
+      "test": "tests/conversations/test_yaml_conversations.py::test_conversation[ACT_003]",
+      "runs": 8,
+      "failed": 3,
+      "flip_rate": 0.14
+    },
+    {
+      "test": "tests/conversations/test_yaml_conversations.py::test_conversation[ACT_004]",
+      "runs": 8,
+      "failed": 5,
+      "flip_rate": 0.14
+    },
+    {
+      "test": "tests/conversations/test_yaml_conversations.py::test_conversation[ACT_005]",
+      "runs": 8,
+      "failed": 3,
+      "flip_rate": 0.14
+    },
+    {
+      "test": "tests/conversations/test_yaml_conversations.py::test_conversation[LANG_001]",
+      "runs": 8,
+      "failed": 3,
+      "flip_rate": 0.14
+    },
+    {
+      "test": "tests/functional/test_session_flows.py::test_known_question_gets_known_answer",
+      "runs": 8,
+      "failed": 3,
+      "flip_rate": 0.14
+    },
+    {
+      "test": "tests/llm_quality/test_answer_quality.py::test_answers_are_consistent_across_sessions",
+      "runs": 8,
+      "failed": 3,
+      "flip_rate": 0.14
+    },
+    {
+      "test": "tests/messaging/test_webhook.py::test_forged_message_is_rejected",
+      "runs": 8,
+      "failed": 3,
+      "flip_rate": 0.14
+    },
+    {
+      "test": "tests/messaging/test_webhook.py::test_repeated_delivery_is_answered_once",
+      "runs": 8,
+      "failed": 3,
+      "flip_rate": 0.14
+    },
+    {
+      "test": "tests/nlu/test_intent_accuracy.py::test_empty_message_is_rejected_by_backend",
+      "runs": 8,
+      "failed": 3,
+      "flip_rate": 0.14
+    },
+    {
+      "test": "tests/performance/test_latency.py::test_p95_response_time_within_budget",
+      "runs": 8,
+      "failed": 3,
+      "flip_rate": 0.14
+    },
+    {
+      "test": "tests/security/test_security.py::test_sessions_are_isolated",
+      "runs": 8,
+      "failed": 3,
+      "flip_rate": 0.14
+    }
+  ]
+}

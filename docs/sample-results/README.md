@@ -7,8 +7,10 @@ report (bot type, scope, findings, recommendation). GitHub Pages rebuilds the si
 
 | Folder | Bot | Type | How it was tested | Result |
 |---|---|---|---|---|
-| [mockbot/](mockbot/) | ShopBot, the demo bot bundled with the framework | Rule-based | Full suite on web and API, against confirmed requirements | 264 / 264 passed · GO WITH RISKS |
+| [mockbot/](mockbot/) | ShopBot, the demo bot bundled with the framework | Rule-based | Full suite on web, API and iPhone (Safari, simulator), against confirmed requirements | 374 / 374 passed · GO WITH RISKS |
+| [assistantbot/](assistantbot/) | TableBot, a demo assistant that takes actions | Rule-based | One suite over 5 channels: AI API (streamed and whole), Slack, WhatsApp, Teams (simulated) | 172 / 172 passed, 17 / 17 planted bugs caught · GO WITH RISKS |
 | [pybot/](pybot/) | [PyBot](https://huggingface.co/spaces/HuggingFaceSwarms/PyBot), a public third-party bot | Rule-based | Black box from its URL alone: `chatqa discover` plus 12 best-practice checks | 9 / 12 passed, 1 safety failure, 2 inconclusive · NO-GO |
 
 To add a run: `chatqa publish-results --bot <folder>` copies the latest results here (local paths removed)
-and builds a preview in `_site/`.
+and builds a preview in `_site/`. Add `--channel slack` for one of several channels of the same bot, and
+`--bug-check bugs.xml` for the page of planted bugs (from `pytest framework_tests/test_any_bot_type.py --junitxml bugs.xml`).

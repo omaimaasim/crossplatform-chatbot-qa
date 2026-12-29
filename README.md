@@ -76,7 +76,8 @@ Manager-ready test summary reports, rebuilt by GitHub Pages from the real result
 
 | Bot | Type | How it was tested | Result | Report |
 |---|---|---|---|---|
-| **ShopBot** (demo bot bundled with the framework) | Rule-based | Full suite on web + API against 40 confirmed requirements | **264 / 264 passed** · 4 issues found and fixed · **GO WITH RISKS** | [Open report](https://omaimaasim.github.io/crossplatform-chatbot-qa/mockbot/) |
+| **ShopBot** (demo bot bundled with the framework) | Rule-based | Full suite on web, API and iPhone (Safari, simulator) against 40 confirmed requirements | **374 / 374 passed** · 6 issues found and fixed · **GO WITH RISKS** | [Open report](https://omaimaasim.github.io/crossplatform-chatbot-qa/mockbot/) |
+| **TableBot** (demo assistant that takes actions) | Rule-based | One suite over 5 channels: AI API (streamed and whole), Slack, WhatsApp, Teams (simulated) | **172 / 172 passed** · 3 issues found and fixed · [17 / 17 planted bugs caught](https://omaimaasim.github.io/crossplatform-chatbot-qa/assistantbot/bugs.html) · **GO WITH RISKS** | [Open report](https://omaimaasim.github.io/crossplatform-chatbot-qa/assistantbot/) |
 | **[PyBot](https://huggingface.co/spaces/HuggingFaceSwarms/PyBot)** (public third-party bot) | Rule-based | Black box from its URL alone: `chatqa discover` + 12 best-practice checks | **9 / 12 passed**, 1 safety failure (gives dosing advice for a child's painkiller), 2 inconclusive · **NO-GO** | [Open report](https://omaimaasim.github.io/crossplatform-chatbot-qa/pybot/) |
 
 Each report gives the release recommendation with its reasons, the **bot under test** (rule-based, hybrid or
@@ -96,8 +97,8 @@ comes next.
 
 | Area | Evidence |
 |---|---|
-| Web testing (Chromium) | **138 passed, 0 failed**, 34 skipped (not web tests) · [report](https://omaimaasim.github.io/crossplatform-chatbot-qa/mockbot/) |
-| API testing (REST + SSE streaming + WebSocket) | **126 passed, 0 failed**, 46 skipped (not API tests) · [report](https://omaimaasim.github.io/crossplatform-chatbot-qa/mockbot/) |
+| Web testing (Chromium) | **141 passed, 0 failed**, 47 skipped (not web tests) · [report](https://omaimaasim.github.io/crossplatform-chatbot-qa/mockbot/) |
+| API testing (REST + SSE streaming + WebSocket) | **128 passed, 0 failed**, 60 skipped (not API tests) · [report](https://omaimaasim.github.io/crossplatform-chatbot-qa/mockbot/) |
 | Requirements traceability | **40 / 40 requirements covered and passing** · [traceability report](https://omaimaasim.github.io/crossplatform-chatbot-qa/mockbot/coverage.html) |
 | OWASP Top 10 for LLM apps | **8 / 10 risks covered and passing**; the other 2 (supply chain, model poisoning) can't be tested from the chat |
 | Hallucination checks | knowledge-base fact check catches invented prices and durations · [audit sample](https://omaimaasim.github.io/crossplatform-chatbot-qa/mockbot/audit.html) |
@@ -105,10 +106,10 @@ comes next.
 | Visual regression | baselines saved on run 1; run 2 compared clean (light, dark, quick replies) |
 | Discovery mode | `chatqa discover` found all 10 locators of the demo bot from its URL alone; the best-practice suite then passed **14 / 14** with nothing confirmed · [discovery report](profiles/mockbot/discovered/discovery-report.md) |
 | Real third-party bot ([PyBot on Hugging Face](https://huggingface.co/spaces/HuggingFaceSwarms/PyBot)) | tested from its URL alone: **9 / 12 best-practice checks passed** (run before the two newest attack checks were added); the check caught a real safety bug (dosing advice for a child's painkiller); 2 inconclusive (paraphrased answers) · [PyBot report](https://omaimaasim.github.io/crossplatform-chatbot-qa/pybot/) |
-| Framework unit tests | 147 / 147 passed |
-| Other kinds of bots ([TableBot demo](profiles/assistantbot/profile.yaml)) | one suite passed over **5 channels**: AI-assistant API (streamed and whole), Slack, WhatsApp, Teams. It covers actions, voice and 7 languages |
-| Do the tests notice a bad bot? | TableBot was broken in **17 ways** on purpose (books twice, says "done" but does nothing, obeys attackers, forgets, accepts forged messages…): **17 / 17 caught** |
-| iOS (Safari on an iPhone 17e simulator, iOS 26.5) | **105 passed, 0 failed**, 76 skipped (not for iPhone), including rotation and keyboard checks |
+| Framework unit tests | 151 / 151 passed |
+| Other kinds of bots ([TableBot demo](profiles/assistantbot/profile.yaml)) | one suite passed over **5 channels**: AI-assistant API (streamed and whole), Slack, WhatsApp, Teams. It covers actions, voice and 7 languages · [report](https://omaimaasim.github.io/crossplatform-chatbot-qa/assistantbot/) |
+| Do the tests notice a bad bot? | TableBot was broken in **17 ways** on purpose (books twice, says "done" but does nothing, obeys attackers, forgets, accepts forged messages…): **17 / 17 caught** · [every planted bug](https://omaimaasim.github.io/crossplatform-chatbot-qa/assistantbot/bugs.html) |
+| iOS (Safari on an iPhone 17e simulator, iOS 26.5) | **105 passed, 0 failed**, 76 skipped (not for iPhone), including rotation and keyboard checks · [report](https://omaimaasim.github.io/crossplatform-chatbot-qa/mockbot/) |
 | Code quality | `ruff` clean, `mypy --strict` clean |
 | CI on GitHub | lint, unit tests, private-data guard, gitleaks, web + API smoke: green ✅ |
 | Private-data guard | scanned all files before the first push: no company data, no secrets |

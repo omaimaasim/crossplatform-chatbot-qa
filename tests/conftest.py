@@ -45,10 +45,9 @@ def pytest_addoption(parser: pytest.Parser) -> None:
 def pytest_configure(config: pytest.Config) -> None:
     configure_logging(os.getenv("CHATQA_LOG_LEVEL", "WARNING"))
     settings = _settings(config)
-    if not hasattr(config, "workerinput"):  # only the controller process writes the summary
-        config.pluginmanager.register(
-            ResultCollector(settings, config.getoption("--platform"), config.getoption("--profile")),
-            "chatqa_collector")
+    config.pluginmanager.register(
+        ResultCollector(settings, config.getoption("--platform"), config.getoption("--profile"),
+                        main=not hasattr(config, "workerinput")), "chatqa_collector")
 
 
 def _settings(config: pytest.Config) -> Settings:

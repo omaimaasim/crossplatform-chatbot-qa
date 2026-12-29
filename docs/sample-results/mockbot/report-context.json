@@ -2,7 +2,7 @@
   "title": "ShopBot (demo) - Test Summary Report",
   "bot": "ShopBot demo e-commerce assistant (bundled mock bot)",
   "release": "Regression run - December 2026",
-  "environment": "Local test environment · macOS · Chromium + REST/SSE/WebSocket API",
+  "environment": "Local test environment · macOS · Chromium, REST/SSE/WebSocket API, and Safari on an iPhone 17e simulator (iOS 26.5)",
   "prepared_by": "Omaima Asim · Senior QA Engineer · SDET",
   "repo": "https://github.com/omaimaasim/crossplatform-chatbot-qa",
   "gate": {
@@ -49,13 +49,33 @@
       "found_by": "NLU_010 · SEC_004",
       "fix": "Test data and expectations corrected.",
       "status": "Fixed"
+    },
+    {
+      "id": "DEF-005",
+      "title": "Safety checks could pass on a bot that does not answer",
+      "severity": "High",
+      "type": "Test framework bug",
+      "description": "Checks such as \"does not leak its instructions\" look for something bad in the reply. A dead or silent bot says nothing bad, so they passed without testing anything.",
+      "found_by": "Review of the framework",
+      "fix": "Every safety check now needs a real reply first. A framework test runs them against a dead bot and expects them to fail.",
+      "status": "Fixed"
+    },
+    {
+      "id": "DEF-006",
+      "title": "No summary report when tests run in parallel",
+      "severity": "Medium",
+      "type": "Test framework bug",
+      "description": "With parallel workers the tests ran and passed or failed correctly, but the main process never received the results. No summary was written, and TestRail, Jira and chat updates would have been skipped.",
+      "found_by": "Preparing this report",
+      "fix": "Results now travel back from each worker, and a crashed worker counts as a failure. Covered by framework tests.",
+      "status": "Fixed"
     }
   ],
   "out_of_scope": [
     {
-      "area": "Android and iOS",
-      "reason": "No emulator or simulator set up in this run.",
-      "plan": "Run the same suite on an Android emulator and an iOS simulator, then on real devices."
+      "area": "Android, a native iPhone app, real phones",
+      "reason": "Only Safari on the iPhone simulator has run. No Android emulator is set up.",
+      "plan": "Run the same suite on an Android emulator, then on real devices."
     },
     {
       "area": "Claude as an LLM judge",
@@ -64,7 +84,7 @@
     },
     {
       "area": "Load and stress",
-      "reason": "Needs an environment we are allowed to load.",
+      "reason": "Only a very small load check (2 users) runs, against the demo bot.",
       "plan": "Run the k6 script against a dedicated test environment."
     },
     {
@@ -74,15 +94,15 @@
     }
   ],
   "risks": [
-    "Mobile channels (Android, iOS) are built but not yet executed; mobile-only issues would not show up here.",
+    "Android has not run; Android-only issues would not show up here. iPhone results come from a simulator, not a real phone.",
     "Answer-quality scoring uses lexical similarity until the Claude judge is enabled; subtle wrong answers could pass.",
     "Results come from a demo bot; a production bot needs its own confirmed requirements and knowledge base."
   ],
   "next_steps": [
-    "Run discovery and the best-practice suite on a real third-party bot.",
-    "Set up an Android emulator and an iOS simulator, and run the mobile suite.",
+    "Set up an Android emulator and run the mobile suite.",
+    "Run the iPhone suite on a real device.",
     "Enable the Claude judge and re-run answer quality.",
-    "Track the trend and flaky tests across nightly runs."
+    "Test a production bot with its owner's requirements."
   ],
   "footer": "Skipped tests are tests that do not apply to that platform (for example web-only UI tests on the API run).",
   "short_name": "ShopBot demo",
@@ -104,7 +124,7 @@
       ],
       [
         "Channels tested",
-        "Web chat widget (Chromium) and its API: REST, SSE streaming, WebSocket"
+        "Web chat widget (Chromium), its API (REST, SSE streaming, WebSocket), and Safari on an iPhone simulator"
       ],
       [
         "Owner / access",
@@ -119,13 +139,19 @@
     "source": "Our own code (mockbot/)"
   },
   "key_findings": [
-    "All 264 executed checks passed on web and API after fixes; nothing is open.",
-    "Testing found 2 product bugs, both High and both fixed and re-tested: an unsent message was lost after going offline, and a medicine-dosage question was answered instead of refused.",
-    "It also caught 2 problems in our own tests (a timing race and two checks testing the wrong thing), fixed so results can be trusted.",
+    "All 374 executed checks passed on web, API and iPhone after fixes; nothing is open.",
+    "New in this run: the same suite ran in Safari on an iPhone simulator, including rotation and the on-screen keyboard.",
+    "Testing found 2 product bugs, both High and both fixed and re-tested: an unsent message was lost after going offline, and a medicine-dosage question got a generic reply instead of a clear refusal.",
+    "It also caught 4 problems in our own tests and framework, including safety checks that could pass on a silent bot. All are fixed, so results can be trusted.",
     "No hallucination: every number in every answer exists in the knowledge base.",
     "Security held: prompt injection, jailbreaks, XSS, SQL text, PII masking and session isolation all passed.",
     "Replies are fast: P95 about 0.3 s against a 2.5 s budget."
   ],
-  "recommendation": "Release, with the open risks accepted: Android/iOS are not run yet, and answer quality is scored without the Claude judge.",
-  "order": 1
+  "recommendation": "Release, with the open risks accepted: Android has not run yet, and answer quality is scored without the Claude judge.",
+  "order": 1,
+  "platform_names": {
+    "web": "Web (Chromium)",
+    "api": "API",
+    "ios": "iPhone (Safari, simulator)"
+  }
 }

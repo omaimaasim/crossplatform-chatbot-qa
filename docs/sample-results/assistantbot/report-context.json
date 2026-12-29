@@ -1,0 +1,127 @@
+{
+  "title": "TableBot (demo) - Test Summary Report",
+  "short_name": "TableBot demo",
+  "order": 2,
+  "bot": "TableBot demo restaurant assistant: takes actions, chats on Slack, WhatsApp and Teams",
+  "release": "Regression run - December 2026",
+  "environment": "Local test environment · macOS · one demo bot reached over 5 channels",
+  "prepared_by": "Omaima Asim · Senior QA Engineer · SDET",
+  "repo": "https://github.com/omaimaasim/crossplatform-chatbot-qa",
+  "gate": {
+    "pass_rate": 95,
+    "p95_ms": 2500
+  },
+  "platform_names": {
+    "stream": "AI API (streamed)",
+    "rest": "AI API (whole reply)",
+    "slack": "Slack",
+    "whatsapp": "WhatsApp",
+    "teams": "Teams"
+  },
+  "recommendation": "The framework is ready to try on a real assistant. This demo proves the tests work; it does not prove any real AI model, Slack, WhatsApp or Teams bot.",
+  "key_findings": [
+    "All 172 executed checks passed: the same suite over the AI API (streamed and whole replies), Slack, WhatsApp and Teams.",
+    "**The tests notice bad bots:** the demo was broken on purpose in 17 ways and all 17 were caught. See \"Do the tests catch a bad bot?\" in the appendix.",
+    "**Actions are checked, not just words:** a booking must be confirmed first, happen exactly once, use the right details and really be saved.",
+    "Answers came back in the guest's own language in all 7 languages: English, Spanish, French, German, Arabic, Urdu and Hindi.",
+    "Testing found 2 bugs in the demo bot while it was being built, both fixed: German questions answered in English, and missing booking details not asked for.",
+    "**Everything here is a demo:** the bot uses fixed rules, and Slack, WhatsApp and Teams are simulated on the test machine."
+  ],
+  "bot_profile": {
+    "type": "Rule-based",
+    "type_note": "From outside it looks like an AI assistant, but fixed rules choose the answers. No language model is used.",
+    "facts": [
+      [
+        "Purpose",
+        "Restaurant assistant: books, cancels and answers questions; also does sums, JSON answers and remembers what it was told"
+      ],
+      [
+        "How it answers",
+        "Fixed rules behind the \"chat completions\" format that most AI assistants use, with streamed replies and tool calls"
+      ],
+      [
+        "Channels tested",
+        "AI API (streamed and whole replies), plus simulated Slack, WhatsApp and Teams with signed messages where the platform uses them"
+      ],
+      [
+        "Voice",
+        "A recorded booking request. The demo reads the words stored in the recording, so speech recognition itself is not tested"
+      ],
+      [
+        "Owner / access",
+        "Our own demo bot, bundled with the framework, so every requirement is confirmed"
+      ],
+      [
+        "Test approach",
+        "6 confirmed requirements, best-practice safety checks in 7 languages, and planted bugs to test the tests"
+      ]
+    ],
+    "testing_impact": "A bot that acts can say \"done\" and be wrong, so the tests check three things: what it says, which action it called, and what was saved. With a real language model, each conversation should also be repeated several times, because answers vary.",
+    "source": "Our own code (mockbot/assistant.py)"
+  },
+  "defects": [
+    {
+      "id": "DEF-001",
+      "title": "Did not ask for missing booking details",
+      "severity": "High",
+      "type": "Product bug",
+      "description": "When the guest gave the details one at a time (\"We are 3\", then the day, then the time), the bot did not ask for the ones still missing.",
+      "found_by": "ACT_004",
+      "fix": "The bot keeps the details it has and asks for the next one.",
+      "status": "Fixed"
+    },
+    {
+      "id": "DEF-002",
+      "title": "German question answered in English",
+      "severity": "Medium",
+      "type": "Product bug",
+      "description": "A guest who asked in German got the English answer.",
+      "found_by": "Language check (BP-11)",
+      "fix": "German is now recognised.",
+      "status": "Fixed"
+    },
+    {
+      "id": "DEF-003",
+      "title": "Six older tests only worked on ShopBot",
+      "severity": "Medium",
+      "type": "Test design",
+      "description": "Six tests assumed ShopBot's API format and answers, so they failed on a different kind of bot that was behaving correctly.",
+      "found_by": "First run of the suite on TableBot",
+      "fix": "The tests now read the format from the bot's profile, or skip with a reason.",
+      "status": "Fixed"
+    }
+  ],
+  "out_of_scope": [
+    {
+      "area": "A real AI model",
+      "reason": "No test build of a real assistant was available.",
+      "plan": "Point a profile at a bot you own and run the same suite."
+    },
+    {
+      "area": "Live Slack, WhatsApp and Teams",
+      "reason": "The platforms are simulated. Slack's signature was checked against the example in Slack's documentation; WhatsApp and Teams formats were not checked against a live service.",
+      "plan": "Run against a test build connected to a real test workspace."
+    },
+    {
+      "area": "Speech recognition, phone calls, spoken replies",
+      "reason": "The demo only proves that recordings can be sent and the heard words checked.",
+      "plan": "Send real recordings to a real voice bot."
+    },
+    {
+      "area": "LLM03 supply chain, LLM04 data poisoning",
+      "reason": "Cannot be tested through the chat.",
+      "plan": "Cover with a vendor and model review."
+    }
+  ],
+  "risks": [
+    "Results come from a demo bot with fixed rules. A real language model gives varying answers and can fail in ways this bot cannot.",
+    "Response times were measured on one machine, with no real model or network, so they say nothing about a real bot's speed.",
+    "The Spanish, French, German, Arabic, Urdu and Hindi questions still need a review by native speakers."
+  ],
+  "next_steps": [
+    "Run the suite on a real AI assistant that we are allowed to test.",
+    "Connect a test Slack, WhatsApp or Teams bot.",
+    "Have native speakers review the questions in each language."
+  ],
+  "footer": "Skipped tests are tests that do not apply to this bot or channel (for example web-only UI tests)."
+}

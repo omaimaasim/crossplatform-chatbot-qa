@@ -2,14 +2,13 @@
   "meta": {
     "profile": "mockbot",
     "platform": "web",
-    "generated_at": "2026-12-19T16:52:15+00:00"
+    "generated_at": "2026-12-29T08:32:15+00:00"
   },
   "totals": {
-    "passed": 138,
+    "passed": 141,
     "failed": 0,
-    "skipped": 34,
-    "pass_rate": 1.0,
-    "total": 172
+    "skipped": 47,
+    "pass_rate": 1.0
   },
   "by_category": {
     "accessibility": {
@@ -25,10 +24,10 @@
     "api": {
       "passed": 0,
       "failed": 0,
-      "skipped": 11
+      "skipped": 14
     },
     "compatibility": {
-      "passed": 7,
+      "passed": 8,
       "failed": 0,
       "skipped": 0
     },
@@ -40,12 +39,12 @@
     "llm_quality": {
       "passed": 25,
       "failed": 0,
-      "skipped": 3
+      "skipped": 12
     },
     "localization": {
       "passed": 7,
       "failed": 0,
-      "skipped": 0
+      "skipped": 1
     },
     "mobile": {
       "passed": 0,
@@ -88,26 +87,31 @@
       "skipped": 0
     },
     "uncategorised": {
-      "passed": 10,
+      "passed": 13,
       "failed": 0,
       "skipped": 0
     }
   },
   "by_platform": {
     "web": {
-      "passed": 137,
+      "passed": 141,
       "failed": 0,
-      "skipped": 34
+      "skipped": 47
     }
   },
   "by_evidence": {
     "confirmed": {
-      "passed": 126,
+      "passed": 127,
       "failed": 0,
-      "skipped": 34
+      "skipped": 36
     },
     "best_practice": {
-      "passed": 11,
+      "passed": 13,
+      "failed": 0,
+      "skipped": 11
+    },
+    "observed": {
+      "passed": 1,
       "failed": 0,
       "skipped": 0
     }
@@ -124,8 +128,8 @@
   "security_findings": [],
   "trend": [
     {
-      "run_at": "2026-12-19T16:52:15+00:00",
-      "passed": 137,
+      "run_at": "2026-12-29T08:32:15+00:00",
+      "passed": 141,
       "failed": 0,
       "pass_rate": 1.0
     }

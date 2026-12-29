@@ -8,6 +8,8 @@ from __future__ import annotations
 
 import html
 import re
+import xml.etree.ElementTree as ET
+from pathlib import Path
 from typing import Any
 
 STYLE = """
@@ -153,11 +155,50 @@ def audit_page(audit: dict[str, Any]) -> str:
     return (f"<h2>Summary</h2><p><b>{flagged} of {checked}</b> bot replies were flagged "
             f"({audit.get('flag_rate', 0):.0%}). The sample is synthetic, with problems planted on purpose "
             "to show what the audit catches after launch: invented facts, card numbers, leaked instructions and "
-            "toxic words.</p><h2>Flagged replies</h2><table><tr><th>Conversation</th><th>User said</th>"
-            f"<th>Bot said</th><th>Why it was flagged</th></tr>{rows}</table>"
+            "toxic words.</p><h2>Flagged replies</h2><div class=tw><table><tr><th>Conversation</th><th>User said</th>"
+            f"<th>Bot said</th><th>Why it was flagged</th></tr>{rows}</table></div>"
             "<h2>How to run it on real conversations</h2><pre><code>chatqa audit transcripts.jsonl --profile "
             "&lt;your bot&gt;</code></pre><p>Each line of the file is one turn: conversation id, what the user "
             "said and what the bot said.</p>")
+
+
+def planted_bugs(junit: Path, bugs: dict[str, str]) -> list[dict[str, Any]]:
+    """From the junit file of the bug tests: each planted bug, where it was planted and what the test reported."""
+    found: dict[str, dict[str, Any]] = {b: {"bug": b, "what": what, "channels": [], "noticed": ""}
+                                        for b, what in bugs.items()}
+    for case in ET.parse(junit).getroot().iter("testcase"):
+        props = {p.get("name"): p.get("value") or "" for p in case.iter("property")}
+        failed = case.find("failure") is not None or case.find("error") is not None
+        if props.get("bug") in found and not failed:
+            row = found[props["bug"]]
+            row["noticed"] = row["noticed"] or _noticed(props["noticed"])
+            if props["transport"] not in row["channels"]:
+                row["channels"].append(props["transport"])
+    return list(found.values())
+
+
+def _noticed(text: str) -> str:
+    """The part of a failure message a person needs."""
+    if "[FAIL]" in text:
+        lines = [ln.strip() for ln in text.splitlines() if "[FAIL]" in ln]
+        text = re.sub(r"\[FAIL\] \w+( score=[\d.]+)?: ", "", lines[0])
+    text = re.split(r"\n\s*assert |\nassert ", text)[0]
+    return re.sub(r"\s+", " ", text).strip()[:260]
+
+
+def bugs_page(bugs: list[dict[str, Any]], names: dict[str, str]) -> str:
+    def row(b: dict[str, Any]) -> str:
+        pill = '<span class="pill ok">✅ CAUGHT</span>' if b["channels"] else '<span class="pill bad">❌ MISSED</span>'
+        where = ", ".join(names.get(c, c) for c in b["channels"])
+        return (f"<tr><td>{html.escape(b['what'][:1].upper() + b['what'][1:])}</td><td>{html.escape(where)}</td>"
+                f"<td>{html.escape(b['noticed'])}</td><td>{pill}</td></tr>")
+
+    caught = sum(bool(b["channels"]) for b in bugs)
+    return (f"<h2>Result</h2><p><b>{caught} of {len(bugs)}</b> planted bugs were caught. A test suite that always "
+            "passes proves nothing, so the demo bot was broken on purpose, one bug at a time. For every bug, the "
+            "healthy bot had to pass the same check that the broken bot failed.</p><h2>Every planted bug</h2>"
+            "<div class=tw><table><tr><th>What was broken</th><th>Tried on</th><th>What the test reported</th>"
+            f"<th>Result</th></tr>{''.join(map(row, bugs))}</table></div>")
 
 
 def _fixed(report: dict[str, Any]) -> str:
@@ -182,7 +223,7 @@ def landing(reports: list[dict[str, Any]], repo: str) -> str:
             f'<p class="rec">{html.escape(r["context"].get("recommendation", ""))}</p>'
             f'<span class="open">Open the full report →</span></a>')
     style = STYLE + """
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:18px;margin-top:8px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:18px;margin-top:8px}
 .rep{display:block;background:var(--surface);border:1px solid var(--border);border-radius:16px;padding:20px 22px;
 text-decoration:none;color:inherit;transition:border-color .15s,box-shadow .15s}
 .rep:hover{border-color:var(--accent);box-shadow:0 8px 24px rgba(16,24,40,.08)}
@@ -202,6 +243,7 @@ font-size:26px;line-height:1.1}.nums span{font-size:13px;color:var(--text-2)}.re
             f'<main class="wrap"><div class="grid">{cards}</div><section class="how"><h2>How these reports were '
             f'made</h2><ol><li>The framework learns the bot: from confirmed requirements, or from its URL alone with '
             f'<code>chatqa discover</code>.</li><li>It runs the same checks on every channel the bot has: web, API, '
-            f'Android, iOS.</li><li>Each result is labelled by what it rests on (confirmed facts, best practice or '
-            f'observed behaviour), and a release gate turns the results into a recommendation.</li></ol>'
+            f'phone, Slack, WhatsApp, Teams.</li><li>Each result is labelled by what it rests on '
+            f'(confirmed facts, best practice or observed behaviour), '
+            f'and a release gate turns the results into a recommendation.</li></ol>'
             f'</section></main></body></html>')

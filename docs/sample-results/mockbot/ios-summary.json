@@ -1,0 +1,152 @@
+{
+  "meta": {
+    "profile": "mockbot",
+    "platform": "ios",
+    "generated_at": "2026-12-29T08:04:34+00:00"
+  },
+  "totals": {
+    "passed": 105,
+    "failed": 0,
+    "skipped": 76,
+    "pass_rate": 1.0
+  },
+  "by_category": {
+    "accessibility": {
+      "passed": 0,
+      "failed": 0,
+      "skipped": 5
+    },
+    "analytics": {
+      "passed": 0,
+      "failed": 0,
+      "skipped": 2
+    },
+    "api": {
+      "passed": 0,
+      "failed": 0,
+      "skipped": 14
+    },
+    "compatibility": {
+      "passed": 0,
+      "failed": 0,
+      "skipped": 8
+    },
+    "functional": {
+      "passed": 15,
+      "failed": 0,
+      "skipped": 3
+    },
+    "llm_quality": {
+      "passed": 25,
+      "failed": 0,
+      "skipped": 10
+    },
+    "localization": {
+      "passed": 4,
+      "failed": 0,
+      "skipped": 4
+    },
+    "mobile": {
+      "passed": 2,
+      "failed": 0,
+      "skipped": 2
+    },
+    "network": {
+      "passed": 0,
+      "failed": 0,
+      "skipped": 6
+    },
+    "nlu": {
+      "passed": 25,
+      "failed": 0,
+      "skipped": 3
+    },
+    "performance": {
+      "passed": 2,
+      "failed": 0,
+      "skipped": 2
+    },
+    "privacy": {
+      "passed": 4,
+      "failed": 0,
+      "skipped": 3
+    },
+    "security": {
+      "passed": 21,
+      "failed": 0,
+      "skipped": 8
+    },
+    "ui": {
+      "passed": 2,
+      "failed": 0,
+      "skipped": 5
+    },
+    "uncategorised": {
+      "passed": 12,
+      "failed": 0,
+      "skipped": 1
+    }
+  },
+  "by_platform": {
+    "ios": {
+      "passed": 105,
+      "failed": 0,
+      "skipped": 76
+    }
+  },
+  "by_evidence": {
+    "confirmed": {
+      "passed": 92,
+      "failed": 0,
+      "skipped": 64
+    },
+    "best_practice": {
+      "passed": 12,
+      "failed": 0,
+      "skipped": 12
+    },
+    "observed": {
+      "passed": 1,
+      "failed": 0,
+      "skipped": 0
+    }
+  },
+  "latency_ms": {
+    "count": 0,
+    "avg": null,
+    "p50": 0.0,
+    "p90": 0.0,
+    "p95": 0.0,
+    "p99": 0.0
+  },
+  "intent_accuracy": null,
+  "security_findings": [],
+  "trend": [
+    {
+      "run_at": "2026-12-29T07:35:02+00:00",
+      "passed": 0,
+      "failed": 1,
+      "pass_rate": 0.0
+    },
+    {
+      "run_at": "2026-12-29T07:46:07+00:00",
+      "passed": 11,
+      "failed": 0,
+      "pass_rate": 1.0
+    },
+    {
+      "run_at": "2026-12-29T08:04:34+00:00",
+      "passed": 105,
+      "failed": 0,
+      "pass_rate": 1.0
+    }
+  ],
+  "flaky": [
+    {
+      "test": "tests/ui/test_chat_widget.py::test_typing_indicator_shows_while_bot_is_replying",
+      "runs": 2,
+      "failed": 1,
+      "flip_rate": 1.0
+    }
+  ]
+}

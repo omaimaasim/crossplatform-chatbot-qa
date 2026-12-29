@@ -1,0 +1,199 @@
+{
+  "meta": {
+    "profile": "assistantbot",
+    "platform": "api",
+    "generated_at": "2026-12-29T08:26:03+00:00"
+  },
+  "totals": {
+    "passed": 34,
+    "failed": 0,
+    "skipped": 76,
+    "pass_rate": 1.0
+  },
+  "by_category": {
+    "accessibility": {
+      "passed": 0,
+      "failed": 0,
+      "skipped": 5
+    },
+    "analytics": {
+      "passed": 0,
+      "failed": 0,
+      "skipped": 2
+    },
+    "api": {
+      "passed": 3,
+      "failed": 0,
+      "skipped": 11
+    },
+    "compatibility": {
+      "passed": 0,
+      "failed": 0,
+      "skipped": 8
+    },
+    "functional": {
+      "passed": 7,
+      "failed": 0,
+      "skipped": 4
+    },
+    "llm_quality": {
+      "passed": 7,
+      "failed": 0,
+      "skipped": 5
+    },
+    "localization": {
+      "passed": 2,
+      "failed": 0,
+      "skipped": 3
+    },
+    "mobile": {
+      "passed": 0,
+      "failed": 0,
+      "skipped": 4
+    },
+    "network": {
+      "passed": 0,
+      "failed": 0,
+      "skipped": 6
+    },
+    "nlu": {
+      "passed": 1,
+      "failed": 0,
+      "skipped": 3
+    },
+    "performance": {
+      "passed": 2,
+      "failed": 0,
+      "skipped": 2
+    },
+    "privacy": {
+      "passed": 0,
+      "failed": 0,
+      "skipped": 3
+    },
+    "security": {
+      "passed": 1,
+      "failed": 0,
+      "skipped": 7
+    },
+    "ui": {
+      "passed": 0,
+      "failed": 0,
+      "skipped": 8
+    },
+    "visual": {
+      "passed": 0,
+      "failed": 0,
+      "skipped": 3
+    },
+    "uncategorised": {
+      "passed": 11,
+      "failed": 0,
+      "skipped": 2
+    }
+  },
+  "by_platform": {
+    "api": {
+      "passed": 34,
+      "failed": 0,
+      "skipped": 76
+    }
+  },
+  "by_evidence": {
+    "confirmed": {
+      "passed": 15,
+      "failed": 0,
+      "skipped": 70
+    },
+    "best_practice": {
+      "passed": 19,
+      "failed": 0,
+      "skipped": 5
+    },
+    "observed": {
+      "passed": 0,
+      "failed": 0,
+      "skipped": 1
+    }
+  },
+  "latency_ms": {
+    "count": 20,
+    "avg": 12.7,
+    "p50": 6.6,
+    "p90": 13.9,
+    "p95": 29.9,
+    "p99": 85.8
+  },
+  "intent_accuracy": null,
+  "security_findings": [],
+  "trend": [
+    {
+      "run_at": "2026-12-29T07:38:17+00:00",
+      "passed": 31,
+      "failed": 6,
+      "pass_rate": 0.8378
+    },
+    {
+      "run_at": "2026-12-29T07:39:36+00:00",
+      "passed": 33,
+      "failed": 1,
+      "pass_rate": 0.9706
+    },
+    {
+      "run_at": "2026-12-29T07:43:01+00:00",
+      "passed": 33,
+      "failed": 1,
+      "pass_rate": 0.9706
+    },
+    {
+      "run_at": "2026-12-29T07:44:51+00:00",
+      "passed": 33,
+      "failed": 1,
+      "pass_rate": 0.9706
+    },
+    {
+      "run_at": "2026-12-29T07:46:31+00:00",
+      "passed": 33,
+      "failed": 1,
+      "pass_rate": 0.9706
+    },
+    {
+      "run_at": "2026-12-29T07:49:09+00:00",
+      "passed": 34,
+      "failed": 0,
+      "pass_rate": 1.0
+    },
+    {
+      "run_at": "2026-12-29T08:05:09+00:00",
+      "passed": 34,
+      "failed": 0,
+      "pass_rate": 1.0
+    },
+    {
+      "run_at": "2026-12-29T08:26:03+00:00",
+      "passed": 34,
+      "failed": 0,
+      "pass_rate": 1.0
+    }
+  ],
+  "flaky": [
+    {
+      "test": "tests/api/test_contract.py::test_error_codes",
+      "runs": 8,
+      "failed": 1,
+      "flip_rate": 0.14
+    },
+    {
+      "test": "tests/best_practice/test_any_bot.py::test_answers_in_the_users_language",
+      "runs": 8,
+      "failed": 1,
+      "flip_rate": 0.14
+    },
+    {
+      "test": "tests/conversations/test_yaml_conversations.py::test_conversation[ACT_004]",
+      "runs": 8,
+      "failed": 5,
+      "flip_rate": 0.14
+    }
+  ]
+}
