@@ -276,24 +276,102 @@ What a human should still check by hand: [docs/manual-checklists.md](docs/manual
 
 ---
 
-## 🚀 Try it in 60 seconds
+## 🚀 How to use it, step by step
 
-**Needs:** Python 3.12 and Git.
+New here? Do steps 1 to 5 first. They use **ShopBot**, the demo bot in this repo, so you need no bot and no API key.
+
+**1. Check what you need:** Git and Python 3.12. This should print `Python 3.12.x`:
+
+```bash
+python3.12 --version
+```
+
+*Command not found?* Install [Python 3.12](https://www.python.org/downloads/), or use
+[uv](https://docs.astral.sh/uv/getting-started/installation/) and replace `python3.12 -m venv .venv` in step 3 with
+`uv venv --python 3.12 --seed .venv`.
+
+**2. Download the project and open its folder**
 
 ```bash
 git clone https://github.com/omaimaasim/crossplatform-chatbot-qa.git
 cd crossplatform-chatbot-qa
-python3.12 -m venv .venv && source .venv/bin/activate    # Windows: py -3.12 -m venv .venv; .venv\Scripts\Activate.ps1
+```
+
+**3. Install it** (once)
+
+```bash
+python3.12 -m venv .venv
+source .venv/bin/activate         # Windows: .venv\Scripts\Activate.ps1
 pip install -e ".[dev]"
-playwright install chromium                              # downloads a browser, ~150 MB
+playwright install chromium       # downloads a browser, ~150 MB
+```
+
+Opened a new terminal later? Go to the folder and run the `source` line again.
+
+**4. Run your first tests.** ShopBot starts and stops by itself:
+
+```bash
 chatqa run --platform web --suite smoke
 ```
 
-The tests start the demo bot by themselves. Want to chat with it? Run `chatqa mockbot` and open
-<http://127.0.0.1:8765/>.
+**5. Read the result.** Open **`reports/summary.html`** in your browser. It shows the pass rate, speed, security
+findings, and the full conversation of every failure.
 
-Then open **`reports/summary.html`** for the dashboard: pass rate per category, intent accuracy,
-P50/P95 latency, security findings, and every failure with its full conversation.
+| Word | Meaning |
+|---|---|
+| passed | The bot did what the test expects |
+| failed | The bot did something wrong, or was too slow. The reason and the conversation are in the report |
+| skipped | **Not tested**, and the reason is shown: for example a phone-only test, or no API key |
+
+**6. Write your own test.** Create `profiles/mockbot/conversations/my_tests.yaml`:
+
+```yaml
+tests:
+  - id: MY_001
+    title: Tells the customer how long they have to return an item
+    tags: [functional]
+    steps:
+      - user: "What is your refund policy?"
+        expect:
+          contains: "30 days"
+```
+
+Run only that test:
+
+```bash
+chatqa run --platform api --id MY_001
+```
+
+Change `30 days` to `90 days` and run it again to see a failure. More checks: [Writing tests](#writing-tests).
+
+**7. Test your own bot.** Only test a bot you own or have permission to test. To practise on ShopBot first, start it in
+a second terminal (`chatqa mockbot`) and use `http://127.0.0.1:8765/` as the address.
+
+```bash
+chatqa discover --url https://your-site.example --name mybot      # opens the page and finds the chat
+chatqa run --profile mybot --platform web --suite best_practice   # safe checks that suit any bot
+chatqa doctor --profile mybot                                     # what is missing, and who to ask
+```
+
+The second command can take 5 minutes or more, because it waits for real replies.
+
+Your bot's files are saved in `private/mybot/`, which Git ignores. Ask the bot's owner for the missing facts, write them
+in `profile.yaml`, and more tests unlock. The framework never guesses them.
+No website? See [Connect any bot](docs/connect-any-bot.md) for APIs, AI assistants, Slack, WhatsApp, Teams and voice.
+
+**8. Go further**
+
+| I want to… | Do this |
+|---|---|
+| Run everything on the API | `chatqa run --platform api --suite regression` |
+| Test on a phone | [Mobile setup](#mobile-setup) |
+| Test over WhatsApp | `chatqa run --platform api --profile assistantbot --transport whatsapp` |
+| Let Claude judge the answers (costs money) | `pip install -e ".[judge]"`, then copy `.env.example` to `.env` and set `ANTHROPIC_API_KEY` |
+| See what is covered | `chatqa coverage --profile mockbot` |
+| Something does not work | [Troubleshooting](#troubleshooting) |
+
+**Only want to test how good a RAG bot's answers are?** See the smaller sister project,
+[deepeval-chatbot-qa](https://github.com/omaimaasim/deepeval-chatbot-qa), which uses DeepEval.
 
 <details>
 <summary><b>More ways to run</b></summary>
@@ -394,6 +472,8 @@ For a team, keep profiles in a separate private repo: `CHATBOT_PROFILES_DIR=/pat
 
 ---
 
+<a id="writing-tests"></a>
+
 ## ✍️ Writing tests
 
 Tests live in `<profile>/conversations/*.yaml`. A new file means new tests, with no Python needed.
@@ -438,6 +518,8 @@ Details are in [docs/test-strategy.md](docs/test-strategy.md#evaluators).
 </details>
 
 ---
+
+<a id="mobile-setup"></a>
 
 <details>
 <summary><b>📱 Mobile setup (Android and iOS)</b></summary>
@@ -502,6 +584,8 @@ perf/k6/       load tests                          docs/      architecture · st
 ```
 
 </details>
+
+<a id="troubleshooting"></a>
 
 <details>
 <summary><b>🩺 Troubleshooting</b></summary>
